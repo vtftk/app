@@ -3,11 +3,11 @@
   import { onMount, onDestroy } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
-  import Aside from "$lib/components/Aside.svelte";
-  import { CalibrationStep } from "$lib/api/calibration";
-  import Button from "$lib/components/input/Button.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
+  import Aside from "#lib/components/Aside.svelte";
+  import { CalibrationStep } from "#lib/api/calibration.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
   import SolarSquareArrowUpBoldDuotone from "~icons/solar/square-arrow-up-bold-duotone";
   import SolarSquareArrowDownBoldDuotone from "~icons/solar/square-arrow-down-bold-duotone";
 

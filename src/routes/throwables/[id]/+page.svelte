@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { createItemQuery } from "$lib/api/itemModel";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import ThrowableForm from "$lib/sections/throwables/ThrowableForm.svelte";
+  import { createItemQuery } from "#lib/api/itemModel.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import ThrowableForm from "#lib/sections/throwables/ThrowableForm.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -22,7 +22,7 @@
   <ThrowableForm existing={itemQuery.data} />
 {:else}
   {#snippet actions()}
-    <LinkButton href={resolve("/throwables")}>Back</LinkButton>
+    <LinkButton href={resolve("throwables")}>Back</LinkButton>
   {/snippet}
 
   <PageLayoutList

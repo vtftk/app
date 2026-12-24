@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { createEventQuery } from "$lib/api/eventModel";
-  import EventForm from "$lib/sections/events/EventForm.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
+  import { createEventQuery } from "#lib/api/eventModel.ts";
+  import EventForm from "#lib/sections/events/EventForm.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -22,7 +22,7 @@
   <EventForm existing={eventQuery.data} />
 {:else}
   {#snippet actions()}
-    <LinkButton href={resolve("/events")}>Back</LinkButton>
+    <LinkButton href={resolve("events")}>Back</LinkButton>
   {/snippet}
 
   <PageLayoutList

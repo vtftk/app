@@ -1,12 +1,15 @@
 <script lang="ts">
-  import LogsTable from "$lib/sections/logs/LogsTable.svelte";
-  import { getCommandLogs, bulkDeleteCommandLogs } from "$lib/api/commandModel";
+  import LogsTable from "#lib/sections/logs/LogsTable.svelte";
+  import {
+    getCommandLogs,
+    bulkDeleteCommandLogs,
+  } from "#lib/api/commandModel.ts";
   import {
     type LogId,
     type CommandId,
     type LogsQuery,
     type CommandLog,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
 
   type Props = {
     id: CommandId;

@@ -1,22 +1,22 @@
 <script lang="ts">
-  import type { Sound } from "$lib/api/types";
+  import type { Sound } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import getBackendURL from "$lib/utils/url";
-  import { deleteSound } from "$lib/api/soundModel";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { deleteSound } from "#lib/api/soundModel.ts";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import SettingsIcon from "~icons/solar/settings-bold";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Button from "$lib/components/input/Button.svelte";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
+  import Button from "#lib/components/input/Button.svelte";
   import SolarMenuDotsBold from "~icons/solar/menu-dots-bold";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import { getServerContext } from "$lib/components/ServerProvider.svelte";
-  import SoundPlayButton from "$lib/components/sounds/SoundPlayButton.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import { getServerContext } from "#lib/components/ServerProvider.svelte";
+  import SoundPlayButton from "#lib/components/sounds/SoundPlayButton.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
 
   type Props = {
     config: Sound;

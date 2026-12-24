@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createField } from "felte";
-  import Slider from "$lib/components/input/Slider.svelte";
+  import Slider from "#lib/components/input/Slider.svelte";
   import { Slider as BitsSlider, type WithoutChildren } from "bits-ui";
 
   import FormErrorLabel from "./FormErrorLabel.svelte";

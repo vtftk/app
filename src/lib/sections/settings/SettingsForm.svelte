@@ -2,40 +2,40 @@
   import { z } from "zod";
   import { createForm } from "felte";
   import { toast } from "svelte-sonner";
-  import { minMax } from "$lib/utils/validation";
-  import { formatBytes } from "$lib/utils/format";
+  import { minMax } from "#lib/utils/validation.ts";
+  import { formatBytes } from "#lib/utils/format.ts";
   import { validator } from "@felte/validator-zod";
-  import HTabs from "$lib/components/HTabs.svelte";
-  import Aside from "$lib/components/Aside.svelte";
+  import HTabs from "#lib/components/HTabs.svelte";
+  import Aside from "#lib/components/Aside.svelte";
   import { reporter } from "@felte/reporter-svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import Button from "$lib/components/input/Button.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import FormSlider from "$lib/components/form/FormSlider.svelte";
-  import FormSection from "$lib/components/form/FormSection.svelte";
-  import FormSections from "$lib/components/form/FormSections.svelte";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import FormSlider from "#lib/components/form/FormSlider.svelte";
+  import FormSection from "#lib/components/form/FormSection.svelte";
+  import FormSections from "#lib/components/form/FormSections.svelte";
   import SolarBallsBoldDuotone from "~icons/solar/balls-bold-duotone";
-  import FormTextInput from "$lib/components/form/FormTextInput.svelte";
+  import FormTextInput from "#lib/components/form/FormTextInput.svelte";
   import SolarSettingsBoldDuotone from "~icons/solar/settings-bold-duotone";
-  import FormNumberInput from "$lib/components/form/FormNumberInput.svelte";
-  import FormBoundCheckbox from "$lib/components/form/FormBoundCheckbox.svelte";
-  import DetectVTubeStudio from "$lib/sections/settings/DetectVTubeStudio.svelte";
+  import FormNumberInput from "#lib/components/form/FormNumberInput.svelte";
+  import FormBoundCheckbox from "#lib/components/form/FormBoundCheckbox.svelte";
+  import DetectVTubeStudio from "#lib/sections/settings/DetectVTubeStudio.svelte";
   import SolarPeopleNearbyBoldDuotone from "~icons/solar/people-nearby-bold-duotone";
   import SolarHeadphonesRoundBoldDuotone from "~icons/solar/headphones-round-bold-duotone";
   import {
     getAppContext,
     createAppDateMutation,
-  } from "$lib/api/runtimeAppData";
+  } from "#lib/api/runtimeAppData.ts";
   import {
     type AppData,
     EYES_MODE_VALUES,
     THROW_DIRECTION_VALUES,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
   import {
     getLogsEstimateSize,
     getExecutionsEstimateSize,
     getChatHistoryEstimateSize,
-  } from "$lib/api/data";
+  } from "#lib/api/data.ts";
 
   import EyesModeSelect from "./EyesModeSelect.svelte";
   import ThrowableDirectionSelect from "./ThrowableDirectionSelect.svelte";

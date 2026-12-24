@@ -1,5 +1,5 @@
 <script lang="ts">
-  import getBackendURL from "$lib/utils/url";
+  import getBackendURL from "#lib/utils/url.ts";
 
   import { getServerContext } from "../ServerProvider.svelte";
 

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import { formatDate, formatTime } from "$lib/utils/date";
-  import Button from "$lib/components/input/Button.svelte";
-  import { type ExecutionId, type ExecutionData } from "$lib/api/types";
+  import { formatDate, formatTime } from "#lib/utils/date.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import { type ExecutionId, type ExecutionData } from "#lib/api/types.ts";
   import SolarRefreshBoldDuotone from "~icons/solar/refresh-bold-duotone";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
-  import ExecutionMetadataDialog from "$lib/sections/executions/ExecutionMetadataDialog.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+  import ExecutionMetadataDialog from "#lib/sections/executions/ExecutionMetadataDialog.svelte";
 
   type Props = {
     executions: ExecutionData[];

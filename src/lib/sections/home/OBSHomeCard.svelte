@@ -1,15 +1,15 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
-  import Label from "$lib/components/Label.svelte";
-  import { setClipboard } from "$lib/utils/browser";
-  import Card from "$lib/components/card/Card.svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import Button from "$lib/components/input/Button.svelte";
-  import StatusIndicator from "$lib/components/StatusIndicator.svelte";
+  import Label from "#lib/components/Label.svelte";
+  import { setClipboard } from "#lib/utils/browser.ts";
+  import Card from "#lib/components/card/Card.svelte";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import StatusIndicator from "#lib/components/StatusIndicator.svelte";
   import {
     getAppContext,
     createOverlayURLQuery,
-  } from "$lib/api/runtimeAppData";
+  } from "#lib/api/runtimeAppData.ts";
 
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);

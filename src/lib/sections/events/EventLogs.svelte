@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { LogId, EventId, EventLog, LogsQuery } from "$lib/api/types";
+  import type { LogId, EventId, EventLog, LogsQuery } from "#lib/api/types.ts";
 
-  import LogsTable from "$lib/sections/logs/LogsTable.svelte";
-  import { getEventLogs, deleteEventLogs } from "$lib/api/eventModel";
+  import LogsTable from "#lib/sections/logs/LogsTable.svelte";
+  import { getEventLogs, deleteEventLogs } from "#lib/api/eventModel.ts";
 
   type Props = {
     id: EventId;

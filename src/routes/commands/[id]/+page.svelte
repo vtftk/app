@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { createCommandQuery } from "$lib/api/commandModel";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import CommandForm from "$lib/sections/commands/CommandForm.svelte";
+  import { createCommandQuery } from "#lib/api/commandModel.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import CommandForm from "#lib/sections/commands/CommandForm.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -21,7 +21,7 @@
   <CommandForm existing={commandQuery.data} />
 {:else}
   {#snippet actions()}
-    <a type="button" href={resolve("/commands")}>Back</a>
+    <a type="button" href={resolve("commands")}>Back</a>
   {/snippet}
 
   <PageLayoutList

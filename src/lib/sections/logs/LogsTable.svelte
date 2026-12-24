@@ -1,14 +1,14 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import { formatDate, formatTime } from "$lib/utils/date";
-  import Button from "$lib/components/input/Button.svelte";
+  import { formatDate, formatTime } from "#lib/utils/date.ts";
+  import Button from "#lib/components/input/Button.svelte";
   import SolarRefreshBoldDuotone from "~icons/solar/refresh-bold-duotone";
-  import { type LogId, type LogData, LoggingLevelStr } from "$lib/api/types";
+  import { type LogId, type LogData, LoggingLevelStr } from "#lib/api/types.ts";
   import SolarInfoCircleBoldDuotone from "~icons/solar/info-circle-bold-duotone";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
   import SolarDangerTriangleBoldDuotone from "~icons/solar/danger-triangle-bold-duotone";
 
   type Props = {

@@ -1,35 +1,35 @@
 <script lang="ts">
-  import type { Item, Sound } from "$lib/api/types";
+  import type { Item, Sound } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { filterNameSearch } from "$lib/utils/search";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
   import SettingsIcon from "~icons/solar/settings-bold";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
   import BallsIcon from "~icons/solar/balls-bold-duotone";
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Button from "$lib/components/input/Button.svelte";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
+  import Button from "#lib/components/input/Button.svelte";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
-  import { createSelection } from "$lib/utils/selection.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import { testThrow, testThrowBarrage } from "$lib/api/throwables";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import SoundPicker from "$lib/components/sounds/SoundPicker.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import ThrowableItem from "$lib/sections/throwables/ThrowableItem.svelte";
-  import VirtualOrderableGrid from "$lib/components/VirtualOrderableGrid.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
-  import PopoverCloseButton from "$lib/components/popover/PopoverCloseButton.svelte";
-  import BulkThrowableImport from "$lib/components/throwable/BulkThrowableImport.svelte";
+  import { createSelection } from "#lib/utils/selection.svelte.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import { testThrow, testThrowBarrage } from "#lib/api/throwables.ts";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import SoundPicker from "#lib/components/sounds/SoundPicker.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import ThrowableItem from "#lib/sections/throwables/ThrowableItem.svelte";
+  import VirtualOrderableGrid from "#lib/components/VirtualOrderableGrid.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+  import PopoverCloseButton from "#lib/components/popover/PopoverCloseButton.svelte";
+  import BulkThrowableImport from "#lib/components/throwable/BulkThrowableImport.svelte";
   import {
     updateItemOrder,
     bulkDeleteItems,
     createItemsQuery,
     bulkAppendItemSounds,
-  } from "$lib/api/itemModel";
+  } from "#lib/api/itemModel.ts";
 
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);
@@ -126,9 +126,9 @@
 
       <!-- Content for the "Test" button popover -->
       {#snippet content()}
-        <LinkButton href={resolve("/throwables/create")}>
-          Create Throwable
-        </LinkButton>
+        <LinkButton href={resolve("throwables/create")}
+          >Create Throwable</LinkButton
+        >
         <BulkThrowableImport />
       {/snippet}
     </PopoverButton>

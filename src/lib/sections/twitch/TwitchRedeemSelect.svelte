@@ -1,8 +1,8 @@
 <script lang="ts">
   import SolarRefreshBold from "~icons/solar/refresh-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import FormSelect from "$lib/components/form/FormSelect.svelte";
-  import { refreshRedeemsList, createGetRedeemsList } from "$lib/api/twitch";
+  import Button from "#lib/components/input/Button.svelte";
+  import FormSelect from "#lib/components/form/FormSelect.svelte";
+  import { refreshRedeemsList, createGetRedeemsList } from "#lib/api/twitch.ts";
 
   type Props = {
     id?: string;

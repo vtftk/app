@@ -3,39 +3,39 @@
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
-  import { type VEvent } from "$lib/api/types";
+  import { type VEvent } from "#lib/api/types.ts";
   import { validator } from "@felte/validator-zod";
-  import HTabs from "$lib/components/HTabs.svelte";
+  import HTabs from "#lib/components/HTabs.svelte";
   import { reporter } from "@felte/reporter-svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import Button from "$lib/components/input/Button.svelte";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
-  import { getEventTestingData } from "$lib/utils/eventTestData";
-  import CardButton from "$lib/components/card/CardButton.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import FormSection from "$lib/components/form/FormSection.svelte";
+  import { getEventTestingData } from "#lib/utils/eventTestData.ts";
+  import CardButton from "#lib/components/card/CardButton.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import FormSection from "#lib/components/form/FormSection.svelte";
   import SolarBookBoldDuotone from "~icons/solar/book-bold-duotone";
   import SolarGiftBoldDuotone from "~icons/solar/gift-bold-duotone";
-  import CodeEditor from "$lib/components/scripts/CodeEditor.svelte";
-  import FormSections from "$lib/components/form/FormSections.svelte";
+  import CodeEditor from "#lib/components/scripts/CodeEditor.svelte";
+  import FormSections from "#lib/components/form/FormSections.svelte";
   import SolarCard2BoldDuotone from "~icons/solar/card-2-bold-duotone";
   import SolarAltArrowLeftBold from "~icons/solar/alt-arrow-left-bold";
-  import FormTextInput from "$lib/components/form/FormTextInput.svelte";
-  import EnabledSwitch from "$lib/components/input/EnabledSwitch.svelte";
+  import FormTextInput from "#lib/components/form/FormTextInput.svelte";
+  import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
   import SolarReorderBoldDuotone from "~icons/solar/reorder-bold-duotone";
-  import { testEvent, createEvent, updateEvent } from "$lib/api/eventModel";
-  import FormNumberInput from "$lib/components/form/FormNumberInput.svelte";
+  import { testEvent, createEvent, updateEvent } from "#lib/api/eventModel.ts";
+  import FormNumberInput from "#lib/components/form/FormNumberInput.svelte";
   import SolarKeyboardBoldDuotone from "~icons/solar/keyboard-bold-duotone";
-  import TemplateEditor from "$lib/components/scripts/TemplateEditor.svelte";
+  import TemplateEditor from "#lib/components/scripts/TemplateEditor.svelte";
   import SolarCardSendBoldDuotone from "~icons/solar/card-send-bold-duotone";
   import SolarMoneyBagBoldDuotone from "~icons/solar/money-bag-bold-duotone";
   import SolarStopwatchBoldDuotone from "~icons/solar/stopwatch-bold-duotone";
   import SolarHandMoneyBoldDuotone from "~icons/solar/hand-money-bold-duotone";
   import SolarHandHeartBoldDuotone from "~icons/solar/hand-heart-bold-duotone";
-  import FormBoundCheckbox from "$lib/components/form/FormBoundCheckbox.svelte";
+  import FormBoundCheckbox from "#lib/components/form/FormBoundCheckbox.svelte";
   import SolarBasketballBoldDuotone from "~icons/solar/basketball-bold-duotone";
-  import ThrowablePicker from "$lib/components/throwable/ThrowablePicker.svelte";
+  import ThrowablePicker from "#lib/components/throwable/ThrowablePicker.svelte";
   import SolarCardReciveBoldDuotone from "~icons/solar/card-recive-bold-duotone";
   import SolarBoltCircleBoldDuotone from "~icons/solar/bolt-circle-bold-duotone";
   import SolarTextSquareBoldDuotone from "~icons/solar/text-square-bold-duotone";
@@ -50,7 +50,8 @@
     EventOutcomeType,
     EventTriggerType,
     ThrowableDataType,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
+
   import {
     eventSchema,
     getDefaultEvent,
@@ -60,7 +61,7 @@
     isEventTriggerWithInput,
     getThrowableDataDefaults,
     type EventTriggerTypeWithInput,
-  } from "$lib/schemas/event";
+  } from "#lib/schemas/event.ts";
 
   import EventLogs from "./EventLogs.svelte";
   import SoundSelect from "./SoundSelect.svelte";
@@ -99,7 +100,7 @@
       await save(values);
 
       if (!existing) {
-        goto(resolve("/events"));
+        goto(resolve("events"));
       }
     },
   });
@@ -935,9 +936,8 @@
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("/events")}>
-        <SolarAltArrowLeftBold />
-      </LinkButton>
+      <LinkButton href={resolve("events")}><SolarAltArrowLeftBold /></LinkButton
+      >
     {/snippet}
 
     {#snippet actions()}
@@ -1008,6 +1008,7 @@
               },
             ]
           : []),
+
         ...(existing !== undefined &&
         existing.config.outcome.type === EventOutcomeType.Script
           ? [

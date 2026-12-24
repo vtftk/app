@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { CreateSound } from "$lib/api/types";
+  import type { CreateSound } from "#lib/api/types.ts";
 
   import { toast } from "svelte-sonner";
-  import { uploadFile } from "$lib/api/data";
-  import { StorageFolder } from "$lib/api/types";
-  import { createSounds } from "$lib/api/soundModel";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { uploadFile } from "#lib/api/data.ts";
+  import { StorageFolder } from "#lib/api/types.ts";
+  import { createSounds } from "#lib/api/soundModel.ts";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
 
   import Button from "../input/Button.svelte";
 

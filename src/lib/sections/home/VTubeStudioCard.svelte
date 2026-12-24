@@ -1,13 +1,13 @@
 <script lang="ts">
   import { Debounced } from "runed";
   import { resolve } from "$app/paths";
-  import Label from "$lib/components/Label.svelte";
-  import Card from "$lib/components/card/Card.svelte";
-  import { createModelDataQuery } from "$lib/api/calibration";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import CardSkeleton from "$lib/components/card/CardSkeleton.svelte";
-  import StatusIndicator from "$lib/components/StatusIndicator.svelte";
-  import { getAppContext, isModelCalibrated } from "$lib/api/runtimeAppData";
+  import Label from "#lib/components/Label.svelte";
+  import Card from "#lib/components/card/Card.svelte";
+  import { createModelDataQuery } from "#lib/api/calibration.ts";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import CardSkeleton from "#lib/components/card/CardSkeleton.svelte";
+  import StatusIndicator from "#lib/components/StatusIndicator.svelte";
+  import { getAppContext, isModelCalibrated } from "#lib/api/runtimeAppData.ts";
 
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);
@@ -52,9 +52,9 @@
           {#if runtimeAppData.vtube_studio_auth}
             {#if modelCalibrated}
               <div class="actions">
-                <LinkButton href={resolve("/calibration")}>
-                  Recalibrate Model
-                </LinkButton>
+                <LinkButton href={resolve("calibration")}
+                  >Recalibrate Model</LinkButton
+                >
               </div>
             {:else}
               <span class="warning">
@@ -63,9 +63,9 @@
               </span>
 
               <div class="actions">
-                <LinkButton href={resolve("/calibration")}>
-                  Calibrate Model
-                </LinkButton>
+                <LinkButton href={resolve("calibration")}
+                  >Calibrate Model</LinkButton
+                >
               </div>
             {/if}
           {:else}

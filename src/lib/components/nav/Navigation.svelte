@@ -23,7 +23,7 @@
     <li>
       <NavButton
         icon={SolarBasketballBoldDuotone}
-        href={resolve("/throwables")}
+        href={resolve("throwables")}
         title="Throwables"
         text="Items that can be thrown"
       />
@@ -31,7 +31,7 @@
     <li>
       <NavButton
         icon={SolarBellBoldDuotone}
-        href={resolve("/events")}
+        href={resolve("events")}
         title="Events"
         text="Events that can trigger actions"
       />
@@ -39,7 +39,7 @@
     <li>
       <NavButton
         icon={SolarHeadphonesRoundSoundBoldDuotone}
-        href={resolve("/sounds")}
+        href={resolve("sounds")}
         title="Sounds"
         text="Sounds that can be triggered"
       />
@@ -47,7 +47,7 @@
     <li>
       <NavButton
         icon={SolarChatSquareCodeBoldDuotone}
-        href={resolve("/commands")}
+        href={resolve("commands")}
         title="Commands"
         text="Custom commands"
       />
@@ -55,7 +55,7 @@
     <li>
       <NavButton
         icon={SolarSettingsBoldDuotone}
-        href={resolve("/settings")}
+        href={resolve("settings")}
         title="Settings"
         text="Configuration options"
       />

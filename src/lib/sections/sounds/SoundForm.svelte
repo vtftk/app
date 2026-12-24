@@ -4,23 +4,23 @@
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
-  import { uploadFile } from "$lib/api/data";
+  import { uploadFile } from "#lib/api/data.ts";
   import { validator } from "@felte/validator-zod";
   import { reporter } from "@felte/reporter-svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Button from "$lib/components/input/Button.svelte";
-  import { type Sound, StorageFolder } from "$lib/api/types";
-  import { createSound, updateSound } from "$lib/api/soundModel";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import FormSlider from "$lib/components/form/FormSlider.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import SoundUpload from "$lib/components/form/SoundUpload.svelte";
-  import FormSection from "$lib/components/form/FormSection.svelte";
-  import FormSections from "$lib/components/form/FormSections.svelte";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import { type Sound, StorageFolder } from "#lib/api/types.ts";
+  import { createSound, updateSound } from "#lib/api/soundModel.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import FormSlider from "#lib/components/form/FormSlider.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import SoundUpload from "#lib/components/form/SoundUpload.svelte";
+  import FormSection from "#lib/components/form/FormSection.svelte";
+  import FormSections from "#lib/components/form/FormSections.svelte";
   import SolarAltArrowLeftBold from "~icons/solar/alt-arrow-left-bold";
-  import FormTextInput from "$lib/components/form/FormTextInput.svelte";
-  import FormErrorLabel from "$lib/components/form/FormErrorLabel.svelte";
+  import FormTextInput from "#lib/components/form/FormTextInput.svelte";
+  import FormErrorLabel from "#lib/components/form/FormErrorLabel.svelte";
 
   type Props = {
     existing?: Sound;
@@ -91,7 +91,7 @@
 
         // Go back to the list when creating rather than editing
         if (!existing) {
-          goto(resolve("/sounds"));
+          goto(resolve("sounds"));
         }
       },
     });
@@ -144,9 +144,8 @@
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("/sounds")}>
-        <SolarAltArrowLeftBold />
-      </LinkButton>
+      <LinkButton href={resolve("sounds")}><SolarAltArrowLeftBold /></LinkButton
+      >
     {/snippet}
 
     <!-- End actions -->

@@ -1,17 +1,17 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import type { Sound, SoundId } from "$lib/api/types";
+  import type { Sound, SoundId } from "#lib/api/types.ts";
 
-  import getBackendURL from "$lib/utils/url";
-  import { filterNameSearch } from "$lib/utils/search";
-  import { createSoundsQuery } from "$lib/api/soundModel";
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Button from "$lib/components/input/Button.svelte";
-  import Dialog from "$lib/components/dialog/Dialog.svelte";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import SoundPreview from "$lib/components/sounds/SoundPreview.svelte";
-  import DialogCloseButton from "$lib/components/dialog/DialogCloseButton.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
+  import { createSoundsQuery } from "#lib/api/soundModel.ts";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import Dialog from "#lib/components/dialog/Dialog.svelte";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import SoundPreview from "#lib/components/sounds/SoundPreview.svelte";
+  import DialogCloseButton from "#lib/components/dialog/DialogCloseButton.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
 
   import BulkSoundImport from "./BulkSoundImport.svelte";
   import { getServerContext } from "../ServerProvider.svelte";

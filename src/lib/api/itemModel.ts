@@ -6,7 +6,7 @@ import type {
   UpdateItem,
   UpdateOrdering,
   ItemWithImpactSounds,
-} from "$lib/api/types";
+} from "#lib/api/types.ts";
 
 import { invoke } from "@tauri-apps/api/core";
 import { createQuery, createMutation } from "@tanstack/svelte-query";

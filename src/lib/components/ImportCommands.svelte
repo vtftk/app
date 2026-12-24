@@ -1,7 +1,7 @@
 <script lang="ts">
   import ImportIcon from "~icons/solar/import-bold";
-  import { importCommands } from "$lib/api/commandModel";
-  import Button from "$lib/components/input/Button.svelte";
+  import { importCommands } from "#lib/api/commandModel.ts";
+  import Button from "#lib/components/input/Button.svelte";
 
   let inputElm: HTMLInputElement | undefined = $state();
 

@@ -1,28 +1,28 @@
 <script lang="ts">
-  import type { VEvent } from "$lib/api/types";
+  import type { VEvent } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import ExportIcon from "~icons/solar/export-bold";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { filterNameSearch } from "$lib/utils/search";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import EventItem from "$lib/sections/events/EventItem.svelte";
-  import { createSelection } from "$lib/utils/selection.svelte";
-  import ImportEvents from "$lib/components/ImportEvents.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import VirtualOrderableGrid from "$lib/components/VirtualOrderableGrid.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import Button from "#lib/components/input/Button.svelte";
+  import EventItem from "#lib/sections/events/EventItem.svelte";
+  import { createSelection } from "#lib/utils/selection.svelte.ts";
+  import ImportEvents from "#lib/components/ImportEvents.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import VirtualOrderableGrid from "#lib/components/VirtualOrderableGrid.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
   import {
     deleteEvents,
     exportEvents,
     updateEventOrder,
     createEventsQuery,
-  } from "$lib/api/eventModel";
+  } from "#lib/api/eventModel.ts";
 
   const eventsQuery = createEventsQuery();
 
@@ -69,7 +69,7 @@
   {#snippet actions()}
     <ImportEvents />
 
-    <LinkButton href={resolve("/events/create")}>Create</LinkButton>
+    <LinkButton href={resolve("events/create")}>Create</LinkButton>
   {/snippet}
 
   {#snippet beforeContent()}

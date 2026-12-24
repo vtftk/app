@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { VTubeStudioBroadcast } from "$lib/api/types";
+  import type { VTubeStudioBroadcast } from "#lib/api/types.ts";
 
-  import { detectVTubeStudio } from "$lib/api/data";
-  import { getErrorMessage } from "$lib/utils/error";
-  import Button from "$lib/components/input/Button.svelte";
-  import Dialog from "$lib/components/dialog/Dialog.svelte";
+  import { detectVTubeStudio } from "#lib/api/data.ts";
+  import { getErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import Dialog from "#lib/components/dialog/Dialog.svelte";
   import SolarCardSearchBoldDuotone from "~icons/solar/card-search-bold-duotone";
-  import DialogCloseButton from "$lib/components/dialog/DialogCloseButton.svelte";
+  import DialogCloseButton from "#lib/components/dialog/DialogCloseButton.svelte";
 
   type Props = {
     onChoosePort: (port: number) => void;

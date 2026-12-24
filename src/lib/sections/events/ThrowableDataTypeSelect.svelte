@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { ThrowableDataType } from "$lib/api/types";
-  import FormSelect from "$lib/components/form/FormSelect.svelte";
+  import { ThrowableDataType } from "#lib/api/types.ts";
+  import FormSelect from "#lib/components/form/FormSelect.svelte";
 
   type Props = {
     id?: string;

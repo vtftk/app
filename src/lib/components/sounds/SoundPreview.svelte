@@ -2,7 +2,7 @@
   import { toast } from "svelte-sonner";
   import PlayIcon from "~icons/solar/play-bold";
   import StopIcon from "~icons/solar/stop-bold";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
 
   type Props = {
     src: string;

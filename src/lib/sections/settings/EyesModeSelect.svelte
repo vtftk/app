@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { EyesMode } from "$lib/api/types";
-  import FormSelect from "$lib/components/form/FormSelect.svelte";
+  import { EyesMode } from "#lib/api/types.ts";
+  import FormSelect from "#lib/components/form/FormSelect.svelte";
 
   type Props = {
     id: string;

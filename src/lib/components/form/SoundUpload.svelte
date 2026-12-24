@@ -1,5 +1,5 @@
 <script lang="ts">
-  import getBackendURL from "$lib/utils/url";
+  import getBackendURL from "#lib/utils/url.ts";
 
   import Button from "../input/Button.svelte";
   import FormErrorLabel from "./FormErrorLabel.svelte";
