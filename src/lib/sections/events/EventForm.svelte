@@ -331,8 +331,9 @@
 {#snippet outcomeThrowableAmount()}
   {#if $data.config.outcome.type === EventOutcomeType.Throwable || $data.config.outcome.type === EventOutcomeType.ThrowBits || $data.config.outcome.type === EventOutcomeType.ChannelEmotes}
     {#if isEventTriggerWithInput($data.config.trigger.type)}
-      {@const { label, description } =
-        EVENT_TRIGGER_INPUT_LABEL[$data.config.trigger.type]!}
+      {const { label, description } = $derived(
+        EVENT_TRIGGER_INPUT_LABEL[$data.config.trigger.type]!,
+      )}
       <!-- Option to use input amount -->
       <FormBoundCheckbox
         name="config.outcome.amount.use_input_amount"
