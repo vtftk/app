@@ -96,8 +96,10 @@
   <div class="item__content">
     <div class="item__image-wrapper">
       <img
-        class="item__image"
-        class:item__image--pixelate={config.config.image.pixelate}
+        class={[
+          "item__image",
+          { "item__image--pixelate": config.config.image.pixelate },
+        ]}
         src={getBackendURL(serverContext, config.config.image.src)}
         alt="Throwable"
         loading="lazy"

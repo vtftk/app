@@ -102,9 +102,13 @@
                     {#snippet child({ props, selected, highlighted })}
                       <div
                         {...props}
-                        class="item"
-                        class:item--selected={selected}
-                        class:item--highlighted={highlighted}
+                        class={[
+                          "item",
+                          {
+                            "item--selected": selected,
+                            "item--highlighted": highlighted,
+                          },
+                        ]}
                       >
                         {@render item(value)}
                       </div>

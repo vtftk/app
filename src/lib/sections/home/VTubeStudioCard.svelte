@@ -52,9 +52,9 @@
           {#if runtimeAppData.vtube_studio_auth}
             {#if modelCalibrated}
               <div class="actions">
-                <LinkButton href={resolve("calibration")}
-                  >Recalibrate Model</LinkButton
-                >
+                <LinkButton href={resolve("calibration")}>
+                  Recalibrate Model
+                </LinkButton>
               </div>
             {:else}
               <span class="warning">
@@ -63,9 +63,9 @@
               </span>
 
               <div class="actions">
-                <LinkButton href={resolve("calibration")}
-                  >Calibrate Model</LinkButton
-                >
+                <LinkButton href={resolve("calibration")}>
+                  Calibrate Model
+                </LinkButton>
               </div>
             {/if}
           {:else}

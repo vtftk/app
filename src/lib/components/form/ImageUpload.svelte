@@ -66,8 +66,7 @@
 </script>
 
 <button
-  class="container"
-  class:container--dropping={dragging}
+  class={["container", { "container--dropping": dragging }]}
   data-active={currentImage.current !== undefined}
   type="button"
   onclick={() => {
@@ -81,8 +80,7 @@
     {#if currentImage.current !== undefined}
       <div class="image-preview-container">
         <img
-          class="image-preview"
-          class:image-preview--pixelate={pixelated}
+          class={["image-preview", { "image-preview--pixelate": pixelated }]}
           src={getBackendURL(serverContext, currentImage.current)}
           alt="Preview"
           style="transform: scale({scale});"

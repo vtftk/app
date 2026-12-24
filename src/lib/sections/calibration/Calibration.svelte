@@ -77,7 +77,7 @@
 </script>
 
 {#snippet step({ step, label }: { step: number; label: string })}
-  <div class="step" class:step--complete={currentStep >= step}>
+  <div class={["step", { "step--complete": currentStep >= step }]}>
     <span class="step__line"></span>
     <span class="step__number">{step}</span>
     <span class="step__label">{label}</span>
@@ -187,10 +187,10 @@
           </div>
         </div>
       {:else if calibrationStep == CalibrationStep.Complete}
-        <Aside severity="success"
-          >Calibration complete, you can now throw items at your model. Press
-          the "Close" button to return to the Home tab or press any other tab on
-          the sidebar
+        <Aside severity="success">
+          Calibration complete, you can now throw items at your model. Press the
+          "Close" button to return to the Home tab or press any other tab on the
+          sidebar
         </Aside>
       {/if}
     </div>

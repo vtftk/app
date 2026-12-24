@@ -60,7 +60,8 @@
     onclick={() => {
       inputElm?.click();
     }}
-    >{currentSound ? "Replace" : "Select"} Sound
+  >
+    {currentSound ? "Replace" : "Select"} Sound
   </Button>
 
   <input

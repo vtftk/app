@@ -30,9 +30,8 @@
 <button
   {...buttonProps}
   type="button"
-  class="item"
+  class={["item", { "item--selected": selected }]}
   data-item-color={color}
-  class:item--selected={selected}
 >
   <div class="item-top">
     <div class="item__icon">

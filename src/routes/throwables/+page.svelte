@@ -126,9 +126,9 @@
 
       <!-- Content for the "Test" button popover -->
       {#snippet content()}
-        <LinkButton href={resolve("throwables/create")}
-          >Create Throwable</LinkButton
-        >
+        <LinkButton href={resolve("throwables/create")}>
+          Create Throwable
+        </LinkButton>
         <BulkThrowableImport />
       {/snippet}
     </PopoverButton>
