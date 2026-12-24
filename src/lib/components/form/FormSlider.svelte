@@ -1,5 +1,6 @@
 <script lang="ts">
   import { createField } from "felte";
+  import { fromAction } from "svelte/attachments";
   import Slider from "#lib/components/input/Slider.svelte";
   import { Slider as BitsSlider, type WithoutChildren } from "bits-ui";
 
@@ -59,7 +60,7 @@
     </div>
 
     <input
-      use:field
+      {@attach fromAction(field)}
       data-felte-keep-on-remove
       type="number"
       {id}
