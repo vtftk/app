@@ -5,6 +5,7 @@
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
   import { uploadFile } from "#lib/api/data.ts";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
   import { reporter } from "@felte/reporter-svelte";
   import { toastErrorMessage } from "#lib/utils/error.ts";
@@ -135,7 +136,7 @@
   }
 </script>
 
-<form use:form>
+<form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Sound" : "Create Sound"}
     description={existing
@@ -144,8 +145,9 @@
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("sounds")}><SolarAltArrowLeftBold /></LinkButton
-      >
+      <LinkButton href={resolve("sounds")}>
+        <SolarAltArrowLeftBold />
+      </LinkButton>
     {/snippet}
 
     <!-- End actions -->

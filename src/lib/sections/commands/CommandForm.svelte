@@ -4,6 +4,7 @@
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
   import HTabs from "#lib/components/HTabs.svelte";
   import { reporter } from "@felte/reporter-svelte";
@@ -436,7 +437,7 @@ return message;
   {/if}
 {/snippet}
 
-<form use:form>
+<form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Command" : "Create Command"}
     description={existing
@@ -445,9 +446,9 @@ return message;
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("commands")}
-        ><SolarAltArrowLeftBold /></LinkButton
-      >
+      <LinkButton href={resolve("commands")}>
+        <SolarAltArrowLeftBold />
+      </LinkButton>
     {/snippet}
 
     <!-- End actions -->

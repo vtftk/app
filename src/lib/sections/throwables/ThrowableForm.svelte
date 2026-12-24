@@ -4,23 +4,24 @@
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
   import { uploadFile } from "#lib/api/data.ts";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
   import HTabs from "#lib/components/HTabs.svelte";
   import { reporter } from "@felte/reporter-svelte";
   import { toastErrorMessage } from "#lib/utils/error.ts";
   import BallsIcon from "~icons/solar/balls-bold-duotone";
-  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import Button from "#lib/components/input/Button.svelte";
-  import { createItem, updateItem } from "#lib/api/itemModel.ts";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
+  import { createItem, updateItem } from "#lib/api/itemModel.ts";
   import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
   import FormSlider from "#lib/components/form/FormSlider.svelte";
-  import { itemSchema, type ItemSchema } from "#lib/schemas/item.ts";
   import LinkButton from "#lib/components/input/LinkButton.svelte";
   import ImageUpload from "#lib/components/form/ImageUpload.svelte";
-  import { testThrow, testThrowBarrage } from "#lib/api/throwables.ts";
   import FormSection from "#lib/components/form/FormSection.svelte";
+  import { itemSchema, type ItemSchema } from "#lib/schemas/item.ts";
   import SoundPicker from "#lib/components/sounds/SoundPicker.svelte";
+  import { testThrow, testThrowBarrage } from "#lib/api/throwables.ts";
   import SolarAltArrowLeftBold from "~icons/solar/alt-arrow-left-bold";
   import FormTextInput from "#lib/components/form/FormTextInput.svelte";
   import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
@@ -344,7 +345,7 @@
   </FormSection>
 {/snippet}
 
-<form use:form>
+<form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Throwable" : "Create Throwable"}
     description={existing
@@ -353,9 +354,9 @@
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("throwables")}
-        ><SolarAltArrowLeftBold /></LinkButton
-      >
+      <LinkButton href={resolve("throwables")}>
+        <SolarAltArrowLeftBold />
+      </LinkButton>
     {/snippet}
 
     <!-- End actions -->

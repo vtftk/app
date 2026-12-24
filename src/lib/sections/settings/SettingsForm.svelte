@@ -2,12 +2,13 @@
   import { z } from "zod";
   import { createForm } from "felte";
   import { toast } from "svelte-sonner";
-  import { minMax } from "#lib/utils/validation.ts";
-  import { formatBytes } from "#lib/utils/format.ts";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
   import HTabs from "#lib/components/HTabs.svelte";
   import Aside from "#lib/components/Aside.svelte";
+  import { minMax } from "#lib/utils/validation.ts";
   import { reporter } from "@felte/reporter-svelte";
+  import { formatBytes } from "#lib/utils/format.ts";
   import { toastErrorMessage } from "#lib/utils/error.ts";
   import Button from "#lib/components/input/Button.svelte";
   import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
@@ -661,7 +662,7 @@
   <Button type="submit">Save</Button>
 {/snippet}
 
-<form use:form class="container">
+<form {@attach fromAction(form)} class="container">
   <PageLayoutList
     title="Settings"
     description="Configuration for the entire app"

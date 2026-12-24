@@ -3,6 +3,7 @@
   import type { UpdateOrdering } from "#lib/api/types.ts";
 
   import { onMount } from "svelte";
+  import { fromAction } from "svelte/attachments";
   import { passiveEventArg } from "#lib/utils/browser.ts";
   import {
     dndzone,
@@ -212,11 +213,11 @@
   <div
     style={`height:${totalSize}px;`}
     class="grid"
-    use:dndzone={{
+    {@attach fromAction(dndzone, () => ({
       items,
       dragDisabled: disableOrdering,
       transformDraggedElement,
-    }}
+    }))}
     onconsider={handleDndConsider}
     onfinalize={handleDndFinalize}
   >

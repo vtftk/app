@@ -13,6 +13,10 @@
   import UpdateNotification from "#lib/components/update/UpdateNotification.svelte";
   import InternalServerProvider from "#lib/components/InternalServerProvider.svelte";
   import GlobalConfirmDialog from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+
+  import type { LayoutProps } from "./$types";
+
+  const { children }: LayoutProps = $props();
 </script>
 
 <!-- Toast popup provider -->
@@ -37,7 +41,7 @@
                 <div class="skeleton" style="width: 80%; height: 1rem;"></div>
               </div>
             {:else}
-              <slot />
+              {@render children?.()}
             {/if}
           </div>
         {/key}
