@@ -1,9 +1,10 @@
 <script lang="ts" generics="T extends { id: string }">
   import type { Snippet } from "svelte";
-  import type { UpdateOrdering } from "$lib/api/types";
+  import type { UpdateOrdering } from "#lib/api/types.ts";
 
   import { onMount } from "svelte";
-  import { passiveEventArg } from "$lib/utils/browser";
+  import { fromAction } from "svelte/attachments";
+  import { passiveEventArg } from "#lib/utils/browser.ts";
   import {
     dndzone,
     type DndEvent,
@@ -212,11 +213,11 @@
   <div
     style={`height:${totalSize}px;`}
     class="grid"
-    use:dndzone={{
+    {@attach fromAction(dndzone, () => ({
       items,
       dragDisabled: disableOrdering,
       transformDraggedElement,
-    }}
+    }))}
     onconsider={handleDndConsider}
     onfinalize={handleDndFinalize}
   >

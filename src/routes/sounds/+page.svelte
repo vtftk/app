@@ -1,27 +1,27 @@
 <script lang="ts">
-  import type { Sound } from "$lib/api/types";
+  import type { Sound } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { filterNameSearch } from "$lib/utils/search";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import SoundItem from "$lib/sections/sounds/SoundItem.svelte";
-  import { createSelection } from "$lib/utils/selection.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import BulkSoundImport from "$lib/components/sounds/BulkSoundImport.svelte";
-  import VirtualOrderableGrid from "$lib/components/VirtualOrderableGrid.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import Button from "#lib/components/input/Button.svelte";
+  import SoundItem from "#lib/sections/sounds/SoundItem.svelte";
+  import { createSelection } from "#lib/utils/selection.svelte.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import BulkSoundImport from "#lib/components/sounds/BulkSoundImport.svelte";
+  import VirtualOrderableGrid from "#lib/components/VirtualOrderableGrid.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
   import {
     deleteSounds,
     updateSoundOrder,
     createSoundsQuery,
-  } from "$lib/api/soundModel";
+  } from "#lib/api/soundModel.ts";
 
   const soundsQuery = createSoundsQuery();
 
@@ -60,7 +60,7 @@
       Create
 
       {#snippet content()}
-        <LinkButton href={resolve("/sounds/create")}>Create Sound</LinkButton>
+        <LinkButton href={resolve("sounds/create")}>Create Sound</LinkButton>
         <BulkSoundImport />
       {/snippet}
     </PopoverButton>

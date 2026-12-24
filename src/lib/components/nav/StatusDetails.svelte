@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { createModelDataQuery } from "$lib/api/calibration";
-  import { createIsAuthenticatedQuery } from "$lib/api/twitch";
-  import { getAppContext, isModelCalibrated } from "$lib/api/runtimeAppData";
+  import { createModelDataQuery } from "#lib/api/calibration.ts";
+  import { createIsAuthenticatedQuery } from "#lib/api/twitch.ts";
+  import { getAppContext, isModelCalibrated } from "#lib/api/runtimeAppData.ts";
 
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);

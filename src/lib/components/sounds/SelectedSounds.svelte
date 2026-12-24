@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createSoundsQuery } from "$lib/api/soundModel";
+  import { createSoundsQuery } from "#lib/api/soundModel.ts";
 
   type Props = {
     soundIds: string[];

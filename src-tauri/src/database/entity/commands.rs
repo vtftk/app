@@ -6,7 +6,7 @@ use crate::database::{DbErr, DbPool, DbResult};
 use chrono::{DateTime, Utc};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 use uuid::Uuid;
 
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
@@ -193,8 +193,10 @@ impl CommandModel {
                 END
             "#
             );
-
-            let mut query = sqlx::query(&sql);
+            // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+            // input has no user controlled values
+            let sql = AssertSqlSafe(sql);
+            let mut query = sqlx::query(sql);
 
             for order in order_chunk {
                 query = query.bind(order.id).bind(order.order);

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
   import { invoke } from "@tauri-apps/api/core";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { getAppContext } from "$lib/api/runtimeAppData";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import { check, Update } from "@tauri-apps/plugin-updater";
 
   const appContext = getAppContext();

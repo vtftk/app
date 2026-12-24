@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { minMax } from "$lib/utils/validation";
+import { minMax } from "#lib/utils/validation.ts";
 import {
   EventOutcomeType,
   EventTriggerType,
   ThrowableDataType,
   MinimumRequiredRole,
   MINIMUM_REQUIRED_ROLE_VALUES,
-} from "$lib/api/types";
+} from "#lib/api/types.ts";
 
 export const eventTriggerSchema = z.discriminatedUnion("type", [
   z.object({

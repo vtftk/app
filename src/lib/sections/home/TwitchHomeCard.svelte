@@ -1,17 +1,17 @@
 <script lang="ts">
   import { Debounced } from "runed";
   import { toast } from "svelte-sonner";
-  import Label from "$lib/components/Label.svelte";
-  import Card from "$lib/components/card/Card.svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import Button from "$lib/components/input/Button.svelte";
-  import { getTwitchOAuthURI } from "$lib/api/runtimeAppData";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import CardSkeleton from "$lib/components/card/CardSkeleton.svelte";
-  import { logout, createIsAuthenticatedQuery } from "$lib/api/twitch";
+  import Label from "#lib/components/Label.svelte";
+  import Card from "#lib/components/card/Card.svelte";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import { getTwitchOAuthURI } from "#lib/api/runtimeAppData.ts";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import CardSkeleton from "#lib/components/card/CardSkeleton.svelte";
+  import { logout, createIsAuthenticatedQuery } from "#lib/api/twitch.ts";
   import StatusIndicator, {
     type StatusColor,
-  } from "$lib/components/StatusIndicator.svelte";
+  } from "#lib/components/StatusIndicator.svelte";
 
   const isAuthenticated = createIsAuthenticatedQuery();
 

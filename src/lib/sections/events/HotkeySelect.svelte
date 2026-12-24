@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { getAppContext } from "$lib/api/runtimeAppData";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import SolarRefreshBold from "~icons/solar/refresh-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import FormSelect from "$lib/components/form/FormSelect.svelte";
+  import Button from "#lib/components/input/Button.svelte";
+  import FormSelect from "#lib/components/form/FormSelect.svelte";
 
   type Props = {
     id?: string;

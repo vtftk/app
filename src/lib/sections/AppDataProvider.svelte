@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { AppData, RuntimeAppData } from "$lib/api/types";
+  import type { AppData, RuntimeAppData } from "#lib/api/types.ts";
 
   import { setContext, type Snippet } from "svelte";
   import {
     APP_CONTEXT_KEY,
     createAppDataQuery,
     createRuntimeAppDataQuery,
-  } from "$lib/api/runtimeAppData";
+  } from "#lib/api/runtimeAppData.ts";
 
   type Props = {
     children: Snippet;

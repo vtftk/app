@@ -4,7 +4,7 @@ import type {
   CreateSound,
   UpdateSound,
   UpdateOrdering,
-} from "$lib/api/types";
+} from "#lib/api/types.ts";
 
 import { invoke } from "@tauri-apps/api/core";
 import { createQuery } from "@tanstack/svelte-query";

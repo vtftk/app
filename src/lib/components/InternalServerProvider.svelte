@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
-  import { getServerPort } from "$lib/api/data";
+  import { getServerPort } from "#lib/api/data.ts";
 
   import ServerProvider from "./ServerProvider.svelte";
 

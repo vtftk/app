@@ -14,7 +14,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 [build-dependencies]
 tauri-build = { version = "2.6.3", features = [] }
 # Deno core for compiling runtime snapshot
-deno_core = "0.409.0"
+deno_core = "0.415.0"
 
 [dependencies]
 # Tauri for frontend UI and its plugins
@@ -25,7 +25,7 @@ tauri-plugin-dialog = "2.7.2"
 tauri-plugin-opener = "2.7.0"
 
 # Twitch API for working with twitch
-twitch_api = { version = "0.7.2", features = [
+twitch_api = { version = "0.8.0", features = [
     "helix",
     "eventsub",
     "all",
@@ -33,7 +33,7 @@ twitch_api = { version = "0.7.2", features = [
 ] }
 
 # Websocket client for twitch event sub
-tokio-tungstenite = { version = "0.28.0", features = [
+tokio-tungstenite = { version = "0.30.0", features = [
     "rustls-tls-native-roots",
 ] }
 
@@ -43,16 +43,11 @@ serde_json = "1.0.145"
 serde_with = "3.16.1"
 
 # HTTP
-reqwest = { version = "0.12.24", default-features = false, features = [
-    "json",
-    "charset",
-    "http2",
-    "rustls-tls",
-] }
+reqwest = { version = "0.13.5", features = ["json"] }
 
 # HTTP server
 axum = { version = "0.8.7", features = ["ws", "macros"] }
-tower-http = { version = "0.6.7", features = ["cors"] }
+tower-http = { version = "0.7.1", features = ["cors"] }
 
 # Error handling
 anyhow = "1.0.100"
@@ -74,23 +69,23 @@ log = "0.4.28"
 env_logger = "0.11.8"
 
 # JavaScript runtime
-deno_core = "0.409.0"
+deno_core = "0.415.0"
 deno_error = "0.7.1"
 
 # Date & Time
 chrono = { version = "0.4.42", features = ["serde"] }
 
 # String enums
-strum = { version = "0.27.2", features = ["derive"] }
+strum = { version = "0.28.0", features = ["derive"] }
 
 # Iterator utils
-itertools = "0.14.0"
+itertools = "0.16.0"
 
 # Fast blocking locks
-parking_lot = "0.12.5"
+parking_lot = "0.13.0"
 
 [dependencies.sqlx]
-version = "0.8.6"
+version = "0.9.1"
 features = [
     "runtime-tokio",
     "tls-rustls",

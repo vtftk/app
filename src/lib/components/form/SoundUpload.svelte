@@ -1,5 +1,6 @@
 <script lang="ts">
-  import getBackendURL from "$lib/utils/url";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { createFileObjectURL } from "#lib/utils/formFileObjectURL.svelte.ts";
 
   import Button from "../input/Button.svelte";
   import FormErrorLabel from "./FormErrorLabel.svelte";
@@ -12,19 +13,20 @@
     label: string;
 
     // Existing source URL
-    existing?: string;
+    value?: File | string;
 
     volume?: number;
 
     onChangeSound: (sound: File | null) => void;
   };
 
-  const { id, name, label, existing, volume, onChangeSound }: Props = $props();
+  const { id, name, label, value, volume, onChangeSound }: Props = $props();
 
   const serverContext = getServerContext();
 
   let inputElm: HTMLInputElement | undefined = $state();
-  let currentSound = $state(existing);
+
+  const currentSound = createFileObjectURL(() => value);
 
   /**
    * Handle updates to the current sound to
@@ -37,13 +39,6 @@
     if (!files) return;
 
     const file = files.item(0);
-
-    if (file) {
-      currentSound = URL.createObjectURL(file);
-    } else {
-      currentSound = undefined;
-    }
-
     onChangeSound(file);
   }
 </script>
@@ -52,8 +47,11 @@
   <label for={id}>{label}</label>
 
   <div class="sound-preview-wrapper">
-    {#if currentSound !== undefined}
-      <SoundPreview src={getBackendURL(serverContext, currentSound)} {volume} />
+    {#if currentSound.current !== undefined}
+      <SoundPreview
+        src={getBackendURL(serverContext, currentSound.current)}
+        {volume}
+      />
     {/if}
   </div>
 
@@ -62,7 +60,8 @@
     onclick={() => {
       inputElm?.click();
     }}
-    >{currentSound ? "Replace" : "Select"} Sound
+  >
+    {currentSound ? "Replace" : "Select"} Sound
   </Button>
 
   <input

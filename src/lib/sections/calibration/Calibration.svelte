@@ -3,11 +3,11 @@
   import { onMount, onDestroy } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
-  import Aside from "$lib/components/Aside.svelte";
-  import { CalibrationStep } from "$lib/api/calibration";
-  import Button from "$lib/components/input/Button.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
+  import Aside from "#lib/components/Aside.svelte";
+  import { CalibrationStep } from "#lib/api/calibration.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
   import SolarSquareArrowUpBoldDuotone from "~icons/solar/square-arrow-up-bold-duotone";
   import SolarSquareArrowDownBoldDuotone from "~icons/solar/square-arrow-down-bold-duotone";
 
@@ -77,7 +77,7 @@
 </script>
 
 {#snippet step({ step, label }: { step: number; label: string })}
-  <div class="step" class:step--complete={currentStep >= step}>
+  <div class={["step", { "step--complete": currentStep >= step }]}>
     <span class="step__line"></span>
     <span class="step__number">{step}</span>
     <span class="step__label">{label}</span>
@@ -187,10 +187,10 @@
           </div>
         </div>
       {:else if calibrationStep == CalibrationStep.Complete}
-        <Aside severity="success"
-          >Calibration complete, you can now throw items at your model. Press
-          the "Close" button to return to the Home tab or press any other tab on
-          the sidebar
+        <Aside severity="success">
+          Calibration complete, you can now throw items at your model. Press the
+          "Close" button to return to the Home tab or press any other tab on the
+          sidebar
         </Aside>
       {/if}
     </div>

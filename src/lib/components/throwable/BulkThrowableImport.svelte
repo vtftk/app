@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { CreateItem, ItemImageConfig } from "$lib/api/types";
+  import type { CreateItem, ItemImageConfig } from "#lib/api/types.ts";
 
   import { toast } from "svelte-sonner";
-  import { uploadFile } from "$lib/api/data";
-  import { StorageFolder } from "$lib/api/types";
-  import { bulkCreateItem } from "$lib/api/itemModel";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { uploadFile } from "#lib/api/data.ts";
+  import { StorageFolder } from "#lib/api/types.ts";
+  import { bulkCreateItem } from "#lib/api/itemModel.ts";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
 
   import Button from "../input/Button.svelte";
 

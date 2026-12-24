@@ -1,28 +1,28 @@
 <script lang="ts">
-  import type { Command } from "$lib/api/types";
+  import type { Command } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import ExportIcon from "~icons/solar/export-bold";
-  import { toastErrorMessage } from "$lib/utils/error";
-  import { filterNameSearch } from "$lib/utils/search";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import { createSelection } from "$lib/utils/selection.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import ImportCommands from "$lib/components/ImportCommands.svelte";
-  import CommandItem from "$lib/sections/commands/CommandItem.svelte";
-  import VirtualOrderableGrid from "$lib/components/VirtualOrderableGrid.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import Button from "#lib/components/input/Button.svelte";
+  import { createSelection } from "#lib/utils/selection.svelte.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import ImportCommands from "#lib/components/ImportCommands.svelte";
+  import CommandItem from "#lib/sections/commands/CommandItem.svelte";
+  import VirtualOrderableGrid from "#lib/components/VirtualOrderableGrid.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
   import {
     exportCommands,
     updateCommandOrder,
     bulkDeleteCommands,
     createCommandsQuery,
-  } from "$lib/api/commandModel";
+  } from "#lib/api/commandModel.ts";
 
   const commandsQuery = createCommandsQuery();
 
@@ -66,7 +66,7 @@
   {#snippet actions()}
     <ImportCommands />
 
-    <LinkButton href={resolve("/commands/create")}>Create</LinkButton>
+    <LinkButton href={resolve("commands/create")}>Create</LinkButton>
   {/snippet}
 
   {#snippet beforeContent()}

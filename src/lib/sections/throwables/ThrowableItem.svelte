@@ -1,23 +1,23 @@
 <script lang="ts">
-  import type { Item } from "$lib/api/types";
+  import type { Item } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import getBackendURL from "$lib/utils/url";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import SettingsIcon from "~icons/solar/settings-bold";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import { deleteItemMutation } from "$lib/api/itemModel";
+  import { deleteItemMutation } from "#lib/api/itemModel.ts";
   import BallsIcon from "~icons/solar/balls-bold-duotone";
-  import Button from "$lib/components/input/Button.svelte";
+  import Button from "#lib/components/input/Button.svelte";
   import SolarMenuDotsBold from "~icons/solar/menu-dots-bold";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import { getServerContext } from "$lib/components/ServerProvider.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
-  import PopoverCloseButton from "$lib/components/popover/PopoverCloseButton.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import { getServerContext } from "#lib/components/ServerProvider.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+  import PopoverCloseButton from "#lib/components/popover/PopoverCloseButton.svelte";
 
   type Props = {
     config: Item;
@@ -96,8 +96,10 @@
   <div class="item__content">
     <div class="item__image-wrapper">
       <img
-        class="item__image"
-        class:item__image--pixelate={config.config.image.pixelate}
+        class={[
+          "item__image",
+          { "item__image--pixelate": config.config.image.pixelate },
+        ]}
         src={getBackendURL(serverContext, config.config.image.src)}
         alt="Throwable"
         loading="lazy"

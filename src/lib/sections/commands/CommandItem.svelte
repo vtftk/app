@@ -1,19 +1,19 @@
 <script lang="ts">
-  import type { Command } from "$lib/api/types";
+  import type { Command } from "#lib/api/types.ts";
 
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import SettingsIcon from "~icons/solar/settings-bold";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
+  import Button from "#lib/components/input/Button.svelte";
   import SolarMenuDotsBold from "~icons/solar/menu-dots-bold";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import { deleteCommand, updateCommand } from "$lib/api/commandModel";
-  import EnabledSwitch from "$lib/components/input/EnabledSwitch.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import { deleteCommand, updateCommand } from "#lib/api/commandModel.ts";
+  import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
 
   type Props = {
     config: Command;

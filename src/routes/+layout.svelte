@@ -1,18 +1,22 @@
 <script lang="ts">
   // Apply global styling
-  import "$lib/styles/global.css";
+  import "#lib/styles/global.css";
   // Font family for code editor
   import "@fontsource/jetbrains-mono";
   import { fly } from "svelte/transition";
   import { page, navigating } from "$app/state";
-  import { queryClient } from "$lib/api/client";
-  import Sidebar from "$lib/components/nav/Sidebar.svelte";
-  import AppToaster from "$lib/components/AppToaster.svelte";
+  import { queryClient } from "#lib/api/client.ts";
+  import Sidebar from "#lib/components/nav/Sidebar.svelte";
+  import AppToaster from "#lib/components/AppToaster.svelte";
   import { QueryClientProvider } from "@tanstack/svelte-query";
-  import AppDataProvider from "$lib/sections/AppDataProvider.svelte";
-  import UpdateNotification from "$lib/components/update/UpdateNotification.svelte";
-  import InternalServerProvider from "$lib/components/InternalServerProvider.svelte";
-  import GlobalConfirmDialog from "$lib/components/dialog/GlobalConfirmDialog.svelte";
+  import AppDataProvider from "#lib/sections/AppDataProvider.svelte";
+  import UpdateNotification from "#lib/components/update/UpdateNotification.svelte";
+  import InternalServerProvider from "#lib/components/InternalServerProvider.svelte";
+  import GlobalConfirmDialog from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+
+  import type { LayoutProps } from "./$types";
+
+  const { children }: LayoutProps = $props();
 </script>
 
 <!-- Toast popup provider -->
@@ -37,7 +41,7 @@
                 <div class="skeleton" style="width: 80%; height: 1rem;"></div>
               </div>
             {:else}
-              <slot />
+              {@render children?.()}
             {/if}
           </div>
         {/key}

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Item } from "$lib/api/types";
+  import type { Item } from "#lib/api/types.ts";
 
-  import getBackendURL from "$lib/utils/url";
-  import { filterNameSearch } from "$lib/utils/search";
-  import { createItemsQuery } from "$lib/api/itemModel";
-  import Dialog from "$lib/components/dialog/Dialog.svelte";
-  import SearchInput from "$lib/components/form/SearchInput.svelte";
-  import DialogCloseButton from "$lib/components/dialog/DialogCloseButton.svelte";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { filterNameSearch } from "#lib/utils/search.ts";
+  import { createItemsQuery } from "#lib/api/itemModel.ts";
+  import Dialog from "#lib/components/dialog/Dialog.svelte";
+  import SearchInput from "#lib/components/form/SearchInput.svelte";
+  import DialogCloseButton from "#lib/components/dialog/DialogCloseButton.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
 
   import { getServerContext } from "../ServerProvider.svelte";
 

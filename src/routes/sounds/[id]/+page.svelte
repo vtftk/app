@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { createSoundQuery } from "$lib/api/soundModel";
-  import SoundForm from "$lib/sections/sounds/SoundForm.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
+  import { createSoundQuery } from "#lib/api/soundModel.ts";
+  import SoundForm from "#lib/sections/sounds/SoundForm.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -21,7 +21,7 @@
   <SoundForm existing={soundQuery.data} />
 {:else}
   {#snippet actions()}
-    <a type="button" href={resolve("/sounds")}>Back</a>
+    <a type="button" href={resolve("sounds")}>Back</a>
   {/snippet}
 
   <PageLayoutList

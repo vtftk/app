@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 use uuid::Uuid;
 
 use crate::database::{DbPool, DbResult};
@@ -113,7 +113,10 @@ impl SoundModel {
 
         let placeholders = std::iter::repeat_n('?', ids.len()).join(",");
         let sql = format!(r#"SELECT * FROM "sounds" WHERE "id" IN ({placeholders})"#);
-        let mut query = sqlx::query_as(&sql);
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query_as(sql);
 
         for id in ids {
             query = query.bind(id);
@@ -132,7 +135,11 @@ impl SoundModel {
         let placeholders = std::iter::repeat_n('?', ids.len()).join(",");
         let sql =
             format!(r#"SELECT "id", "src", "volume" FROM "sounds" WHERE "id" IN ({placeholders})"#);
-        let mut query = sqlx::query_as(&sql);
+
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query_as(sql);
 
         for id in ids {
             query = query.bind(id);
@@ -170,7 +177,10 @@ impl SoundModel {
         let placeholders = std::iter::repeat_n('?', names.len()).join(",");
         let sql = format!(r#"SELECT * FROM "sounds" WHERE {name_column} IN ({placeholders})"#);
 
-        let mut query = sqlx::query_as(&sql);
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input and whether to use a lowercase name or just name, it has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query_as(sql);
 
         if ignore_case {
             for name in names {
@@ -221,7 +231,10 @@ impl SoundModel {
             "#
             );
 
-            let mut query = sqlx::query(&sql);
+            // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+            // input has no user controlled values
+            let sql = AssertSqlSafe(sql);
+            let mut query = sqlx::query(sql);
 
             for order in order_chunk {
                 query = query.bind(order.id).bind(order.order);

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { SoundId } from "$lib/api/types";
+  import type { SoundId } from "#lib/api/types.ts";
 
-  import { createSoundsQuery } from "$lib/api/soundModel";
-  import FormSelect from "$lib/components/form/FormSelect.svelte";
+  import { createSoundsQuery } from "#lib/api/soundModel.ts";
+  import FormSelect from "#lib/components/form/FormSelect.svelte";
 
   type Props = {
     id?: string;

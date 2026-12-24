@@ -18,7 +18,7 @@
 
 <section class="section">
   {#if title || description || action}
-    <div class="section__head" class:section__head--no-content={empty}>
+    <div class={["section__head", { "section__head--no-content": empty }]}>
       {#if title || description}
         <div class="section__head__text">
           {#if title}

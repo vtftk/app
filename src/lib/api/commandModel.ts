@@ -11,7 +11,7 @@ import type {
   ExecutionsQuery,
   CommandExecution,
   CommandWithAliases,
-} from "$lib/api/types";
+} from "#lib/api/types.ts";
 
 import { invoke } from "@tauri-apps/api/core";
 import { createQuery } from "@tanstack/svelte-query";

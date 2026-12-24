@@ -4,29 +4,30 @@
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
-  import HTabs from "$lib/components/HTabs.svelte";
+  import HTabs from "#lib/components/HTabs.svelte";
   import { reporter } from "@felte/reporter-svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
-  import CardButton from "$lib/components/card/CardButton.svelte";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import FormSection from "$lib/components/form/FormSection.svelte";
-  import CodeEditor from "$lib/components/scripts/CodeEditor.svelte";
-  import FormSections from "$lib/components/form/FormSections.svelte";
-  import { createCommand, updateCommand } from "$lib/api/commandModel";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
+  import Button from "#lib/components/input/Button.svelte";
+  import CardButton from "#lib/components/card/CardButton.svelte";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import FormSection from "#lib/components/form/FormSection.svelte";
+  import CodeEditor from "#lib/components/scripts/CodeEditor.svelte";
+  import FormSections from "#lib/components/form/FormSections.svelte";
   import SolarAltArrowLeftBold from "~icons/solar/alt-arrow-left-bold";
-  import FormTextInput from "$lib/components/form/FormTextInput.svelte";
-  import TextInputBase from "$lib/components/form/TextInputBase.svelte";
-  import EnabledSwitch from "$lib/components/input/EnabledSwitch.svelte";
+  import FormTextInput from "#lib/components/form/FormTextInput.svelte";
+  import TextInputBase from "#lib/components/form/TextInputBase.svelte";
+  import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
+  import { createCommand, updateCommand } from "#lib/api/commandModel.ts";
   import SolarReorderBoldDuotone from "~icons/solar/reorder-bold-duotone";
-  import FormNumberInput from "$lib/components/form/FormNumberInput.svelte";
+  import FormNumberInput from "#lib/components/form/FormNumberInput.svelte";
   import SolarSettingsBoldDuotone from "~icons/solar/settings-bold-duotone";
-  import TemplateEditor from "$lib/components/scripts/TemplateEditor.svelte";
+  import TemplateEditor from "#lib/components/scripts/TemplateEditor.svelte";
   import SolarCardSendBoldDuotone from "~icons/solar/card-send-bold-duotone";
-  import FormBoundCheckbox from "$lib/components/form/FormBoundCheckbox.svelte";
+  import FormBoundCheckbox from "#lib/components/form/FormBoundCheckbox.svelte";
   import SolarCodeSquareBoldDuotone from "~icons/solar/code-square-bold-duotone";
   import SolarChecklistMinimalisticBoldDuotone from "~icons/solar/checklist-minimalistic-bold-duotone";
   import {
@@ -34,7 +35,7 @@
     MinimumRequiredRole,
     type CommandWithAliases,
     MINIMUM_REQUIRED_ROLE_VALUES,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
 
   import CommandLogs from "./CommandLogs.svelte";
   import CommandExecutions from "./CommandExecutions.svelte";
@@ -142,7 +143,7 @@ return message;
       saveWithToast(values);
 
       if (!existing) {
-        goto(resolve("/commands"));
+        goto(resolve("commands"));
       }
     },
   });
@@ -436,7 +437,7 @@ return message;
   {/if}
 {/snippet}
 
-<form use:form>
+<form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Command" : "Create Command"}
     description={existing
@@ -445,7 +446,7 @@ return message;
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("/commands")}>
+      <LinkButton href={resolve("commands")}>
         <SolarAltArrowLeftBold />
       </LinkButton>
     {/snippet}

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Calibration from "$lib/sections/calibration/Calibration.svelte";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
+  import Calibration from "#lib/sections/calibration/Calibration.svelte";
 
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);

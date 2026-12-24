@@ -1,18 +1,18 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import SettingsIcon from "~icons/solar/settings-bold";
   import DeleteIcon from "~icons/solar/trash-bin-2-bold";
-  import Button from "$lib/components/input/Button.svelte";
+  import Button from "#lib/components/input/Button.svelte";
   import SolarMenuDotsBold from "~icons/solar/menu-dots-bold";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
-  import { getEventTestingData } from "$lib/utils/eventTestData";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
+  import { getEventTestingData } from "#lib/utils/eventTestData.ts";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
   import SolarGiftBoldDuotone from "~icons/solar/gift-bold-duotone";
-  import EnabledSwitch from "$lib/components/input/EnabledSwitch.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import { testEvent, deleteEvent, updateEvent } from "$lib/api/eventModel";
+  import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import { testEvent, deleteEvent, updateEvent } from "#lib/api/eventModel.ts";
   import SolarKeyboardBoldDuotone from "~icons/solar/keyboard-bold-duotone";
   import SolarMoneyBagBoldDuotone from "~icons/solar/money-bag-bold-duotone";
   import SolarStopwatchBoldDuotone from "~icons/solar/stopwatch-bold-duotone";
@@ -23,9 +23,9 @@
   import SolarTextSquareBoldDuotone from "~icons/solar/text-square-bold-duotone";
   import SolarCodeSquareBoldDuotone from "~icons/solar/code-square-bold-duotone";
   import SolarArrowRightBoldDuotone from "~icons/solar/arrow-right-bold-duotone";
-  import ControlledCheckbox from "$lib/components/input/ControlledCheckbox.svelte";
-  import { confirmDialog } from "$lib/components/dialog/GlobalConfirmDialog.svelte";
-  import PopoverCloseButton from "$lib/components/popover/PopoverCloseButton.svelte";
+  import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
+  import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
+  import PopoverCloseButton from "#lib/components/popover/PopoverCloseButton.svelte";
   import SolarSkateboardingBoldDuotone from "~icons/solar/skateboarding-bold-duotone";
   import SolarChatSquareCodeBoldDuotone from "~icons/solar/chat-square-code-bold-duotone";
   import SolarEmojiFunnyCircleBoldDuotone from "~icons/solar/emoji-funny-circle-bold-duotone";
@@ -34,7 +34,7 @@
     type VEvent,
     EventOutcomeType,
     EventTriggerType,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
   import SolarHeadphonesRoundSoundBoldDuotone from "~icons/solar/headphones-round-sound-bold-duotone";
 
   type Props = {

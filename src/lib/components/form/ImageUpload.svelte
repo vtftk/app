@@ -1,5 +1,6 @@
 <script lang="ts">
-  import getBackendURL from "$lib/utils/url";
+  import getBackendURL from "#lib/utils/url.ts";
+  import { createFileObjectURL } from "#lib/utils/formFileObjectURL.svelte.ts";
 
   import { getServerContext } from "../ServerProvider.svelte";
 
@@ -18,11 +19,9 @@
   const { id, name, value, pixelated, scale, onChange }: Props = $props();
   const serverContext = getServerContext();
 
-  let inputElm: HTMLInputElement | undefined = $state();
-  let currentImage = $state(
-    value instanceof File ? URL.createObjectURL(value) : value,
-  );
+  const currentImage = createFileObjectURL(() => value);
 
+  let inputElm: HTMLInputElement | undefined = $state();
   let dragging = $state(false);
 
   /**
@@ -41,12 +40,6 @@
   }
 
   function onChangeInner(file: File | null) {
-    if (file) {
-      currentImage = URL.createObjectURL(file);
-    } else {
-      currentImage = undefined;
-    }
-
     onChange(file);
   }
 
@@ -73,9 +66,8 @@
 </script>
 
 <button
-  class="container"
-  class:container--dropping={dragging}
-  data-active={currentImage !== undefined}
+  class={["container", { "container--dropping": dragging }]}
+  data-active={currentImage.current !== undefined}
   type="button"
   onclick={() => {
     inputElm?.click();
@@ -85,12 +77,11 @@
   ondrop={handleDrop}
 >
   <div class="image-preview-wrapper">
-    {#if currentImage !== undefined}
+    {#if currentImage.current !== undefined}
       <div class="image-preview-container">
         <img
-          class="image-preview"
-          class:image-preview--pixelate={pixelated}
-          src={getBackendURL(serverContext, currentImage)}
+          class={["image-preview", { "image-preview--pixelate": pixelated }]}
+          src={getBackendURL(serverContext, currentImage.current)}
           alt="Preview"
           style="transform: scale({scale});"
         />

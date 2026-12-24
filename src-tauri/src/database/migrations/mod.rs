@@ -2,7 +2,7 @@ use super::{DbPool, DbResult};
 use anyhow::Context;
 use chrono::{DateTime, Utc};
 use log::warn;
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 
 #[rustfmt::skip]
 const MIGRATIONS: &[(&str, &str)]= &[
@@ -50,7 +50,8 @@ pub async fn migrate(db: &DbPool) -> anyhow::Result<()> {
         }
 
         // Apply migration
-        sqlx::raw_sql(sql)
+        // Safety: Migrations are developer controlled with no user input
+        sqlx::raw_sql(AssertSqlSafe(*sql))
             .execute(db)
             .await
             .with_context(|| format!("failed to apply migration \"{name}\""))?;

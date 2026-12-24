@@ -2,7 +2,7 @@ use super::commands::CommandModel;
 use crate::database::{DbPool, DbResult};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 use uuid::Uuid;
 
 #[derive(Clone, Debug, Serialize, Deserialize, FromRow)]
@@ -66,7 +66,10 @@ impl CommandAliasModel {
             "#
         );
 
-        let mut query = sqlx::query(&sql);
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query(sql);
 
         for (index, alias) in aliases.into_iter().enumerate() {
             query = query

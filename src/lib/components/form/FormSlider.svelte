@@ -1,6 +1,7 @@
 <script lang="ts">
   import { createField } from "felte";
-  import Slider from "$lib/components/input/Slider.svelte";
+  import { fromAction } from "svelte/attachments";
+  import Slider from "#lib/components/input/Slider.svelte";
   import { Slider as BitsSlider, type WithoutChildren } from "bits-ui";
 
   import FormErrorLabel from "./FormErrorLabel.svelte";
@@ -33,7 +34,7 @@
     ...restProps
   }: Props = $props();
 
-  const { field, onInput } = createField(name);
+  const { field, onInput } = $derived(createField(name));
 </script>
 
 <div class="form-input">
@@ -59,7 +60,7 @@
     </div>
 
     <input
-      use:field
+      {@attach fromAction(field)}
       data-felte-keep-on-remove
       type="number"
       {id}

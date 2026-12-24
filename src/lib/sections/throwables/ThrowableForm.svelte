@@ -3,33 +3,34 @@
   import { resolve } from "$app/paths";
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
-  import { uploadFile } from "$lib/api/data";
+  import { uploadFile } from "#lib/api/data.ts";
+  import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
-  import HTabs from "$lib/components/HTabs.svelte";
+  import HTabs from "#lib/components/HTabs.svelte";
   import { reporter } from "@felte/reporter-svelte";
-  import { toastErrorMessage } from "$lib/utils/error";
+  import { toastErrorMessage } from "#lib/utils/error.ts";
   import BallsIcon from "~icons/solar/balls-bold-duotone";
-  import { getAppContext } from "$lib/api/runtimeAppData";
-  import Button from "$lib/components/input/Button.svelte";
-  import { createItem, updateItem } from "$lib/api/itemModel";
+  import Button from "#lib/components/input/Button.svelte";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import BallIcon from "~icons/solar/basketball-bold-duotone";
-  import PageLayoutList from "$lib/layouts/PageLayoutList.svelte";
-  import FormSlider from "$lib/components/form/FormSlider.svelte";
-  import { itemSchema, type ItemSchema } from "$lib/schemas/item";
-  import LinkButton from "$lib/components/input/LinkButton.svelte";
-  import ImageUpload from "$lib/components/form/ImageUpload.svelte";
-  import { testThrow, testThrowBarrage } from "$lib/api/throwables";
-  import FormSection from "$lib/components/form/FormSection.svelte";
-  import SoundPicker from "$lib/components/sounds/SoundPicker.svelte";
+  import { createItem, updateItem } from "#lib/api/itemModel.ts";
+  import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
+  import FormSlider from "#lib/components/form/FormSlider.svelte";
+  import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import ImageUpload from "#lib/components/form/ImageUpload.svelte";
+  import FormSection from "#lib/components/form/FormSection.svelte";
+  import { itemSchema, type ItemSchema } from "#lib/schemas/item.ts";
+  import SoundPicker from "#lib/components/sounds/SoundPicker.svelte";
+  import { testThrow, testThrowBarrage } from "#lib/api/throwables.ts";
   import SolarAltArrowLeftBold from "~icons/solar/alt-arrow-left-bold";
-  import FormTextInput from "$lib/components/form/FormTextInput.svelte";
-  import EnabledSwitch from "$lib/components/input/EnabledSwitch.svelte";
-  import FormErrorLabel from "$lib/components/form/FormErrorLabel.svelte";
-  import PopoverButton from "$lib/components/popover/PopoverButton.svelte";
-  import FormNumberInput from "$lib/components/form/FormNumberInput.svelte";
+  import FormTextInput from "#lib/components/form/FormTextInput.svelte";
+  import EnabledSwitch from "#lib/components/input/EnabledSwitch.svelte";
+  import FormErrorLabel from "#lib/components/form/FormErrorLabel.svelte";
+  import PopoverButton from "#lib/components/popover/PopoverButton.svelte";
+  import FormNumberInput from "#lib/components/form/FormNumberInput.svelte";
   import SolarSettingsBoldDuotone from "~icons/solar/settings-bold-duotone";
-  import SelectedSounds from "$lib/components/sounds/SelectedSounds.svelte";
-  import FormBoundCheckbox from "$lib/components/form/FormBoundCheckbox.svelte";
+  import SelectedSounds from "#lib/components/sounds/SelectedSounds.svelte";
+  import FormBoundCheckbox from "#lib/components/form/FormBoundCheckbox.svelte";
   import SolarGalleryRoundBoldDuotone from "~icons/solar/gallery-round-bold-duotone";
   import SolarHeadphonesRoundBoldDuotone from "~icons/solar/headphones-round-bold-duotone";
   import SolarMultipleForwardRightBoldDuotone from "~icons/solar/multiple-forward-right-bold-duotone";
@@ -37,13 +38,11 @@
     StorageFolder,
     type ItemConfig,
     type ItemWithImpactSounds,
-  } from "$lib/api/types";
+  } from "#lib/api/types.ts";
 
-  type Props = {
-    existing?: ItemWithImpactSounds;
-  };
+  type Props = { existing?: ItemWithImpactSounds };
+
   const { existing }: Props = $props();
-
   const appContext = getAppContext();
   const runtimeAppData = $derived(appContext.runtimeAppData);
 
@@ -122,7 +121,7 @@
 
         // Go back to the list when creating rather than editing
         if (!existing) {
-          goto(resolve("/throwables"));
+          goto(resolve("throwables"));
         }
       },
     });
@@ -346,7 +345,7 @@
   </FormSection>
 {/snippet}
 
-<form use:form>
+<form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Throwable" : "Create Throwable"}
     description={existing
@@ -355,7 +354,7 @@
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
-      <LinkButton href={resolve("/throwables")}>
+      <LinkButton href={resolve("throwables")}>
         <SolarAltArrowLeftBold />
       </LinkButton>
     {/snippet}

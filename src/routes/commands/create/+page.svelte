@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CommandForm from "$lib/sections/commands/CommandForm.svelte";
+  import CommandForm from "#lib/sections/commands/CommandForm.svelte";
 </script>
 
 <CommandForm />

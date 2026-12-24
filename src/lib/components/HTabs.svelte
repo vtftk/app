@@ -36,8 +36,10 @@
                 {#snippet child({ props })}
                   <button
                     {...props}
-                    class="tab-button"
-                    class:tab-button--active={value === tab.value}
+                    class={[
+                      "tab-button",
+                      { "tab-button--active": value === tab.value },
+                    ]}
                   >
                     {#if tab.icon}
                       <tab.icon />
@@ -56,8 +58,10 @@
             {#if value === tab.value}
               <div {...props} class="content">
                 <div
-                  class="content__inner"
-                  class:content--disable-padding={tab.disablePadding}
+                  class={[
+                    "content__inner",
+                    { "content--disable-padding": tab.disablePadding },
+                  ]}
                   in:fly={{ x: -100, duration: 250 }}
                 >
                   {@render tab.content()}

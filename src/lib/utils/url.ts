@@ -1,4 +1,4 @@
-import { type ServerProviderContext } from "$lib/components/ServerProvider.svelte";
+import { type ServerProviderContext } from "#lib/components/ServerProvider.svelte";
 
 export default function getBackendURL(
   context: ServerProviderContext,

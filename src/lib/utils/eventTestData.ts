@@ -2,7 +2,7 @@ import {
   type VEventData,
   SubscriptionTier,
   EventTriggerType,
-} from "$lib/api/types";
+} from "#lib/api/types.ts";
 
 function randomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min)) + min;

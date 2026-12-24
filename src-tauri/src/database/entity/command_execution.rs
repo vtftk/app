@@ -6,7 +6,7 @@ use chrono::{DateTime, Utc};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 use serde_with::serde_as;
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 use uuid::Uuid;
 
 use super::shared::ExecutionsQuery;
@@ -107,7 +107,10 @@ impl CommandExecutionModel {
             {offset}"#
         );
 
-        let mut query = sqlx::query_as(&sql)
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query_as(sql)
             // Bind event ID
             .bind(command_id);
 
@@ -145,7 +148,10 @@ impl CommandExecutionModel {
 
         let placeholders = std::iter::repeat_n('?', ids.len()).join(",");
         let sql = format!(r#"DELETE FROM "command_executions" WHERE "id" IN ({placeholders})"#);
-        let mut query = sqlx::query(&sql);
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query(sql);
 
         for id in ids {
             query = query.bind(id);
