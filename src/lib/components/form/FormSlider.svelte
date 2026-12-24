@@ -33,7 +33,7 @@
     ...restProps
   }: Props = $props();
 
-  const { field, onInput } = createField(name);
+  const { field, onInput } = $derived(createField(name));
 </script>
 
 <div class="form-input">
