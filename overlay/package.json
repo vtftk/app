@@ -11,11 +11,11 @@
     "lint": "eslint ./src"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^10.14.0",
-    "eslint-plugin-perfectionist": "^5.13.0",
-    "eslint-plugin-unused-imports": "^4.4.1",
-    "prettier": "^3.9.10",
+    "@eslint/js": "^10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "prettier": "3.10.3",
     "typescript": "~5.6.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^7.3.7",

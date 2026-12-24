@@ -1,4 +1,5 @@
 allowBuilds:
+  '@parcel/watcher': true
   esbuild: true
 
 minimumReleaseAgeExclude:
@@ -10,6 +11,12 @@ overrides:
   dompurify@<3.4.9: ^3.4.9
   dompurify@<=3.4.10: ^3.4.11
   dompurify@<=3.4.11: ^3.4.12
+  # bits-ui@2.24.3 depends on svelte-toolbelt@0.10.7 which depends on runed@0.35.1 but doesn't strictly
+  # require that version just uses the stable apis from it, this is a forced bump to make it use a compatible newer version
+  # until they update it
+  bits-ui>runed: "0.38.0"
+  svelte-toolbelt>runed: "0.38.0"
+  "@felte/validator-zod>zod": "^4.1.13"
 
 packages:
   - .
