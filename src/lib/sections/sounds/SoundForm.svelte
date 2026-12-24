@@ -8,13 +8,13 @@
   import { validator } from "@felte/validator-zod";
   import { reporter } from "@felte/reporter-svelte";
   import { toastErrorMessage } from "#lib/utils/error.ts";
-  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import Button from "#lib/components/input/Button.svelte";
+  import { getAppContext } from "#lib/api/runtimeAppData.ts";
   import { type Sound, StorageFolder } from "#lib/api/types.ts";
-  import { createSound, updateSound } from "#lib/api/soundModel.ts";
   import PageLayoutList from "#lib/layouts/PageLayoutList.svelte";
   import FormSlider from "#lib/components/form/FormSlider.svelte";
   import LinkButton from "#lib/components/input/LinkButton.svelte";
+  import { createSound, updateSound } from "#lib/api/soundModel.ts";
   import SoundUpload from "#lib/components/form/SoundUpload.svelte";
   import FormSection from "#lib/components/form/FormSection.svelte";
   import FormSections from "#lib/components/form/FormSections.svelte";
@@ -165,12 +165,16 @@
           id="sound"
           name="sound"
           label="Sound"
-          existing={existing?.src}
+          value={$data.sound}
           onChangeSound={(file) => {
+            if (!file) return;
+
             // Use the file name if the name hasn't been touched yet
-            if ($data.name.length < 1 && file) {
+            if ($data.name.length < 1) {
               setFields("name", file.name);
             }
+
+            setFields("sound", file);
           }}
           volume={$data.volume * appData.sounds_config.global_volume}
         />
