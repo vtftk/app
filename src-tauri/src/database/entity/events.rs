@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
-use sqlx::prelude::FromRow;
+use sqlx::{AssertSqlSafe, prelude::FromRow};
 use strum::{Display, EnumString};
 use uuid::Uuid;
 
@@ -307,7 +307,10 @@ impl EventModel {
 
         let placeholders = std::iter::repeat_n('?', ids.len()).join(",");
         let sql = format!(r#"SELECT * FROM "events" WHERE "id" IN ({placeholders})"#);
-        let mut query = sqlx::query_as(&sql);
+        // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+        // input has no user controlled values
+        let sql = AssertSqlSafe(sql);
+        let mut query = sqlx::query_as(sql);
 
         for id in ids {
             query = query.bind(id);
@@ -381,7 +384,10 @@ impl EventModel {
             "#
             );
 
-            let mut query = sqlx::query(&sql);
+            // Safety: SQL is only dynamic as it needs to insert a dynamic number of placeholder values
+            // input has no user controlled values
+            let sql = AssertSqlSafe(sql);
+            let mut query = sqlx::query(sql);
 
             for order in order_chunk {
                 query = query.bind(order.id).bind(order.order);
