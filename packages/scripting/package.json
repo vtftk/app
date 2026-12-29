@@ -7,6 +7,11 @@
   "author": "Jacobtread",
   "type": "module",
   "main": "index.js",
+  "exports": {
+    "./runtime.js": "./dist/runtime.js",
+    "./runtime.d.ts": "./dist/runtime.d.ts",
+    "./builtin.d.ts": "./types/builtin.d.ts"
+  },
   "scripts": {
     "build": "vite build",
     "test": "vitest",
