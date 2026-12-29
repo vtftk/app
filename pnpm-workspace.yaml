@@ -9,6 +9,8 @@ overrides:
   bits-ui>runed: "0.38.0"
   svelte-toolbelt>runed: "0.38.0"
   "@felte/validator-zod>zod": "^4.1.13"
+  dompurify: "3.5.0"
+  semver: "7.8.6"
 
 packages:
   - packages/*
