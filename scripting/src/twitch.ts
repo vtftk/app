@@ -77,11 +77,7 @@ export async function sendChat(message: string): Promise<void> {
  * Color for the twitch announcement banner
  */
 export type TwitchAnnouncementColor =
-  | "blue"
-  | "green"
-  | "orange"
-  | "purple"
-  | "primary";
+  "blue" | "green" | "orange" | "purple" | "primary";
 
 /**
  * Send a twitch chat announcement
@@ -149,25 +145,6 @@ interface RawTwitchUser {
   login: string;
   display_name: string;
   profile_image_url: string;
-}
-
-async function _getTwitchUsersByIds(ids: string[]): Promise<TwitchUser[]> {
-  const credentials = await getCredentials();
-
-  const query = ids.map((id) => `id=${id}`).join("&");
-
-  const response = await api.http.get(
-    `https://api.twitch.tv/helix/users?${query}`,
-    {
-      responseFormat: "json",
-      headers: getTwitchHeaders(credentials),
-    },
-  );
-
-  if (!response.ok) throw new TwitchError(response);
-
-  const body = response.body as { data: RawTwitchUser[] };
-  return body.data.map(mapTwitchUser);
 }
 
 async function getTwitchUsersByUsernames(

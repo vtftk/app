@@ -1,18 +1,18 @@
 {
   "compilerOptions": {
-    "declaration": true,
-    "declarationDir": "./dist/types",
-    "emitDeclarationOnly": true,
-    "outDir": "./dist",
-    "module": "ESNext",
-    "target": "ES2024",
-    "moduleResolution": "node",
+    "target": "es6",
+    "module": "es6",
+    "allowJs": false,
     "strict": true,
-    "noEmit": false,
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "experimentalDecorators": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "sourceMap": false,
     "noLib": true,
-    "typeRoots": ["./types"],
-    "skipLibCheck": true
   },
-  "include": ["src/**/*", "types/**/*", "node_modules/@types/jest/index.d.ts"],
-  "exclude": ["dist"]
+  "include": ["src", "types", "node_modules/date-fns"],
+  "exclude": ["node_modules"],
 }

@@ -1,3 +1,5 @@
+import { it, vi, Mock, expect, describe, beforeEach } from "vitest";
+
 import { get, put, post, patch, request } from "./http";
 
 describe("HTTP Utilities", () => {
@@ -6,7 +8,7 @@ describe("HTTP Utilities", () => {
     globalThis.Deno = {
       core: {
         ops: {
-          op_http_request: jest.fn(),
+          op_http_request: vi.fn(),
         },
       },
     } as never;
@@ -26,7 +28,7 @@ describe("HTTP Utilities", () => {
     });
 
     it("should handle string body", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "text/plain" },
         body: "response text",
@@ -51,7 +53,7 @@ describe("HTTP Utilities", () => {
     });
 
     it("should handle JSON body", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "application/json" },
         body: { success: true },
@@ -76,7 +78,7 @@ describe("HTTP Utilities", () => {
     });
 
     it("should default to text response format", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "text/plain" },
         body: "default text",
@@ -94,7 +96,7 @@ describe("HTTP Utilities", () => {
 
   describe("get", () => {
     it("should make a GET request", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "text/plain" },
         body: "response text",
@@ -113,7 +115,7 @@ describe("HTTP Utilities", () => {
     });
 
     it("should pass options to the request", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "application/json" },
         body: { key: "value" },
@@ -137,7 +139,7 @@ describe("HTTP Utilities", () => {
 
   describe("post", () => {
     it("should make a POST request with a body", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 201,
         headers: { "content-type": "application/json" },
         body: { created: true },
@@ -157,7 +159,7 @@ describe("HTTP Utilities", () => {
     });
 
     it("should handle undefined body", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "text/plain" },
         body: "no body",
@@ -175,7 +177,7 @@ describe("HTTP Utilities", () => {
 
   describe("put", () => {
     it("should make a PUT request", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "text/plain" },
         body: "updated",
@@ -196,7 +198,7 @@ describe("HTTP Utilities", () => {
 
   describe("patch", () => {
     it("should make a PATCH request", async () => {
-      (Deno.core.ops.op_http_request as jest.Mock).mockResolvedValueOnce({
+      (Deno.core.ops.op_http_request as Mock).mockResolvedValueOnce({
         status: 200,
         headers: { "content-type": "application/json" },
         body: { patched: true },

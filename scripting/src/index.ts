@@ -24,17 +24,35 @@ import "./commandContext";
 import "./arrayExt";
 import * as integrations from "./integrations";
 
-type TwitchAPI = typeof twitch;
-type KeyValueAPI = typeof kv;
-type HttpAPI = typeof http;
-type LoggingAPI = typeof logging;
-type VTFTKAPI = typeof vtftk;
-type IntegrationsAPI = typeof integrations;
-type RandomAPI = typeof random;
-type InternalAPI = typeof internal;
-type CoreAPI = typeof core;
+// Modules must be type-reexported otherwise they are omitted from the final runtime.d.ts bundle
+export type {
+  kv,
+  http,
+  core,
+  vtftk,
+  twitch,
+  random,
+  logging,
+  dateFns,
+  internal,
+  integrations,
+};
 
-interface API {
+export type * from "./arrayExt";
+export type * from "./eventContext";
+export type * from "./commandContext";
+
+export type TwitchAPI = typeof twitch;
+export type KeyValueAPI = typeof kv;
+export type HttpAPI = typeof http;
+export type LoggingAPI = typeof logging;
+export type VTFTKAPI = typeof vtftk;
+export type IntegrationsAPI = typeof integrations;
+export type RandomAPI = typeof random;
+export type InternalAPI = typeof internal;
+export type CoreAPI = typeof core;
+
+export interface API {
   /**
    * Twitch - Work with twitch related functionality. Access chat, get user details
    */
@@ -111,7 +129,14 @@ function _module<K extends keyof Modules>(key: K): Modules[K] {
   return _modules[key];
 }
 
-const _console = Object.freeze({
+export interface ConsoleAPI {
+  log: LoggingAPI["info"];
+  info: LoggingAPI["info"];
+  error: LoggingAPI["error"];
+  debug: LoggingAPI["debug"];
+}
+
+const _console: ConsoleAPI = Object.freeze({
   log: logging.info,
   info: logging.info,
   error: logging.error,
@@ -146,6 +171,6 @@ declare global {
    * API provided for scripting functionality
    */
   export const api: API;
-  export const console: typeof _console;
+  export const console: ConsoleAPI;
   export const module: typeof _module;
 }

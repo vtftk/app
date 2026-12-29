@@ -1,3 +1,5 @@
+import { it, vi, Mock, expect, describe, beforeEach } from "vitest";
+
 import {
   remove,
   getText,
@@ -15,9 +17,9 @@ describe("KV Operations", () => {
     globalThis.Deno = {
       core: {
         ops: {
-          op_kv_get: jest.fn(),
-          op_kv_set: jest.fn(),
-          op_kv_remove: jest.fn(),
+          op_kv_get: vi.fn(),
+          op_kv_set: vi.fn(),
+          op_kv_remove: vi.fn(),
         },
       },
     } as never;
@@ -38,13 +40,13 @@ describe("KV Operations", () => {
 
   describe("getText", () => {
     it("should return the value if it exists", async () => {
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce("testValue");
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce("testValue");
       const result = await getText("testKey");
       expect(result).toBe("testValue");
     });
 
     it("should return the default value if the key does not exist", async () => {
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(null);
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(null);
       const result = await getText("testKey", "defaultValue");
       expect(result).toBe("defaultValue");
     });
@@ -106,7 +108,7 @@ describe("KV Operations", () => {
   describe("getArray", () => {
     it("should return the array if it exists", async () => {
       const array = [1, 2, 3];
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
         JSON.stringify(array),
       );
       const result = await getArray("testKey");
@@ -115,7 +117,7 @@ describe("KV Operations", () => {
 
     it("should return the default value if the key does not exist", async () => {
       const defaultArray = [4, 5, 6];
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(null);
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(null);
       const result = await getArray("testKey", defaultArray);
       expect(result).toEqual(defaultArray);
     });
@@ -154,7 +156,7 @@ describe("KV Operations", () => {
   describe("getObject", () => {
     it("should return the object if it exists", async () => {
       const obj = { a: 1 };
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
         JSON.stringify(obj),
       );
       const result = await getObject("testKey");
@@ -163,7 +165,7 @@ describe("KV Operations", () => {
 
     it("should return the default value if the key does not exist", async () => {
       const defaultObj = { b: 2 };
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(null);
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(null);
       const result = await getObject("testKey", defaultObj);
       expect(result).toEqual(defaultObj);
     });
@@ -178,7 +180,7 @@ describe("KV Operations", () => {
   describe("createScopedCounter", () => {
     it("should get the value for a specific scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
         JSON.stringify({ scopeA: 5 }),
       );
       const value = await counter.get("scopeA");
@@ -187,7 +189,7 @@ describe("KV Operations", () => {
 
     it("should increase the value for a scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
         JSON.stringify({}),
       );
       const value = await counter.increase("scopeB");
@@ -196,7 +198,7 @@ describe("KV Operations", () => {
 
     it("should set the value for a scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as jest.Mock).mockResolvedValueOnce(
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
         JSON.stringify({}),
       );
       await counter.set("scopeC", 10);
