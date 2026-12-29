@@ -7,7 +7,7 @@
     "docs/**/*",
     "scripts/**/*",
     "src-tauri/**/*",
-    "THIRD_PART_LICENSES.md",
+    "THIRD_PARTY_LICENSES.md",
     "README.md",
     "Cargo.toml"
   ]

@@ -3,8 +3,7 @@ import * as monaco from "monaco-editor";
 import libraryDefinition from "scripting/runtime.d.ts?raw";
 import builtinLibraryDefinition from "scripting/builtin.d.ts?raw";
 
-const compilerOptions =
-  monaco.typescript.javascriptDefaults.getCompilerOptions();
+const compilerOptions = monaco.typescript.javascriptDefaults.getCompilerOptions();
 
 monaco.typescript.javascriptDefaults.setCompilerOptions({
   ...compilerOptions,
@@ -12,16 +11,10 @@ monaco.typescript.javascriptDefaults.setCompilerOptions({
 });
 
 // Built-in JS runtime library definitions (ES6 etc etc)
-monaco.typescript.javascriptDefaults.addExtraLib(
-  builtinLibraryDefinition,
-  "file:///lib.d.ts",
-);
+monaco.typescript.javascriptDefaults.addExtraLib(builtinLibraryDefinition, "file:///lib.d.ts");
 
 // VTFTK scripting library
-monaco.typescript.javascriptDefaults.addExtraLib(
-  libraryDefinition,
-  "file:///global.d.ts",
-);
+monaco.typescript.javascriptDefaults.addExtraLib(libraryDefinition, "file:///global.d.ts");
 
 // Disable errors about top level await
 monaco.typescript.javascriptDefaults.setDiagnosticsOptions({
@@ -33,15 +26,13 @@ self.MonacoEnvironment = {
   getWorker: async function (_: string, label: string) {
     switch (label) {
       case "json": {
-        const jsonWorker =
-          await import("monaco-editor/language/json/json.worker?worker");
+        const jsonWorker = await import("monaco-editor/language/json/json.worker?worker");
         return new jsonWorker.default();
       }
       case "css":
       case "scss":
       case "less": {
-        const cssWorker =
-          await import("monaco-editor/language/css/css.worker?worker");
+        const cssWorker = await import("monaco-editor/language/css/css.worker?worker");
 
         return new cssWorker.default();
       }
@@ -56,13 +47,11 @@ self.MonacoEnvironment = {
       // }
       case "typescript":
       case "javascript": {
-        const tsWorker =
-          await import("monaco-editor/language/typescript/ts.worker?worker");
+        const tsWorker = await import("monaco-editor/language/typescript/ts.worker?worker");
         return new tsWorker.default();
       }
       default: {
-        const editorWorker =
-          await import("monaco-editor/editor/editor.worker?worker");
+        const editorWorker = await import("monaco-editor/editor/editor.worker?worker");
         return new editorWorker.default();
       }
     }

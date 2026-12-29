@@ -610,10 +610,7 @@ export type EventOutcome =
   | ({ type: EventOutcomeType.Script } & EventOutcomeScript)
   | ({ type: EventOutcomeType.ChannelEmotes } & EventOutcomeChannelEmotes);
 
-export type EventOutcomeVariant<T extends EventOutcomeType> = Extract<
-  EventOutcome,
-  { type: T }
->;
+export type EventOutcomeVariant<T extends EventOutcomeType> = Extract<EventOutcome, { type: T }>;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CustomReward = any;

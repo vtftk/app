@@ -1,11 +1,7 @@
 import { getContext } from "svelte";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import {
-  createQuery,
-  createMutation,
-  type CreateQueryResult,
-} from "@tanstack/svelte-query";
+import { createQuery, createMutation, type CreateQueryResult } from "@tanstack/svelte-query";
 
 import type { AppData, ModelData, RuntimeAppData } from "./types";
 
@@ -34,10 +30,7 @@ export function getAppContext(): AppContext {
 /**
  * Create a query to fetch the runtime app data
  */
-export function createRuntimeAppDataQuery(): CreateQueryResult<
-  RuntimeAppData,
-  Error
-> {
+export function createRuntimeAppDataQuery(): CreateQueryResult<RuntimeAppData, Error> {
   return createQuery(() => ({
     queryKey: RUNTIME_APP_DATA_KEY,
     queryFn: () => invoke<RuntimeAppData>("get_runtime_app_data"),
@@ -90,10 +83,7 @@ export function getTwitchOAuthURI() {
  * @param modelId ID of the current model or null when no model
  * @returns Whether the model is calibrated
  */
-export function isModelCalibrated(
-  modelData: ModelData[],
-  modelId: string | null,
-): boolean {
+export function isModelCalibrated(modelData: ModelData[], modelId: string | null): boolean {
   // No model active or no model data
   if (modelId === null || modelData.length < 1) {
     return false;

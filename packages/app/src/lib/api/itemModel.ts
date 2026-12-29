@@ -82,10 +82,7 @@ export async function bulkDeleteItems(itemIds: ItemId[]) {
   invalidateItemsList();
 }
 
-export async function bulkAppendItemSounds(
-  itemIds: ItemId[],
-  soundIds: SoundId[],
-) {
+export async function bulkAppendItemSounds(itemIds: ItemId[], soundIds: SoundId[]) {
   await Promise.all(
     itemIds.map((itemId) =>
       invoke<void>("append_item_impact_sounds", {

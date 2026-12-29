@@ -13,12 +13,8 @@ import tanstackQuery from "@tanstack/eslint-plugin-query";
 const svelteConfig = (await loadConfig("./", { traverse: false }))?.config;
 
 const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
-const overlayGitignorePath = fileURLToPath(
-  new URL("./overlay/.gitignore", import.meta.url),
-);
-const scriptingGitignorePath = fileURLToPath(
-  new URL("./scripting/.gitignore", import.meta.url),
-);
+const overlayGitignorePath = fileURLToPath(new URL("./overlay/.gitignore", import.meta.url));
+const scriptingGitignorePath = fileURLToPath(new URL("./scripting/.gitignore", import.meta.url));
 
 export default ts.config(
   // Ignored files
