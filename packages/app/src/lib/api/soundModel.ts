@@ -1,4 +1,10 @@
-import type { Sound, SoundId, CreateSound, UpdateSound, UpdateOrdering } from "#lib/api/types.ts";
+import type {
+  Sound,
+  SoundId,
+  CreateSound,
+  UpdateSound,
+  UpdateOrdering,
+} from "#lib/api/types.ts";
 
 import { invoke } from "@tauri-apps/api/core";
 import { createQuery } from "@tanstack/svelte-query";
@@ -55,7 +61,7 @@ export async function deleteSound(soundId: SoundId, invalidateList = true) {
   const soundKey = createSoundKey(soundId);
 
   // Cancel any queries for the item and clear the current item data
-  queryClient.cancelQueries({ queryKey: soundKey });
+  await queryClient.cancelQueries({ queryKey: soundKey });
   queryClient.setQueryData(soundKey, undefined);
 
   if (invalidateList) invalidateSoundsList();

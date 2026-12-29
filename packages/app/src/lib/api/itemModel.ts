@@ -71,7 +71,7 @@ export async function deleteItem(itemId: ItemId, invalidateList = true) {
   const itemKey = createItemKey(itemId);
 
   // Cancel any queries for the item and clear the current item data
-  queryClient.cancelQueries({ queryKey: itemKey });
+  await queryClient.cancelQueries({ queryKey: itemKey });
   queryClient.setQueryData(itemKey, undefined);
 
   if (invalidateList) invalidateItemsList();
@@ -82,7 +82,10 @@ export async function bulkDeleteItems(itemIds: ItemId[]) {
   invalidateItemsList();
 }
 
-export async function bulkAppendItemSounds(itemIds: ItemId[], soundIds: SoundId[]) {
+export async function bulkAppendItemSounds(
+  itemIds: ItemId[],
+  soundIds: SoundId[],
+) {
   await Promise.all(
     itemIds.map((itemId) =>
       invoke<void>("append_item_impact_sounds", {
@@ -95,7 +98,7 @@ export async function bulkAppendItemSounds(itemIds: ItemId[], soundIds: SoundId[
   for (const itemId of itemIds) {
     const itemKey = createItemKey(itemId);
     // Cancel any queries for the item and clear the current item data
-    queryClient.cancelQueries({ queryKey: itemKey });
+    await queryClient.cancelQueries({ queryKey: itemKey });
     queryClient.setQueryData(itemKey, undefined);
   }
 

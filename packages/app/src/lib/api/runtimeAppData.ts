@@ -1,7 +1,11 @@
 import { getContext } from "svelte";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { createQuery, createMutation, type CreateQueryResult } from "@tanstack/svelte-query";
+import {
+  createQuery,
+  createMutation,
+  type CreateQueryResult,
+} from "@tanstack/svelte-query";
 
 import type { AppData, ModelData, RuntimeAppData } from "./types";
 
@@ -13,8 +17,8 @@ export const RUNTIME_APP_DATA_KEY = ["runtime-app-data"];
 export const APP_DATA_KEY = ["app-data"];
 
 // Update the runtime app data when the change event is received
-listen<RuntimeAppData>("runtime_app_data_changed", ({ payload }) => {
-  queryClient.cancelQueries({ queryKey: RUNTIME_APP_DATA_KEY });
+listen<RuntimeAppData>("runtime_app_data_changed", async ({ payload }) => {
+  await queryClient.cancelQueries({ queryKey: RUNTIME_APP_DATA_KEY });
   queryClient.setQueryData(RUNTIME_APP_DATA_KEY, payload);
 });
 
@@ -30,7 +34,10 @@ export function getAppContext(): AppContext {
 /**
  * Create a query to fetch the runtime app data
  */
-export function createRuntimeAppDataQuery(): CreateQueryResult<RuntimeAppData, Error> {
+export function createRuntimeAppDataQuery(): CreateQueryResult<
+  RuntimeAppData,
+  Error
+> {
   return createQuery(() => ({
     queryKey: RUNTIME_APP_DATA_KEY,
     queryFn: () => invoke<RuntimeAppData>("get_runtime_app_data"),
@@ -51,7 +58,7 @@ export function createAppDateMutation() {
   return createMutation<boolean, Error, AppData>(() => ({
     mutationFn: (appData) => invoke<boolean>("set_app_data", { appData }),
     onMutate: async (appData) => {
-      queryClient.cancelQueries({ queryKey: APP_DATA_KEY });
+      await queryClient.cancelQueries({ queryKey: APP_DATA_KEY });
       queryClient.setQueryData(APP_DATA_KEY, appData);
       return appData;
     },
@@ -83,7 +90,10 @@ export function getTwitchOAuthURI() {
  * @param modelId ID of the current model or null when no model
  * @returns Whether the model is calibrated
  */
-export function isModelCalibrated(modelData: ModelData[], modelId: string | null): boolean {
+export function isModelCalibrated(
+  modelData: ModelData[],
+  modelId: string | null,
+): boolean {
   // No model active or no model data
   if (modelId === null || modelData.length < 1) {
     return false;

@@ -14,7 +14,10 @@ export const IS_AUTHENTICATED_KEY = ["is-authenticated"];
 /**
  * Create a query to fetch the runtime app data
  */
-export function createGetRedeemsList(): CreateQueryResult<CustomReward[], Error> {
+export function createGetRedeemsList(): CreateQueryResult<
+  CustomReward[],
+  Error
+> {
   return createQuery(() => ({
     queryKey: GET_REDEEMS_LIST_KEY,
     queryFn: () => invoke<CustomReward[]>("get_redeems_list"),
@@ -24,14 +27,17 @@ export function createGetRedeemsList(): CreateQueryResult<CustomReward[], Error>
 export async function refreshRedeemsList() {
   await invoke("refresh_redeems_list");
 
-  queryClient.cancelQueries({ queryKey: GET_REDEEMS_LIST_KEY });
+  await queryClient.cancelQueries({ queryKey: GET_REDEEMS_LIST_KEY });
   queryClient.invalidateQueries({ queryKey: GET_REDEEMS_LIST_KEY });
 }
 
 /**
  * Create a query to fetch the runtime app data
  */
-export function createIsAuthenticatedQuery(): CreateQueryResult<boolean, Error> {
+export function createIsAuthenticatedQuery(): CreateQueryResult<
+  boolean,
+  Error
+> {
   return createQuery(() => ({
     queryKey: IS_AUTHENTICATED_KEY,
     queryFn: () => invoke<boolean>("is_authenticated"),
@@ -43,13 +49,17 @@ export function logout() {
 }
 
 // Handle authenticating
-listen("authenticated", () => {
-  queryClient.cancelQueries({ queryKey: IS_AUTHENTICATED_KEY });
-  queryClient.setQueryData(IS_AUTHENTICATED_KEY, true);
+listen("authenticated", async () => {
+  try {
+    await queryClient.cancelQueries({ queryKey: IS_AUTHENTICATED_KEY });
+    queryClient.setQueryData(IS_AUTHENTICATED_KEY, true);
+  } catch {}
 });
 
 // Handle logout
-listen("logout", () => {
-  queryClient.cancelQueries({ queryKey: IS_AUTHENTICATED_KEY });
-  queryClient.setQueryData(IS_AUTHENTICATED_KEY, false);
+listen("logout", async () => {
+  try {
+    await queryClient.cancelQueries({ queryKey: IS_AUTHENTICATED_KEY });
+    queryClient.setQueryData(IS_AUTHENTICATED_KEY, false);
+  } catch {}
 });
