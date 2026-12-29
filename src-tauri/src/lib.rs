@@ -124,6 +124,10 @@ pub fn run() {
 }
 
 fn setup(app: &mut App) -> Result<(), Box<dyn Error>> {
+    rustls::crypto::aws_lc_rs::default_provider()
+        .install_default()
+        .map_err(|_| anyhow::anyhow!("failed to set default crypto provider"))?;
+
     let handle = app.handle();
 
     let app_data_path = app
