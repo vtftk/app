@@ -85,11 +85,7 @@ async function onMessage(data: EventSourceData, event: any) {
 
     case "TriggerHotkeyByName": {
       if (data.vtSocket) {
-        onTriggerHotkeyByNameEvent(
-          data.vtSocket,
-          event.hotkey_name,
-          event.ignore_case,
-        );
+        onTriggerHotkeyByNameEvent(data.vtSocket, event.hotkey_name, event.ignore_case);
       }
 
       break;
@@ -140,10 +136,7 @@ async function onMessage(data: EventSourceData, event: any) {
   }
 }
 
-function onConfigUpdatedEvent(
-  data: EventSourceData,
-  overlayConfig: OverlayConfig,
-) {
+function onConfigUpdatedEvent(data: EventSourceData, overlayConfig: OverlayConfig) {
   data.overlayConfig = overlayConfig;
 
   // Recreate the physics engine
@@ -167,19 +160,13 @@ async function onUpdateHotkeysEvent(vtSocket: VTubeStudioWebSocket) {
   return hotkeys;
 }
 
-async function onPlaySoundEvent(
-  overlayConfig: OverlayConfig,
-  config: PartialSoundModel,
-) {
+async function onPlaySoundEvent(overlayConfig: OverlayConfig, config: PartialSoundModel) {
   const audio = await loadAudio(config.src);
   audio.volume = config.volume * overlayConfig.sounds_config.global_volume;
   audio.play();
 }
 
-async function onPlaySoundSeqEvent(
-  appData: OverlayConfig,
-  configs: PartialSoundModel[],
-) {
+async function onPlaySoundSeqEvent(appData: OverlayConfig, configs: PartialSoundModel[]) {
   const sounds = await loadSounds(configs);
 
   for (const config of configs) {
@@ -210,10 +197,7 @@ async function onPlaySoundSeqEvent(
   }
 }
 
-async function onTriggerHotkeyEvent(
-  vtSocket: VTubeStudioWebSocket,
-  hotkeyID: string,
-) {
+async function onTriggerHotkeyEvent(vtSocket: VTubeStudioWebSocket, hotkeyID: string) {
   const hotkeys = await triggerHotkey(vtSocket, hotkeyID);
 
   return hotkeys;
@@ -249,11 +233,7 @@ async function onSetCalibrationStepEvent(
     data.modelCalibration.set(model_data.id, model_data.calibration);
   });
 }
-async function onMoveModelEvent(
-  vtSocket: VTubeStudioWebSocket,
-  x: number,
-  y: number,
-) {
+async function onMoveModelEvent(vtSocket: VTubeStudioWebSocket, x: number, y: number) {
   await requestMoveModel(vtSocket, {
     valuesAreRelativeToModel: true,
     timeInSeconds: 1,
@@ -409,11 +389,7 @@ function pickRandomItem(items: ItemWithSoundIds[], images: LoadedItemMap) {
   return null;
 }
 
-function pickRandomSound(
-  soundIds: string[],
-  sounds: LoadedSoundMap,
-  clone: boolean = false,
-) {
+function pickRandomSound(soundIds: string[], sounds: LoadedSoundMap, clone: boolean = false) {
   if (soundIds.length < 1) return null;
 
   const randomSoundId = arrayRandom(soundIds);
@@ -422,9 +398,7 @@ function pickRandomSound(
   if (audio) {
     return {
       config: audio.config,
-      sound: clone
-        ? (audio.sound.cloneNode() as HTMLAudioElement)
-        : audio.sound,
+      sound: clone ? (audio.sound.cloneNode() as HTMLAudioElement) : audio.sound,
     };
   }
 

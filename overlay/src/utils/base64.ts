@@ -4,8 +4,7 @@
 // Sourced from https://gist.github.com/jonleighton/958841
 export function base64ArrayBuffer(arrayBuffer: ArrayBuffer) {
   var base64 = "";
-  var encodings =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var encodings = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   var bytes = new Uint8Array(arrayBuffer);
   var byteLength = bytes.byteLength;

@@ -31,10 +31,7 @@ export async function requestCurrentModel(socket: VTubeStudioWebSocket) {
   const response = await socket.send(request);
 
   if (response.messageType !== "CurrentModelResponse") {
-    throw new InvalidMessageTypeError(
-      "CurrentModelResponse",
-      response.messageType,
-    );
+    throw new InvalidMessageTypeError("CurrentModelResponse", response.messageType);
   }
 
   const data: RequestCurrentModelData = response.data;
@@ -65,10 +62,7 @@ export async function requestInputParameterList(
   const response = await socket.send(request);
 
   if (response.messageType !== "InputParameterListResponse") {
-    throw new InvalidMessageTypeError(
-      "InputParameterListResponse",
-      response.messageType,
-    );
+    throw new InvalidMessageTypeError("InputParameterListResponse", response.messageType);
   }
 
   return response.data;
@@ -83,10 +77,7 @@ type MoveModelData = {
   positionY?: number;
 };
 
-export async function requestMoveModel(
-  socket: VTubeStudioWebSocket,
-  data: MoveModelData,
-) {
+export async function requestMoveModel(socket: VTubeStudioWebSocket, data: MoveModelData) {
   const request = createVTubeMessage("MoveModelRequest", data);
   const response = await socket.send(request);
   return response.data;
@@ -103,10 +94,7 @@ export type InjectParameterValue = {
   value: number;
 };
 
-export async function injectParameterData(
-  socket: VTubeStudioWebSocket,
-  data: InjectParameterData,
-) {
+export async function injectParameterData(socket: VTubeStudioWebSocket, data: InjectParameterData) {
   const request = createVTubeMessage("InjectParameterDataRequest", data);
   const response = await socket.send(request);
   return response.data;
@@ -132,15 +120,8 @@ const VERTICAL_PARAM_NAMES = ["FaceAngleY", "FacePositionY"];
 // Names for eye open parameters
 const EYE_PARAM_NAMES = ["EyeOpenLeft", "EyeOpenRight"];
 
-export function createModelParameters(
-  params: InputParameter[],
-): ModelParameters {
-  const getOrDefault = (
-    name: string,
-    value: number,
-    min: number,
-    max: number,
-  ): ModelParameter => {
+export function createModelParameters(params: InputParameter[]): ModelParameters {
+  const getOrDefault = (name: string, value: number, min: number, max: number): ModelParameter => {
     const param = params.find((value) => value.name === name);
     if (param) {
       return { name, value: param.value, min: param.min, max: param.max };
@@ -149,13 +130,16 @@ export function createModelParameters(
     return { name, value, min, max };
   };
 
-  const horizontal = HORIZONTAL_PARAM_NAMES.map((name) =>
-    getOrDefault(name, 0, -30, 30),
-  ) as [ModelParameter, ModelParameter, ModelParameter];
+  const horizontal = HORIZONTAL_PARAM_NAMES.map((name) => getOrDefault(name, 0, -30, 30)) as [
+    ModelParameter,
+    ModelParameter,
+    ModelParameter,
+  ];
 
-  const vertical = VERTICAL_PARAM_NAMES.map((name) =>
-    getOrDefault(name, 0, -30, 30),
-  ) as [ModelParameter, ModelParameter];
+  const vertical = VERTICAL_PARAM_NAMES.map((name) => getOrDefault(name, 0, -30, 30)) as [
+    ModelParameter,
+    ModelParameter,
+  ];
 
   const eyes = EYE_PARAM_NAMES.map((name) => getOrDefault(name, 0, 0, 1)) as [
     ModelParameter,

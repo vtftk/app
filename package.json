@@ -10,7 +10,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "tauri": "tauri",
-    "format": "prettier --write ./src",
+    "format": "oxfmt",
     "lint": "eslint ./src",
     "make:licenses": "node scripts/generate-licenses.mjs"
   },
@@ -46,8 +46,7 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "globals": "^17.15.1",
     "monaco-editor": "^0.58.0",
-    "prettier": "3.10.3",
-    "prettier-plugin-svelte": "4.2.0",
+    "oxfmt": "^0.84.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "svelte-dnd-action": "^0.9.82",

@@ -65,8 +65,7 @@ export function createPhysicsEngine(config: PhysicsEngineConfig) {
         const object = objects[i];
 
         // Apply gravity
-        object.velocityY +=
-          gravityConstant * gravityMultiplier * deltaFrameTime;
+        object.velocityY += gravityConstant * gravityMultiplier * deltaFrameTime;
 
         // Apply velocity
         object.y += object.velocityY;

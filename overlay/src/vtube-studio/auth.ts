@@ -2,11 +2,7 @@ import { createVTubeMessage } from "./message";
 import { VTubeStudioWebSocket } from "./socket";
 import { InvalidMessageTypeError } from "./error";
 import { pluginName, pluginDeveloper } from "./constants";
-import {
-  getVTFTKLogo,
-  getPersistedAuthToken,
-  setPersistedAuthToken,
-} from "../vtftk/api";
+import { getVTFTKLogo, getPersistedAuthToken, setPersistedAuthToken } from "../vtftk/api";
 
 /**
  * Attempts to authorize with the VTube Studio socket
@@ -14,10 +10,7 @@ import {
  * @param attempt The attempt number
  * @returns Promise for the attempt result
  */
-export async function attemptAuthorization(
-  socket: VTubeStudioWebSocket,
-  attempt: number = 1,
-) {
+export async function attemptAuthorization(socket: VTubeStudioWebSocket, attempt: number = 1) {
   let authToken = await getPersistedAuthToken();
 
   // Attempt to acquire a token if one is not available
@@ -46,9 +39,7 @@ export async function attemptAuthorization(
  *
  * @returns The token on success
  */
-async function requestAuthenticationToken(
-  socket: VTubeStudioWebSocket,
-): Promise<string> {
+async function requestAuthenticationToken(socket: VTubeStudioWebSocket): Promise<string> {
   const pluginIcon = await getVTFTKLogo();
   const request = createVTubeMessage("AuthenticationTokenRequest", {
     pluginName,
@@ -58,10 +49,7 @@ async function requestAuthenticationToken(
 
   const response = await socket.send(request);
   if (response.messageType !== "AuthenticationTokenResponse") {
-    throw new InvalidMessageTypeError(
-      "AuthenticationTokenResponse",
-      response.messageType,
-    );
+    throw new InvalidMessageTypeError("AuthenticationTokenResponse", response.messageType);
   }
 
   if (!response.data) {
@@ -90,10 +78,7 @@ async function requestAuthentication(
 
   const response = await socket.send(request);
   if (response.messageType !== "AuthenticationResponse") {
-    throw new InvalidMessageTypeError(
-      "AuthenticationResponse",
-      response.messageType,
-    );
+    throw new InvalidMessageTypeError("AuthenticationResponse", response.messageType);
   }
 
   if (!response.data) {

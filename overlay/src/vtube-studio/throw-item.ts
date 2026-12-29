@@ -5,11 +5,7 @@ import { sleep, LoadedSoundData } from "../utils/async";
 import { ModelPosition, ModelParameters } from "./model";
 import { randomBool, randomRange, percentRange } from "../utils/math";
 import { LARGEST_MODEL_SIZE, TOTAL_MODEL_SIZE_RANGE } from "../constants";
-import {
-  PhysicsEngine,
-  PhysicsEngineConfig,
-  createPhysicsEngine,
-} from "./physics";
+import { PhysicsEngine, PhysicsEngineConfig, createPhysicsEngine } from "./physics";
 import {
   ItemConfig,
   OverlayConfig,
@@ -58,8 +54,7 @@ export async function throwItem(
   const { throwables_config, physics_config } = overlayConfig;
 
   // Determine scale of the model relative to the calibrated minimum and maximum sizes
-  const modelScale =
-    (modelPosition.size + LARGEST_MODEL_SIZE) / TOTAL_MODEL_SIZE_RANGE;
+  const modelScale = (modelPosition.size + LARGEST_MODEL_SIZE) / TOTAL_MODEL_SIZE_RANGE;
 
   const leftSide: boolean = isRandomDirectionLeft(
     throwables_config.direction,
@@ -67,10 +62,7 @@ export async function throwItem(
   );
 
   const angle =
-    randomRange(
-      throwables_config.throw_angle.min,
-      throwables_config.throw_angle.max,
-    ) *
+    randomRange(throwables_config.throw_angle.min, throwables_config.throw_angle.max) *
     // Flip angle when coming from the right side
     (leftSide ? 1 : -1);
 
@@ -83,13 +75,7 @@ export async function throwItem(
     await sleep(windup.duration);
   }
 
-  const thrown = createThrownImage(
-    itemConfig.image,
-    image,
-    modelScale,
-    angle,
-    throwables_config,
-  );
+  const thrown = createThrownImage(itemConfig.image, image, modelScale, angle, throwables_config);
   const movement = createMovementContainer(
     thrown,
     modelPosition,
@@ -103,8 +89,7 @@ export async function throwItem(
   document.body.appendChild(movement);
 
   // Impact is encountered half way through the animation
-  const impactTimeout =
-    throwables_config.duration / 2 + throwables_config.impact_delay;
+  const impactTimeout = throwables_config.duration / 2 + throwables_config.impact_delay;
 
   // Wait for the impact to occur
   await sleep(impactTimeout);
@@ -194,10 +179,7 @@ function throwItemPhysics(
  * @param xPos Window model relative position
  * @returns Whether the direction is left
  */
-function isRandomDirectionLeft(
-  direction: ThrowDirection,
-  xPos: number,
-): boolean {
+function isRandomDirectionLeft(direction: ThrowDirection, xPos: number): boolean {
   switch (direction) {
     case ThrowDirection.Weighted:
       return Math.random() >= (xPos + 1) / 2;

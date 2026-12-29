@@ -11,9 +11,7 @@ export type AvailableHotkey = {
   onScreenButtonID: number | null;
 };
 
-export async function requestHotkeys(
-  socket: VTubeStudioWebSocket,
-): Promise<AvailableHotkey[]> {
+export async function requestHotkeys(socket: VTubeStudioWebSocket): Promise<AvailableHotkey[]> {
   const request = createVTubeMessage("HotkeysInCurrentModelRequest", {});
   const response = await socket.send(request);
 

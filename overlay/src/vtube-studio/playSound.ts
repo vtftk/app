@@ -2,10 +2,7 @@ import { SoundsConfig } from "$shared/appData";
 
 import { LoadedSoundData } from "../utils";
 
-export default function playSound(
-  soundData: LoadedSoundData,
-  config: SoundsConfig,
-) {
+export default function playSound(soundData: LoadedSoundData, config: SoundsConfig) {
   try {
     const sound = soundData.sound;
     sound.volume = config.global_volume * soundData.config.volume;

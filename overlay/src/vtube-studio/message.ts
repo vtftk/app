@@ -6,10 +6,7 @@ export type VTubeMessage<D> = {
   data: D;
 };
 
-export function createVTubeMessage<D = undefined>(
-  messageType: string,
-  data: D,
-): VTubeMessage<D> {
+export function createVTubeMessage<D = undefined>(messageType: string, data: D): VTubeMessage<D> {
   return {
     apiName: "VTubeStudioPublicAPI",
     apiVersion: "1.0",

@@ -1,10 +1,6 @@
 import { EyesMode } from "../vtftk/types";
 import { VTubeStudioWebSocket } from "./socket";
-import {
-  ModelParameters,
-  injectParameterData,
-  InjectParameterValue,
-} from "./model";
+import { ModelParameters, injectParameterData, InjectParameterValue } from "./model";
 
 type FlinchReturn = {
   cancel: VoidFunction;
@@ -143,10 +139,7 @@ export function flinchReturn(
 
   if (config.eyeState !== EyesMode.Unchanged) {
     for (const param of modelParameters.eyes) {
-      let value =
-        (config.leftSide ? param.max : param.min) *
-        config.magnitude *
-        flinchWeight;
+      let value = (config.leftSide ? param.max : param.min) * config.magnitude * flinchWeight;
 
       if (config.eyeState === EyesMode.Closed) value = -value;
 

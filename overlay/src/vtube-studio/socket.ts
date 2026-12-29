@@ -41,9 +41,7 @@ export class VTubeStudioWebSocket {
   }
 
   isConnected(): boolean {
-    return (
-      this.websocket !== null && this.websocket.readyState === WebSocket.OPEN
-    );
+    return this.websocket !== null && this.websocket.readyState === WebSocket.OPEN;
   }
 
   connect() {
@@ -61,11 +59,7 @@ export class VTubeStudioWebSocket {
       this.websocket.onclose = (event: CloseEvent) => {
         if (this.onDisconnect) this.onDisconnect();
 
-        console.warn(
-          "VTube studio WebSocket closed:",
-          event.code,
-          event.reason,
-        );
+        console.warn("VTube studio WebSocket closed:", event.code, event.reason);
 
         this.clearRequestHandlers();
         this.websocket = null;
@@ -114,9 +108,7 @@ export class VTubeStudioWebSocket {
 
     if (response.messageType === "APIError") {
       // Handle API errors
-      handler.reject(
-        new APIError(response.data.errorID, response.data.message),
-      );
+      handler.reject(new APIError(response.data.errorID, response.data.message));
     } else {
       handler.resolve(response);
     }
@@ -125,10 +117,7 @@ export class VTubeStudioWebSocket {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   send(msg: VTubeMessage<any>): Promise<VTubeMessage<any>> {
     return new Promise((resolve, reject) => {
-      if (
-        this.websocket === null ||
-        this.websocket.readyState !== WebSocket.OPEN
-      ) {
+      if (this.websocket === null || this.websocket.readyState !== WebSocket.OPEN) {
         return reject(new Error("socket is not currently open"));
       }
 

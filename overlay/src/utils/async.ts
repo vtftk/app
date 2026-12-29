@@ -59,9 +59,7 @@ export type LoadedSoundData = {
   sound: HTMLAudioElement;
 };
 
-export async function loadItems(
-  items: PartialItemModel[],
-): Promise<LoadedItemMap> {
+export async function loadItems(items: PartialItemModel[]): Promise<LoadedItemMap> {
   const results = await Promise.allSettled(
     items.map(async (item) => ({
       id: item.id,
@@ -82,9 +80,7 @@ export async function loadItems(
   return output;
 }
 
-export async function loadSounds(
-  sounds: PartialSoundModel[],
-): Promise<LoadedSoundMap> {
+export async function loadSounds(sounds: PartialSoundModel[]): Promise<LoadedSoundMap> {
   const results = await Promise.allSettled(
     sounds.map(async (config) => ({
       sound: await loadAudio(config.src),

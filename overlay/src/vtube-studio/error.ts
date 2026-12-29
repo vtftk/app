@@ -3,9 +3,7 @@ export class InvalidMessageTypeError extends Error {
   messageType?: string;
 
   constructor(expected: string | undefined, messageType: string | undefined) {
-    super(
-      `unexpected response message type '${messageType}' expecting ${expected}`,
-    );
+    super(`unexpected response message type '${messageType}' expecting ${expected}`);
     this.expected = expected;
     this.messageType = messageType;
   }

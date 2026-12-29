@@ -37,12 +37,5 @@
     "vtube",
     "webbrowser"
   ],
-  "userWords": [
-    "AssertSqlSafe",
-    "Cheermote",
-    "gifter",
-    "Itertools",
-    "runed",
-    "thiserror"
-  ]
+  "userWords": ["AssertSqlSafe", "Cheermote", "gifter", "Itertools", "runed", "thiserror"]
 }

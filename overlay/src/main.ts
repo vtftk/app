@@ -6,11 +6,7 @@ import { subscribeEvent } from "./vtube-studio/event";
 import { attemptAuthorization } from "./vtube-studio/auth";
 import { VTubeStudioWebSocket } from "./vtube-studio/socket";
 import { EventSourceData, createEventSource } from "./vtftk/events";
-import {
-  getOverlayConfig,
-  updateRuntimeData,
-  getCalibrationData,
-} from "./vtftk/api";
+import { getOverlayConfig, updateRuntimeData, getCalibrationData } from "./vtftk/api";
 import {
   requestCurrentModel,
   createModelParameters,
@@ -75,9 +71,7 @@ async function load() {
       vtube_studio_auth: true,
     });
 
-    console.debug(
-      "VTube studio authorization complete, Connected to VTube studio",
-    );
+    console.debug("VTube studio authorization complete, Connected to VTube studio");
 
     onModelReady();
 
@@ -98,9 +92,7 @@ async function load() {
 
     // Only needs to be done on initial load, can be stored until next refresh
     const inputParameters = await requestInputParameterList(vtSocket);
-    const modelParameters = createModelParameters(
-      inputParameters.defaultParameters,
-    );
+    const modelParameters = createModelParameters(inputParameters.defaultParameters);
 
     eventSourceData.modelParameters = modelParameters;
   }
