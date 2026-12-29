@@ -70,7 +70,7 @@ pub async fn migrate(db: &DbPool) -> anyhow::Result<()> {
         if !migration_names.contains(&applied.name) {
             warn!(
                 "database has migration applied that is not known locally: \"{}\"",
-                &applied.name
+                applied.name
             );
         }
     }

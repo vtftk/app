@@ -25,17 +25,10 @@ tauri-plugin-dialog = "2.7.2"
 tauri-plugin-opener = "2.7.0"
 
 # Twitch API for working with twitch
-twitch_api = { version = "0.8.0", features = [
-    "helix",
-    "eventsub",
-    "all",
-    "reqwest",
-] }
+twitch_api = { version = "0.8.0", features = ["helix", "eventsub", "all", "reqwest"] }
 
 # Websocket client for twitch event sub
-tokio-tungstenite = { version = "0.30.0", features = [
-    "rustls-tls-native-roots",
-] }
+tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-native-roots"] }
 
 # Serialization and JSON
 serde = { version = "1.0.228", features = ["derive"] }
@@ -87,22 +80,14 @@ rustls = { version = "0.23.49", features = ["aws-lc-rs"] }
 
 [dependencies.sqlx]
 version = "0.9.1"
-features = [
-    "runtime-tokio",
-    "tls-rustls",
-    "sqlite",
-    "derive",
-    "uuid",
-    "chrono",
-    "json",
-]
+features = ["runtime-tokio", "tls-rustls", "sqlite", "derive", "uuid", "chrono", "json"]
 
 [profile.dev]
 incremental = true # Compile your binary in smaller steps.
 
 [profile.release]
 codegen-units = 1 # Allows LLVM to perform better optimization.
-lto = true        # Enables link-time-optimizations.
-opt-level = "s"   # Prioritizes small binary size. Use `3` if you prefer speed.
-panic = "abort"   # Higher performance by disabling panic handlers.
-strip = true      # Ensures debug symbols are removed.
+lto = true # Enables link-time-optimizations.
+opt-level = "s" # Prioritizes small binary size. Use `3` if you prefer speed.
+panic = "abort" # Higher performance by disabling panic handlers.
+strip = true # Ensures debug symbols are removed.
