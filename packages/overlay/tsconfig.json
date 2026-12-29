@@ -19,9 +19,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "paths": {
-      "$shared/*": ["../types/*"]
-    }
   },
-  "include": ["src"]
+  "include": ["src"],
 }

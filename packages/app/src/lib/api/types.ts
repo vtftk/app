@@ -1,9 +1,9 @@
-export * from "$shared/dataV2";
-export * from "$shared/appData";
-export * from "$shared/runtimeAppData";
+export * from "shared-types/dataV2";
+export * from "shared-types/appData";
+export * from "shared-types/runtimeAppData";
 
-import type { Uuid, MinMax } from "$shared/appData";
-import type { ItemId, SoundId, ItemConfig } from "$shared/dataV2";
+import type { Uuid, MinMax } from "shared-types/appData";
+import type { ItemId, SoundId, ItemConfig } from "shared-types/dataV2";
 
 type Option<T> = T | null;
 
@@ -610,7 +610,10 @@ export type EventOutcome =
   | ({ type: EventOutcomeType.Script } & EventOutcomeScript)
   | ({ type: EventOutcomeType.ChannelEmotes } & EventOutcomeChannelEmotes);
 
-export type EventOutcomeVariant<T extends EventOutcomeType> = Extract<EventOutcome, { type: T }>;
+export type EventOutcomeVariant<T extends EventOutcomeType> = Extract<
+  EventOutcome,
+  { type: T }
+>;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CustomReward = any;

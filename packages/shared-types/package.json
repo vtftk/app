@@ -1,0 +1,14 @@
+{
+  "name": "shared-types",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Shared types for VTFTK",
+  "license": "MIT",
+  "author": "Jacobtread",
+  "type": "module",
+  "exports": {
+    "./appData": "./src/appData.ts",
+    "./dataV2": "./src/dataV2.ts",
+    "./runtimeAppData": "./src/runtimeAppData.ts"
+  }
+}

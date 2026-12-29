@@ -1,10 +1,14 @@
-import { ModelData } from "$shared/appData";
+import { ModelData } from "shared-types/appData";
 
 import { notifyProgressCalibration } from "./api";
 import { VTubeStudioWebSocket } from "../vtube-studio/socket";
 import { LARGEST_MODEL_SIZE, SMALLEST_MODEL_SIZE } from "../constants";
 import { CalibrationStep, CalibrationPoint } from "./calibration-types";
-import { ModelPosition, requestMoveModel, requestCurrentModel } from "../vtube-studio/model";
+import {
+  ModelPosition,
+  requestMoveModel,
+  requestCurrentModel,
+} from "../vtube-studio/model";
 
 const calibrationEl = document.getElementById("calibration");
 
@@ -72,7 +76,10 @@ function unsubscribeCalibrate() {
   window.removeEventListener("mousemove", onMouseMove);
 }
 
-async function resetCalibration(socket: VTubeStudioWebSocket, resetStep = true) {
+async function resetCalibration(
+  socket: VTubeStudioWebSocket,
+  resetStep = true,
+) {
   if (resetStep) {
     currentStep = CalibrationStep.NotStarted;
   }
@@ -105,7 +112,10 @@ export async function beginCalibrationStep(
   const stepIndex = STEPS.indexOf(step);
 
   // Handle out of sync with server
-  if (stepIndex !== currentStepIndex + 1 || step === CalibrationStep.NotStarted) {
+  if (
+    stepIndex !== currentStepIndex + 1 ||
+    step === CalibrationStep.NotStarted
+  ) {
     await resetCalibration(socket);
     return;
   }
@@ -117,7 +127,11 @@ export async function beginCalibrationStep(
     case CalibrationStep.Smallest: {
       subscribeCalibrate();
 
-      const { modelID, modelName: _modelName, modelPosition } = await requestCurrentModel(socket);
+      const {
+        modelID,
+        modelName: _modelName,
+        modelPosition,
+      } = await requestCurrentModel(socket);
 
       dragging = true;
       modelId = modelID;
@@ -144,7 +158,11 @@ export async function beginCalibrationStep(
 
     // Store largest position, report calibration results and reset model
     case CalibrationStep.Complete: {
-      if (smallestPoint === undefined || modelId === undefined || modelName === undefined) {
+      if (
+        smallestPoint === undefined ||
+        modelId === undefined ||
+        modelName === undefined
+      ) {
         await resetCalibration(socket);
         console.error("calibration was not started");
         return;
@@ -202,14 +220,21 @@ function resetModel(socket: VTubeStudioWebSocket) {
  * Obtains the current model position relative
  * to the guide
  */
-async function getModelGuidePosition(socket: VTubeStudioWebSocket): Promise<CalibrationPoint> {
-  if (calibrationPoint === undefined) throw new Error("calibration not currently active");
+async function getModelGuidePosition(
+  socket: VTubeStudioWebSocket,
+): Promise<CalibrationPoint> {
+  if (calibrationPoint === undefined)
+    throw new Error("calibration not currently active");
 
   // Calibration, get initial position
   const { modelPosition } = await requestCurrentModel(socket);
 
   return {
-    x: modelPosition.positionX - ((calibrationPoint.x / window.innerWidth) * 2 - 1),
-    y: modelPosition.positionY + ((calibrationPoint.y / window.innerHeight) * 2 - 1),
+    x:
+      modelPosition.positionX -
+      ((calibrationPoint.x / window.innerWidth) * 2 - 1),
+    y:
+      modelPosition.positionY +
+      ((calibrationPoint.y / window.innerHeight) * 2 - 1),
   };
 }

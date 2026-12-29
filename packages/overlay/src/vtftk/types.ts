@@ -1,8 +1,8 @@
-import { ItemId, SoundId, ItemConfig } from "$shared/dataV2";
+import { ItemId, SoundId, ItemConfig } from "shared-types/dataV2";
 
-export * from "$shared/dataV2";
-export * from "$shared/appData";
-export * from "$shared/runtimeAppData";
+export * from "shared-types/dataV2";
+export * from "shared-types/appData";
+export * from "shared-types/runtimeAppData";
 
 export const enum ThrowItemConfigType {
   Barrage = "Barrage",
