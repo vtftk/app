@@ -29,8 +29,7 @@ type TwitchCredentials = {
  * token
  */
 async function getCredentials(): Promise<TwitchCredentials> {
-  const credentials: TwitchCredentials | null =
-    await Deno.core.ops.op_twitch_get_credentials();
+  const credentials: TwitchCredentials | null = await Deno.core.ops.op_twitch_get_credentials();
   if (credentials === null) throw new TwitchNotAuthenticated();
   return credentials;
 }
@@ -76,8 +75,7 @@ export async function sendChat(message: string): Promise<void> {
 /**
  * Color for the twitch announcement banner
  */
-export type TwitchAnnouncementColor =
-  "blue" | "green" | "orange" | "purple" | "primary";
+export type TwitchAnnouncementColor = "blue" | "green" | "orange" | "purple" | "primary";
 
 /**
  * Send a twitch chat announcement
@@ -147,20 +145,15 @@ interface RawTwitchUser {
   profile_image_url: string;
 }
 
-async function getTwitchUsersByUsernames(
-  logins: string[],
-): Promise<TwitchUser[]> {
+async function getTwitchUsersByUsernames(logins: string[]): Promise<TwitchUser[]> {
   const credentials = await getCredentials();
 
   const query = logins.map((name) => `login=${name}`).join("&");
 
-  const response = await api.http.get(
-    `https://api.twitch.tv/helix/users?${query}`,
-    {
-      responseFormat: "json",
-      headers: getTwitchHeaders(credentials),
-    },
-  );
+  const response = await api.http.get(`https://api.twitch.tv/helix/users?${query}`, {
+    responseFormat: "json",
+    headers: getTwitchHeaders(credentials),
+  });
 
   if (!response.ok) throw new TwitchError(response);
 
@@ -174,9 +167,7 @@ async function getTwitchUsersByUsernames(
  * @param username Username of the user to get
  * @returns Promise resolved to the twitch user
  */
-export async function getUserByUsername(
-  username: TwitchUsername,
-): Promise<TwitchUser | null> {
+export async function getUserByUsername(username: TwitchUsername): Promise<TwitchUser | null> {
   // Validate username before calling API
   if (!isValidUsernameStrict(username)) {
     throw new Error("username is invalid");
@@ -189,9 +180,7 @@ export async function getUserByUsername(
 
 export class TwitchError extends Error {
   constructor(response: HttpResponse<unknown>) {
-    super(
-      `Twitch Error (${response.status}): ${api.logging.stringify(response.body)}`,
-    );
+    super(`Twitch Error (${response.status}): ${api.logging.stringify(response.body)}`);
   }
 }
 
@@ -321,9 +310,7 @@ interface RawTwitchFollower {
  * @param userId The twitch user ID to get the follower for
  * @returns The follower or null if the user is not following
  */
-export async function getFollower(
-  userId: TwitchUserId,
-): Promise<TwitchFollower | null> {
+export async function getFollower(userId: TwitchUserId): Promise<TwitchFollower | null> {
   assertUserId(userId);
 
   const credentials = await getCredentials();
@@ -364,13 +351,9 @@ export async function getFollower(
  * @param validate Whether the validate the username
  * @returns The username or null if the username is invalid or missing
  */
-export function getUsernameArg(
-  rawArg: unknown,
-  validate = false,
-): string | null {
+export function getUsernameArg(rawArg: unknown, validate = false): string | null {
   // Arg not provided
-  if (rawArg === undefined || rawArg === null || typeof rawArg !== "string")
-    return null;
+  if (rawArg === undefined || rawArg === null || typeof rawArg !== "string") return null;
 
   let arg = rawArg as string;
 

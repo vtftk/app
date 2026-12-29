@@ -114,10 +114,7 @@ export async function playSoundByName(
  * @param volume Optionally use a different sound volume
  * @returns Promise resolved when the sounds has been queued
  */
-export async function playSoundByID(
-  id: string,
-  volume?: number,
-): Promise<void> {
+export async function playSoundByID(id: string, volume?: number): Promise<void> {
   const sound = await getSoundByID(id);
   if (sound === null) return;
 
@@ -149,10 +146,7 @@ export async function getSoundByName(
  * @param ignoreCase Whether to ignore the name casing
  * @returns Promise resolved to the list of sounds found
  */
-export function getSoundsByName(
-  name: string,
-  ignoreCase: boolean = false,
-): Promise<SoundModel[]> {
+export function getSoundsByName(name: string, ignoreCase: boolean = false): Promise<SoundModel[]> {
   return getSoundsByNames([name], ignoreCase);
 }
 
@@ -275,9 +269,7 @@ type ThrowItemConfig =
  * @param items The items
  * @returns The items with sounds
  */
-export async function getItemsWithSounds(
-  items: ItemModel[],
-): Promise<ItemsWithSounds> {
+export async function getItemsWithSounds(items: ItemModel[]): Promise<ItemsWithSounds> {
   // Collect impact sound IDs
   const impactSoundIds = new Set<string>();
   for (const item of items) {
@@ -317,10 +309,7 @@ export async function getItemByName(
  * @param ignoreCase Whether to ignore case when searching
  * @returns The list of items found
  */
-export function getItemsByName(
-  name: string,
-  ignoreCase: boolean = false,
-): Promise<ItemModel[]> {
+export function getItemsByName(name: string, ignoreCase: boolean = false): Promise<ItemModel[]> {
   return getItemsByNames([name], ignoreCase);
 }
 
@@ -367,10 +356,7 @@ export function getItemsByIds(ids: string[]): Promise<ItemModel[]> {
  * @param amount The total amount to throw all at once
  * @returns Promise resolved when the throw is queued
  */
-export function throwAllByIds(
-  ids: string[],
-  amount: number = 10,
-): Promise<void> {
+export function throwAllByIds(ids: string[], amount: number = 10): Promise<void> {
   return throwItemsByIDs(ids, {
     type: "All",
     amount,
@@ -403,10 +389,7 @@ export function throwAllByNames(
  * @param amount The total amount to throw all at once
  * @returns Promise resolved when the throw is queued
  */
-export function throwAll(
-  items: ItemsWithSounds,
-  amount: number = 10,
-): Promise<void> {
+export function throwAll(items: ItemsWithSounds, amount: number = 10): Promise<void> {
   return throwItems(items, {
     type: "All",
     amount,
@@ -438,10 +421,7 @@ export interface BarrageConfig {
  * @param config Configuration for how to throw the barrage
  * @returns Promise resolved when the throw is queued
  */
-export function throwBarrage(
-  items: ItemsWithSounds,
-  config: BarrageConfig = {},
-): Promise<void> {
+export function throwBarrage(items: ItemsWithSounds, config: BarrageConfig = {}): Promise<void> {
   return throwItems(items, {
     type: "Barrage",
     amount: config.totalAmount ?? 15,
@@ -457,10 +437,7 @@ export function throwBarrage(
  * @param config Configuration for how to throw the barrage
  * @returns Promise resolved when the throw is queued
  */
-export function throwBarrageByIds(
-  ids: string[],
-  config: BarrageConfig = {},
-): Promise<void> {
+export function throwBarrageByIds(ids: string[], config: BarrageConfig = {}): Promise<void> {
   return throwItemsByIDs(ids, {
     type: "Barrage",
     amount: config.totalAmount ?? 15,
@@ -530,10 +507,7 @@ export async function throwItemsByNames(
  * @param config Configuration for the throw
  * @returns Promise resolved when the throw is queued
  */
-export function throwItems(
-  items: ItemsWithSounds,
-  config: ThrowItemConfig,
-): Promise<void> {
+export function throwItems(items: ItemsWithSounds, config: ThrowItemConfig): Promise<void> {
   return emitOverlayMessage({
     type: "ThrowItem",
     items,

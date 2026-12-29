@@ -2,22 +2,23 @@
   "name": "scripting",
   "version": "0.0.1",
   "description": "Scripting runtime for VTFTK",
-  "main": "index.js",
+  "license": "MIT",
+  "author": "Jacobtread",
   "type": "module",
+  "main": "index.js",
   "scripts": {
     "build": "vite build",
-    "test": "vitest"
-  },
-  "author": "Jacobtread",
-  "license": "MIT",
-  "devDependencies": {
-    "@microsoft/api-extractor": "^7.61.2",
-    "prettier": "^3.10.3",
-    "unplugin-dts": "^1.1.2",
-    "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "test": "vitest",
+    "format": "oxfmt"
   },
   "dependencies": {
     "date-fns": "^4.4.0"
+  },
+  "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.2",
+    "oxfmt": "^0.84.0",
+    "unplugin-dts": "^1.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

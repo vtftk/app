@@ -19,10 +19,7 @@ export function setText(key: string, value: string): Promise<void> {
  * @param defaultValue Default value, used if there is no matching key stored
  * @returns Promise resolved to the value, will be the defaultValue if nothing is stored
  */
-export async function getText(
-  key: string,
-  defaultValue: string,
-): Promise<string>;
+export async function getText(key: string, defaultValue: string): Promise<string>;
 
 /**
  * Get a text value from the KV store
@@ -39,10 +36,7 @@ export async function getText(key: string): Promise<string | null>;
  * @param defaultValue Default value, used if there is no matching key stored (Default: null)
  * @returns Promise resolved to the text value, null if there is no value and no default is specified
  */
-export async function getText(
-  key: string,
-  defaultValue?: string,
-): Promise<string | null> {
+export async function getText(key: string, defaultValue?: string): Promise<string | null> {
   if (typeof key !== "string") throw new Error("key must be a string");
   const value: string | null = await Deno.core.ops.op_kv_get(key);
   if (value === null && defaultValue !== undefined) return defaultValue;
@@ -81,10 +75,7 @@ export function setNumber(key: string, value: number): Promise<void> {
  * @param defaultValue Default value, used if there is no matching key stored
  * @returns Promise resolved to the value, will be the defaultValue if nothing is stored
  */
-export async function getNumber(
-  key: string,
-  defaultValue: number,
-): Promise<number>;
+export async function getNumber(key: string, defaultValue: number): Promise<number>;
 
 /**
  * Get a number value from the KV store
@@ -101,10 +92,7 @@ export async function getNumber(key: string): Promise<number | null>;
  * @param defaultValue Default value, used if there is no matching key stored (Default: null)
  * @returns Promise resolved to the number value, null if there is no value and no default is specified
  */
-export async function getNumber(
-  key: string,
-  defaultValue?: number,
-): Promise<number | null> {
+export async function getNumber(key: string, defaultValue?: number): Promise<number | null> {
   if (typeof key !== "string") throw new Error("key must be a string");
   const value = await Deno.core.ops.op_kv_get(key);
   if (value === null) return defaultValue ?? null;
@@ -149,10 +137,7 @@ export async function getArray<T>(key: string): Promise<T[] | null>;
  * @param defaultValue Default value, used if there is no matching key stored (Default: null)
  * @returns Promise resolved to the array value, null if there is no value and no default is specified
  */
-export async function getArray<T>(
-  key: string,
-  defaultValue?: T[],
-): Promise<T[] | null> {
+export async function getArray<T>(key: string, defaultValue?: T[]): Promise<T[] | null> {
   if (typeof key !== "string") throw new Error("key must be a string");
   const value = await Deno.core.ops.op_kv_get(key);
   if (value === null) return defaultValue ?? null;
@@ -197,10 +182,7 @@ export async function getObject<T>(key: string): Promise<T | null>;
  * @param defaultValue Default value, used if there is no matching key stored (Default: null)
  * @returns Promise resolved to the object value, null if there is no value and no default is specified
  */
-export async function getObject<T>(
-  key: string,
-  defaultValue?: T,
-): Promise<T | null> {
+export async function getObject<T>(key: string, defaultValue?: T): Promise<T | null> {
   if (typeof key !== "string") throw new Error("key must be a string");
   const value = await Deno.core.ops.op_kv_get(key);
   if (value === null) return defaultValue ?? null;
@@ -362,10 +344,8 @@ export function createScopedCounter(key: string): ScopedCounter {
       objectValue[scope] = value;
       return setObject(key, objectValue);
     },
-    increase: (scope: string, amount?: number) =>
-      update(scope, (value) => value + (amount ?? 1)),
-    decrease: (scope: string, amount?: number) =>
-      update(scope, (value) => value - (amount ?? 1)),
+    increase: (scope: string, amount?: number) => update(scope, (value) => value + (amount ?? 1)),
+    decrease: (scope: string, amount?: number) => update(scope, (value) => value - (amount ?? 1)),
     all: async () => {
       const objectValue = await getObject<ScopedCounterObject>(key, {});
       return Object.entries(objectValue).map(([scope, amount]) => ({

@@ -49,10 +49,7 @@ export interface CommandContext {
   get targetUserValid(): string | null;
 }
 
-type BaseCommandContext = Omit<
-  CommandContext,
-  "targetUser" | "targetUserValid"
->;
+type BaseCommandContext = Omit<CommandContext, "targetUser" | "targetUserValid">;
 
 /**
  * Internal logic, extends the base command context

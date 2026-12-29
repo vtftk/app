@@ -16,9 +16,7 @@ describe("HTTP Utilities", () => {
 
   describe("request", () => {
     it("should throw an error if url is not provided", async () => {
-      await expect(request({} as never)).rejects.toThrow(
-        "url must be a present and a string",
-      );
+      await expect(request({} as never)).rejects.toThrow("url must be a present and a string");
     });
 
     it("should throw an error if url is not a string", async () => {

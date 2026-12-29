@@ -25,18 +25,7 @@ import "./arrayExt";
 import * as integrations from "./integrations";
 
 // Modules must be type-reexported otherwise they are omitted from the final runtime.d.ts bundle
-export type {
-  kv,
-  http,
-  core,
-  vtftk,
-  twitch,
-  random,
-  logging,
-  dateFns,
-  internal,
-  integrations,
-};
+export type { kv, http, core, vtftk, twitch, random, logging, dateFns, internal, integrations };
 
 export type * from "./arrayExt";
 export type * from "./eventContext";

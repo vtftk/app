@@ -85,10 +85,7 @@ export async function generate(
  * @param message The message to parse and generate
  * @returns The list of URLs for each voice message segment
  */
-export async function generateParsed(
-  token: string,
-  message: string,
-): Promise<string[]> {
+export async function generateParsed(token: string, message: string): Promise<string[]> {
   const segments = parseTTSMessage(message);
   const voices = await api.integrations.tts_monster.voices(token);
 
@@ -102,9 +99,7 @@ export async function generateParsed(
     let voice: TTSMonsterVoice | undefined;
     if (segment.name) {
       const name = segment.name.toLowerCase().trim();
-      const match = voices.find(
-        (voice) => voice.name.toLowerCase().trim() === name,
-      );
+      const match = voices.find((voice) => voice.name.toLowerCase().trim() === name);
       voice = match ?? defaultVoice;
     } else {
       voice = defaultVoice;
@@ -126,9 +121,7 @@ export async function generateParsed(
   for (let i = 0; i < voiceSegments.length; i += chunkSize) {
     const segments = voiceSegments.slice(i, i + chunkSize);
     const results = await Promise.allSettled(
-      segments.map((segment) =>
-        generate(token, segment.voice.voice_id, segment.message),
-      ),
+      segments.map((segment) => generate(token, segment.voice.voice_id, segment.message)),
     );
 
     for (const result of results) {

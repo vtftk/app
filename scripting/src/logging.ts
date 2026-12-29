@@ -44,10 +44,7 @@ export function debug(...args: unknown[]) {
  * @param level The log level
  * @param args Arguments to log
  */
-function _log(
-  level: "Info" | "Error" | "Warn" | "Debug",
-  ...args: unknown[]
-): void {
+function _log(level: "Info" | "Error" | "Warn" | "Debug", ...args: unknown[]): void {
   const ctx = getContext();
 
   Deno.core.ops.op_log(ctx, level, stringifyArgs(...args));

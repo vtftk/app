@@ -32,9 +32,7 @@ describe("KV Operations", () => {
     });
 
     it("should throw an error if key is not a string", async () => {
-      await expect(() => remove(123 as never)).toThrow(
-        new Error("key must be a string"),
-      );
+      await expect(() => remove(123 as never)).toThrow(new Error("key must be a string"));
     });
   });
 
@@ -52,20 +50,14 @@ describe("KV Operations", () => {
     });
 
     it("should throw an error if key is not a string", async () => {
-      await expect(() => getText(123 as never)).rejects.toThrow(
-        new Error("key must be a string"),
-      );
+      await expect(() => getText(123 as never)).rejects.toThrow(new Error("key must be a string"));
     });
   });
 
   describe("setText", () => {
     it("should call op_kv_set with the correct arguments", async () => {
       await setText("testKey", "testValue");
-      expect(Deno.core.ops.op_kv_set).toHaveBeenCalledWith(
-        "Text",
-        "testKey",
-        "testValue",
-      );
+      expect(Deno.core.ops.op_kv_set).toHaveBeenCalledWith("Text", "testKey", "testValue");
     });
 
     it("should throw an error if key is not a string", async () => {
@@ -85,11 +77,7 @@ describe("KV Operations", () => {
     it("should call op_kv_set with the correct arguments", async () => {
       const array = [1, 2, 3];
       await setArray("testKey", array);
-      expect(Deno.core.ops.op_kv_set).toHaveBeenCalledWith(
-        "Array",
-        "testKey",
-        array,
-      );
+      expect(Deno.core.ops.op_kv_set).toHaveBeenCalledWith("Array", "testKey", array);
     });
 
     it("should throw an error if key is not a string", async () => {
@@ -108,9 +96,7 @@ describe("KV Operations", () => {
   describe("getArray", () => {
     it("should return the array if it exists", async () => {
       const array = [1, 2, 3];
-      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
-        JSON.stringify(array),
-      );
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(JSON.stringify(array));
       const result = await getArray("testKey");
       expect(result).toEqual(array);
     });
@@ -123,9 +109,7 @@ describe("KV Operations", () => {
     });
 
     it("should throw an error if key is not a string", async () => {
-      await expect(() => getArray(123 as never)).rejects.toThrow(
-        new Error("key must be a string"),
-      );
+      await expect(() => getArray(123 as never)).rejects.toThrow(new Error("key must be a string"));
     });
   });
 
@@ -156,9 +140,7 @@ describe("KV Operations", () => {
   describe("getObject", () => {
     it("should return the object if it exists", async () => {
       const obj = { a: 1 };
-      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
-        JSON.stringify(obj),
-      );
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(JSON.stringify(obj));
       const result = await getObject("testKey");
       expect(result).toEqual(obj);
     });
@@ -180,27 +162,21 @@ describe("KV Operations", () => {
   describe("createScopedCounter", () => {
     it("should get the value for a specific scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
-        JSON.stringify({ scopeA: 5 }),
-      );
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(JSON.stringify({ scopeA: 5 }));
       const value = await counter.get("scopeA");
       expect(value).toBe(5);
     });
 
     it("should increase the value for a scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
-        JSON.stringify({}),
-      );
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(JSON.stringify({}));
       const value = await counter.increase("scopeB");
       expect(value).toBe(1);
     });
 
     it("should set the value for a scope", async () => {
       const counter = createScopedCounter("counterKey");
-      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(
-        JSON.stringify({}),
-      );
+      (Deno.core.ops.op_kv_get as Mock).mockResolvedValueOnce(JSON.stringify({}));
       await counter.set("scopeC", 10);
       expect(Deno.core.ops.op_kv_set).toHaveBeenCalled();
     });

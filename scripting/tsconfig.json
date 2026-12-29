@@ -11,8 +11,8 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "sourceMap": false,
-    "noLib": true,
+    "noLib": true
   },
   "include": ["src", "types", "node_modules/date-fns"],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules"]
 }
