@@ -11,6 +11,4 @@ overrides:
   "@felte/validator-zod>zod": "^4.1.13"
 
 packages:
-  - app
-  - scripting
-  - overlay
+  - packages/*

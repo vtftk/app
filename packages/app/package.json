@@ -1,6 +1,7 @@
 {
-  "name": "vtftk",
+  "name": "app",
   "version": "0.2.4",
+  "private": true,
   "description": "",
   "license": "MIT",
   "type": "module",

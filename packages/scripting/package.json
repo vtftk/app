@@ -1,6 +1,7 @@
 {
   "name": "scripting",
   "version": "0.0.1",
+  "private": true,
   "description": "Scripting runtime for VTFTK",
   "license": "MIT",
   "author": "Jacobtread",

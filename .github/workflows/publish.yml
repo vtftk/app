@@ -56,15 +56,15 @@ jobs:
 
       - uses: pnpm/action-setup@v6
 
-      # Required due to svelte tsconfig
-      - name: setup svelte config
-        run: mkdir .svelte-kit && echo "{}" > .svelte-kit/tsconfig.json
-
       - name: install dependencies
         run: pnpm install
 
+      # Ensures .svelte-kit is created and setup
       - name: generate THIRD_PARTY_LICENSES.md
-        run: pnpm run make:licenses
+        run: pnpm --filter app check
+
+      - name: generate THIRD_PARTY_LICENSES.md
+        run: pnpm --filter app run make:licenses
 
       - name: build overlay
         run: pnpm --filter overlay run build
@@ -78,6 +78,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
+          tauriScript: "pnpm --filter app tauri"
           tagName: app-v__VERSION__ # the action automatically replaces \_\_VERSION\_\_ with the app version.
           releaseName: "App v__VERSION__"
           releaseBody: "See the assets to download this version and install."
