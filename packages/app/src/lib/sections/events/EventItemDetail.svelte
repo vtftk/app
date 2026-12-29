@@ -16,107 +16,95 @@
   import SolarUsersGroupRoundedBoldDuotone from "~icons/solar/users-group-rounded-bold-duotone";
   import { type EventConfig, EventOutcomeType, EventTriggerType } from "#lib/api/types.ts";
   import SolarHeadphonesRoundSoundBoldDuotone from "~icons/solar/headphones-round-sound-bold-duotone";
+  import type { Component } from "svelte";
 
   type Props = {
     config: EventConfig;
   };
 
   const { config }: Props = $props();
+
+  type DetailColor = "purple" | "red" | "yellow" | "green" | "blue";
+
+  interface DetailConfig {
+    icon: Component;
+    name: string;
+    color: DetailColor;
+  }
+
+  function detail(icon: Component, name: string, color: DetailColor): DetailConfig {
+    return { icon, name, color };
+  }
+
+  const TRIGGER_DETAILS_DEFINITIONS: Record<EventTriggerType, DetailConfig> = {
+    [EventTriggerType.Redeem]: detail(SolarBoltCircleBoldDuotone, "Redeem", "purple"),
+    [EventTriggerType.Command]: detail(SolarTextSquareBoldDuotone, "Command", "red"),
+    [EventTriggerType.Follow]: detail(SolarUsersGroupRoundedBoldDuotone, "Follow", "yellow"),
+    [EventTriggerType.Subscription]: detail(
+      SolarUsersGroupRoundedBoldDuotone,
+      "Subscription",
+      "green",
+    ),
+    [EventTriggerType.GiftedSubscription]: detail(
+      SolarGiftBoldDuotone,
+      "Gifted Subscription",
+      "blue",
+    ),
+    [EventTriggerType.Bits]: detail(SolarHandMoneyBoldDuotone, "Gifted Bits", "purple"),
+    [EventTriggerType.Raid]: detail(SolarSkateboardingBoldDuotone, "Raid", "red"),
+    [EventTriggerType.Timer]: detail(SolarStopwatchBoldDuotone, "Timer", "green"),
+    [EventTriggerType.AdBreakBegin]: detail(SolarMoneyBagBoldDuotone, "Ad Break Started", "blue"),
+    [EventTriggerType.ShoutoutReceive]: detail(
+      SolarHandHeartBoldDuotone,
+      "Shoutout Received",
+      "purple",
+    ),
+  };
+
+  const OUTCOME_DETAILS_DEFINITIONS: Record<EventOutcomeType, DetailConfig> = {
+    [EventOutcomeType.ThrowBits]: detail(SolarHandMoneyBoldDuotone, "Throw Bits", "green"),
+    [EventOutcomeType.ChannelEmotes]: detail(
+      SolarEmojiFunnyCircleBoldDuotone,
+      "Channel Emotes",
+      "yellow",
+    ),
+    [EventOutcomeType.Throwable]: detail(SolarBasketballBoldDuotone, "Throw Item", "purple"),
+    [EventOutcomeType.TriggerHotkey]: detail(SolarKeyboardBoldDuotone, "Trigger Hotkey", "red"),
+    [EventOutcomeType.PlaySound]: detail(
+      SolarHeadphonesRoundSoundBoldDuotone,
+      "Play Sound",
+      "yellow",
+    ),
+    [EventOutcomeType.SendChatMessage]: detail(
+      SolarChatSquareCodeBoldDuotone,
+      "Send chat message",
+      "green",
+    ),
+    [EventOutcomeType.Script]: detail(SolarCodeSquareBoldDuotone, "Run script", "purple"),
+  };
+
+  const triggerDetails = $derived(TRIGGER_DETAILS_DEFINITIONS[config.trigger.type]);
+  const outcomeDetails = $derived(OUTCOME_DETAILS_DEFINITIONS[config.outcome.type]);
 </script>
 
 <div class="event__detail">
-  {#if config.trigger.type === EventTriggerType.Redeem}
-    <div class="detail" data-color="purple">
-      <SolarBoltCircleBoldDuotone />
-      Redeem
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Command}
-    <div class="detail" data-color="red">
-      <SolarTextSquareBoldDuotone />
-      Command
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Follow}
-    <div class="detail" data-color="yellow">
-      <SolarUsersGroupRoundedBoldDuotone />
-      Follow
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Subscription}
-    <div class="detail" data-color="green">
-      <SolarUsersGroupRoundedBoldDuotone />
-      Subscription
-    </div>
-  {:else if config.trigger.type === EventTriggerType.GiftedSubscription}
-    <div class="detail" data-color="blue">
-      <SolarGiftBoldDuotone />
-      Gifted Subscription
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Bits}
-    <div class="detail" data-color="purple">
-      <SolarHandMoneyBoldDuotone />
-      Gifted Bits
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Raid}
-    <div class="detail" data-color="red">
-      <SolarSkateboardingBoldDuotone />
-      Raid
-    </div>
-  {:else if config.trigger.type === EventTriggerType.Timer}
-    <div class="detail" data-color="green">
-      <SolarStopwatchBoldDuotone />
-      Timer
-    </div>
-  {:else if config.trigger.type === EventTriggerType.AdBreakBegin}
-    <div class="detail" data-color="blue">
-      <SolarMoneyBagBoldDuotone />
-      Ad Break Started
-    </div>
-  {:else if config.trigger.type === EventTriggerType.ShoutoutReceive}
-    <div class="detail" data-color="purple">
-      <SolarHandHeartBoldDuotone />
-      Shoutout Received
+  {#if triggerDetails}
+    <div class="detail" data-color={triggerDetails.color}>
+      <triggerDetails.icon />
+      {triggerDetails.name}
     </div>
   {/if}
 
-  {#if config.outcome.type === EventOutcomeType.ThrowBits}
-    <div class="detail" data-color="green">
-      <SolarHandMoneyBoldDuotone />
-      Throw Bits
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.ChannelEmotes}
-    <div class="detail" data-color="yellow">
-      <SolarEmojiFunnyCircleBoldDuotone />
-      Channel Emotes
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.Throwable}
-    <div class="detail" data-color="purple">
-      <SolarBasketballBoldDuotone />
-      Throw Item
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.TriggerHotkey}
-    <div class="detail" data-color="red">
-      <SolarKeyboardBoldDuotone />
-      Trigger Hotkey
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.PlaySound}
-    <div class="detail" data-color="yellow">
-      <SolarHeadphonesRoundSoundBoldDuotone />
-      Play Sound
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.SendChatMessage}
-    <div class="detail" data-color="green">
-      <SolarChatSquareCodeBoldDuotone />
-      Send chat message
-    </div>
-  {:else if config.outcome.type === EventOutcomeType.Script}
-    <div class="detail" data-color="purple">
-      <SolarCodeSquareBoldDuotone />
-      Run script
-    </div>
-  {/if}
-
-  <span class="detail-transition">
+  <span class="detail-arrow">
     <SolarArrowRightBoldDuotone />
   </span>
+
+  {#if outcomeDetails}
+    <div class="detail" data-color={outcomeDetails.color}>
+      <outcomeDetails.icon />
+      {outcomeDetails.name}
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -130,7 +118,7 @@
     align-items: center;
   }
 
-  .detail-transition {
+  .detail-arrow {
     position: absolute;
     left: 50%;
     top: 50%;
