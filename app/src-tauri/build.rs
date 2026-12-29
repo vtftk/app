@@ -22,7 +22,7 @@ fn create_runtime_snapshot() {
         esm_entry_point = "vtftk:runtime",
         // list of all JS files in the extension
         esm = [
-            dir "../scripting/dist",
+            dir "../../scripting/dist",
             "vtftk:runtime" = "runtime.js"
         ]
     );

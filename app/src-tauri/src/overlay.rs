@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     convert::Infallible,
     pin::Pin,
-    task::{ready, Poll},
+    task::{Poll, ready},
 };
 use std::{fmt::Debug, sync::Arc};
 use tauri::{AppHandle, Emitter};
@@ -18,7 +18,7 @@ use tokio_stream::wrappers::BroadcastStream;
 use uuid::Uuid;
 
 /// Embedded overlay HTML browser page
-pub const OVERLAY_PAGE: &str = include_str!("../../overlay/dist/index.html");
+pub const OVERLAY_PAGE: &str = include_str!("../../../overlay/dist/index.html");
 
 /// Collection of items along with the resolved impact
 /// sounds for the items

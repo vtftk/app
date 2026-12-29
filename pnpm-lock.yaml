@@ -11,7 +11,9 @@ overrides:
 
 importers:
 
-  .:
+  .: {}
+
+  app:
     dependencies:
       '@felte/validator-zod':
         specifier: ^1.0.18

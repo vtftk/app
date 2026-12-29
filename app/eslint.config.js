@@ -5,23 +5,27 @@ import { fileURLToPath } from "node:url";
 import svelte from "eslint-plugin-svelte";
 import prettier from "eslint-config-prettier";
 import { includeIgnoreFile } from "@eslint/compat";
+import { loadConfig } from "@sveltejs/load-config";
 import perfectionist from "eslint-plugin-perfectionist";
 import unusedImports from "eslint-plugin-unused-imports";
 import tanstackQuery from "@tanstack/eslint-plugin-query";
 
-import { loadConfig } from "@sveltejs/load-config";
-
 const svelteConfig = (await loadConfig("./", { traverse: false }))?.config;
 
 const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
-const overlayGitignorePath = fileURLToPath(new URL("./overlay/.gitignore", import.meta.url));
-const scriptingGitignorePath = fileURLToPath(new URL("./scripting/.gitignore", import.meta.url));
+const overlayGitignorePath = fileURLToPath(
+  new URL("./overlay/.gitignore", import.meta.url),
+);
+const scriptingGitignorePath = fileURLToPath(
+  new URL("./scripting/.gitignore", import.meta.url),
+);
 
 export default ts.config(
   // Ignored files
   includeIgnoreFile(gitignorePath),
   includeIgnoreFile(overlayGitignorePath),
   includeIgnoreFile(scriptingGitignorePath),
+
   { ignores: ["src-tauri/src/script/**/*", "script/**/*"] },
   // JS
   js.configs.recommended,
@@ -54,6 +58,7 @@ export default ts.config(
         extraFileExtensions: [".svelte"],
         parser: ts.parser,
         svelteConfig,
+        tsconfigRootDir: "/",
       },
     },
   },

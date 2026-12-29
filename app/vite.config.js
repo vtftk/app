@@ -15,7 +15,7 @@ export default defineConfig(async () => ({
     sveltekit({
       preprocess: vitePreprocess(),
       adapter: adapter({ fallback: "index.html" }),
-      alias: { $shared: "./types" },
+      alias: { $shared: "../types" },
     }),
     Icons({ compiler: "svelte" }),
   ],
