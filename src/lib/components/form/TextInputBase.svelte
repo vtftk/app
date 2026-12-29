@@ -11,13 +11,7 @@
     type?: "text" | "password";
   } & Omit<HTMLInputAttributes, "name" | "placeholder" | "id" | "type">;
 
-  const {
-    name,
-    placeholder,
-    description,
-    type = "text",
-    ...props
-  }: Props = $props();
+  const { name, placeholder, description, type = "text", ...props }: Props = $props();
 </script>
 
 <div class="form-input">

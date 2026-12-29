@@ -48,10 +48,7 @@
 
   <div class="sound-preview-wrapper">
     {#if currentSound.current !== undefined}
-      <SoundPreview
-        src={getBackendURL(serverContext, currentSound.current)}
-        {volume}
-      />
+      <SoundPreview src={getBackendURL(serverContext, currentSound.current)} {volume} />
     {/if}
   </div>
 

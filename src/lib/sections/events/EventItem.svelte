@@ -30,11 +30,7 @@
   import SolarChatSquareCodeBoldDuotone from "~icons/solar/chat-square-code-bold-duotone";
   import SolarEmojiFunnyCircleBoldDuotone from "~icons/solar/emoji-funny-circle-bold-duotone";
   import SolarUsersGroupRoundedBoldDuotone from "~icons/solar/users-group-rounded-bold-duotone";
-  import {
-    type VEvent,
-    EventOutcomeType,
-    EventTriggerType,
-  } from "#lib/api/types.ts";
+  import { type VEvent, EventOutcomeType, EventTriggerType } from "#lib/api/types.ts";
   import SolarHeadphonesRoundSoundBoldDuotone from "~icons/solar/headphones-round-sound-bold-duotone";
 
   type Props = {
@@ -76,9 +72,7 @@
     toast.promise(updatePromise, {
       loading: value ? "Enabling..." : "Disabling...",
       success: value ? "Enabled " + config.name : "Disabled " + config.name,
-      error: toastErrorMessage(
-        value ? "Failed to enable" : "Failed to disable",
-      ),
+      error: toastErrorMessage(value ? "Failed to enable" : "Failed to disable"),
     });
   }
 
@@ -97,12 +91,8 @@
 </script>
 
 {#snippet popoverContent()}
-  <PopoverCloseButton type="button" onclick={onTest}>
-    <BallIcon /> Test
-  </PopoverCloseButton>
-  <LinkButton href={resolve("/events/[id]", { id: config.id })}>
-    <SettingsIcon /> View
-  </LinkButton>
+  <PopoverCloseButton type="button" onclick={onTest}><BallIcon /> Test</PopoverCloseButton>
+  <LinkButton href={resolve("/events/[id]", { id: config.id })}><SettingsIcon /> View</LinkButton>
   <Button onclick={onDelete}><DeleteIcon /> Delete</Button>
 {/snippet}
 
@@ -111,25 +101,15 @@
     <ControlledCheckbox checked={selected} onCheckedChange={onToggleSelected} />
 
     <div class="event__content">
-      <a
-        title={config.name}
-        href={resolve("/events/[id]", { id: config.id })}
-        class="event__name"
-      >
+      <a title={config.name} href={resolve("/events/[id]", { id: config.id })} class="event__name">
         {config.name}
       </a>
     </div>
 
     <div class="actions">
-      <EnabledSwitch
-        checked={config.enabled}
-        onCheckedChange={onChangeDisabled}
-      />
+      <EnabledSwitch checked={config.enabled} onCheckedChange={onChangeDisabled} />
 
-      <PopoverButton
-        content={popoverContent}
-        contentProps={{ align: "start", side: "left" }}
-      >
+      <PopoverButton content={popoverContent} contentProps={{ align: "start", side: "left" }}>
         <SolarMenuDotsBold />
       </PopoverButton>
     </div>

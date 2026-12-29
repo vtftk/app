@@ -34,11 +34,7 @@
   import SolarGalleryRoundBoldDuotone from "~icons/solar/gallery-round-bold-duotone";
   import SolarHeadphonesRoundBoldDuotone from "~icons/solar/headphones-round-bold-duotone";
   import SolarMultipleForwardRightBoldDuotone from "~icons/solar/multiple-forward-right-bold-duotone";
-  import {
-    StorageFolder,
-    type ItemConfig,
-    type ItemWithImpactSounds,
-  } from "#lib/api/types.ts";
+  import { StorageFolder, type ItemConfig, type ItemWithImpactSounds } from "#lib/api/types.ts";
 
   type Props = { existing?: ItemWithImpactSounds };
 
@@ -48,8 +44,7 @@
 
   // Testing is only available when an overlay and vtube studio is connected
   const testingEnabled = $derived(
-    runtimeAppData.active_overlay_count > 0 &&
-      runtimeAppData.vtube_studio_connected,
+    runtimeAppData.active_overlay_count > 0 && runtimeAppData.vtube_studio_connected,
   );
 
   function getDefaultItem(): ItemSchema {
@@ -93,43 +88,40 @@
     };
   }
 
-  const { form, data, touched, setFields, setInitialValues, reset } =
-    createForm<ItemSchema>({
-      // Derive initial values
-      initialValues: getDefaultItem(),
+  const { form, data, touched, setFields, setInitialValues, reset } = createForm<ItemSchema>({
+    // Derive initial values
+    initialValues: getDefaultItem(),
 
-      // Validation and error reporting
-      extend: [validator({ schema: itemSchema }), reporter()],
+    // Validation and error reporting
+    extend: [validator({ schema: itemSchema }), reporter()],
 
-      async onSubmit(values) {
-        const savePromise = save(values);
+    async onSubmit(values) {
+      const savePromise = save(values);
 
-        toast.promise(
-          savePromise,
-          existing
-            ? {
-                loading: "Saving item...",
-                success: "Saved item",
-                error: toastErrorMessage("Failed to save item"),
-              }
-            : {
-                loading: "Creating item...",
-                success: "Created item",
-                error: toastErrorMessage("Failed to create item"),
-              },
-        );
+      toast.promise(
+        savePromise,
+        existing
+          ? {
+              loading: "Saving item...",
+              success: "Saved item",
+              error: toastErrorMessage("Failed to save item"),
+            }
+          : {
+              loading: "Creating item...",
+              success: "Created item",
+              error: toastErrorMessage("Failed to create item"),
+            },
+      );
 
-        // Go back to the list when creating rather than editing
-        if (!existing) {
-          goto(resolve("throwables"));
-        }
-      },
-    });
+      // Go back to the list when creating rather than editing
+      if (!existing) {
+        goto(resolve("throwables"));
+      }
+    },
+  });
 
   $effect(() => {
-    setInitialValues(
-      existing ? createFromExisting(existing) : getDefaultItem(),
-    );
+    setInitialValues(existing ? createFromExisting(existing) : getDefaultItem());
     reset();
   });
 
@@ -312,8 +304,7 @@
     {#snippet action()}
       <EnabledSwitch
         checked={$data.config.windup.enabled}
-        onCheckedChange={(value) =>
-          setFields("config.windup.enabled", value, true)}
+        onCheckedChange={(value) => setFields("config.windup.enabled", value, true)}
       />
     {/snippet}
 
@@ -348,9 +339,7 @@
 <form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Throwable" : "Create Throwable"}
-    description={existing
-      ? `Editing "${existing.name}"`
-      : "Create a new item that can be thrown"}
+    description={existing ? `Editing "${existing.name}"` : "Create a new item that can be thrown"}
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
@@ -365,18 +354,10 @@
         <!-- Button to test throwable -->
         <PopoverButton disabled={!testingEnabled}>
           {#snippet content()}
-            <Button
-              type="button"
-              onclick={onTestThrow}
-              disabled={!testingEnabled}
-            >
+            <Button type="button" onclick={onTestThrow} disabled={!testingEnabled}>
               <BallIcon /> Test
             </Button>
-            <Button
-              type="button"
-              onclick={onTestBarrage}
-              disabled={!testingEnabled}
-            >
+            <Button type="button" onclick={onTestBarrage} disabled={!testingEnabled}>
               <BallsIcon /> Test Barrage
             </Button>
           {/snippet}

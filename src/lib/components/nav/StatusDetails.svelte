@@ -20,11 +20,13 @@
     <div>VTube Studio</div>
     <div
       class="status-indicator"
-      data-status={runtimeAppData.vtube_studio_connected
-        ? modelCalibrated && runtimeAppData.vtube_studio_auth
-          ? "green"
-          : "orange"
-        : "red"}
+      data-status={
+        runtimeAppData.vtube_studio_connected
+          ? modelCalibrated && runtimeAppData.vtube_studio_auth
+            ? "green"
+            : "orange"
+          : "red"
+      }
     ></div>
   </div>
   <div class="status-item">
@@ -38,10 +40,7 @@
   </div>
   <div class="status-item">
     <div>Twitch</div>
-    <div
-      class="status-indicator"
-      data-status={isAuthenticated.data ? "green" : "red"}
-    ></div>
+    <div class="status-indicator" data-status={isAuthenticated.data ? "green" : "red"}></div>
   </div>
 </div>
 

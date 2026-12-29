@@ -54,10 +54,7 @@
 
 <Dialog
   buttonLabel={{
-    text:
-      selectedOptions.length > 0
-        ? `${selectedOptions.length} Items selected`
-        : "Select Items",
+    text: selectedOptions.length > 0 ? `${selectedOptions.length} Items selected` : "Select Items",
   }}
 >
   {#snippet title()}

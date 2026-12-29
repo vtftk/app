@@ -28,7 +28,7 @@
 
   <!-- Checkbox -->
   <label for={id} class="checkbox">
-    <span class="checkbox__indicator">&#10003; </span>
+    <span class="checkbox__indicator">&#10003;</span>
   </label>
 
   <!-- Label -->

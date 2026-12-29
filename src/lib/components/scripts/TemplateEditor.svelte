@@ -30,11 +30,7 @@
     return { start, end };
   }
 
-  function restoreSelection(
-    editor: HTMLDivElement,
-    start: number,
-    end: number,
-  ) {
+  function restoreSelection(editor: HTMLDivElement, start: number, end: number) {
     const selection = window.getSelection();
     if (selection === null) return;
 
@@ -99,10 +95,7 @@
 
   function escapeHTML(value: string) {
     const parser = new DOMParser();
-    const doc = parser.parseFromString(
-      "<!doctype html><body>" + value,
-      "text/html",
-    );
+    const doc = parser.parseFromString("<!doctype html><body>" + value, "text/html");
     return doc.body.textContent || doc.body.innerText || "";
   }
 
@@ -143,9 +136,7 @@
 
     <ul class="templates">
       {#each templates as template (template.key)}
-        <li class="template">
-          <span>$({template.key})</span> - {template.description}
-        </li>
+        <li class="template"><span>$({template.key})</span> - {template.description}</li>
       {/each}
     </ul>
   </div>

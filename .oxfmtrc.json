@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "scripting/**/*",
+    "overlay/**/*",
+    ".github/**/*",
+    "docs/**/*",
+    "scripts/**/*",
+    "src-tauri/**/*",
+    "THIRD_PART_LICENSES.md",
+    "README.md",
+    "Cargo.toml"
+  ]
+}

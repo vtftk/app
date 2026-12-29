@@ -1,11 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import ExecutionsTable from "#lib/sections/executions/ExecutionsTable.svelte";
-  import {
-    type EventId,
-    type ExecutionId,
-    type ExecutionsQuery,
-  } from "#lib/api/types.ts";
+  import { type EventId, type ExecutionId, type ExecutionsQuery } from "#lib/api/types.ts";
   import {
     eventExecutionsQuery,
     deleteEventExecutions,

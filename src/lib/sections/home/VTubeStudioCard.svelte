@@ -19,10 +19,7 @@
     isModelCalibrated(modelDataQuery.data ?? [], runtimeAppData.model_id),
   );
 
-  const isCalibrationLoading = new Debounced(
-    () => modelDataQuery.isLoading,
-    300,
-  );
+  const isCalibrationLoading = new Debounced(() => modelDataQuery.isLoading, 300);
 </script>
 
 {#if isCalibrationLoading.current}
@@ -30,11 +27,7 @@
 {:else}
   <Card>
     <div class="status-item">
-      <img
-        class="status-item-logo"
-        src="/vt-studio.png"
-        alt="VTube Studio Logo"
-      />
+      <img class="status-item-logo" src="/vt-studio.png" alt="VTube Studio Logo" />
       <div class="status-text">
         <h2>
           VTube Studio
@@ -52,27 +45,20 @@
           {#if runtimeAppData.vtube_studio_auth}
             {#if modelCalibrated}
               <div class="actions">
-                <LinkButton href={resolve("calibration")}>
-                  Recalibrate Model
-                </LinkButton>
+                <LinkButton href={resolve("calibration")}>Recalibrate Model</LinkButton>
               </div>
             {:else}
               <span class="warning">
-                Current model is not calibrated, you must calibrate your model
-                in order to throw items.
+                Current model is not calibrated, you must calibrate your model in order to throw
+                items.
               </span>
 
               <div class="actions">
-                <LinkButton href={resolve("calibration")}>
-                  Calibrate Model
-                </LinkButton>
+                <LinkButton href={resolve("calibration")}>Calibrate Model</LinkButton>
               </div>
             {/if}
           {:else}
-            <p>
-              Not Authenticated, please accept the access request prompt within
-              VTube Studio
-            </p>
+            <p>Not Authenticated, please accept the access request prompt within VTube Studio</p>
           {/if}
         {:else}
           <p>
@@ -83,11 +69,13 @@
       </div>
 
       <StatusIndicator
-        status={runtimeAppData.vtube_studio_connected
-          ? modelCalibrated && runtimeAppData.vtube_studio_auth
-            ? "green"
-            : "orange"
-          : "red"}
+        status={
+          runtimeAppData.vtube_studio_connected
+            ? modelCalibrated && runtimeAppData.vtube_studio_auth
+              ? "green"
+              : "orange"
+            : "red"
+        }
       />
     </div>
   </Card>

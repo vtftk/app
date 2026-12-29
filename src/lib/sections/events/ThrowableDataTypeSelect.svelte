@@ -12,14 +12,7 @@
     onChangeSelected: (value: ThrowableDataType) => void;
   };
 
-  const {
-    name,
-    id = name,
-    label,
-    description,
-    selected,
-    onChangeSelected,
-  }: Props = $props();
+  const { name, id = name, label, description, selected, onChangeSelected }: Props = $props();
 
   const options = [
     {

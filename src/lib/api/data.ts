@@ -9,10 +9,7 @@ import type { StorageFolder, VTubeStudioBroadcast } from "./types";
  * @param file The file to upload
  * @returns URL pointing to the uploaded file
  */
-export async function uploadFile(
-  folder: StorageFolder,
-  file: File,
-): Promise<string> {
+export async function uploadFile(folder: StorageFolder, file: File): Promise<string> {
   const name = file.name;
   const data = await file.arrayBuffer();
 

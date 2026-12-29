@@ -118,18 +118,12 @@ export function getEventExecutions(eventId: EventId, query: ExecutionsQuery) {
   });
 }
 
-export function invalidateEventExecutions(
-  eventId: EventId,
-  query: ExecutionsQuery,
-) {
+export function invalidateEventExecutions(eventId: EventId, query: ExecutionsQuery) {
   const queryKey = createEventExecutionsKey(eventId, query);
   queryClient.invalidateQueries({ queryKey });
 }
 
-export async function deleteEventExecutions(
-  eventId: EventId,
-  executionIds: ExecutionId[],
-) {
+export async function deleteEventExecutions(eventId: EventId, executionIds: ExecutionId[]) {
   await invoke<void>("delete_event_executions", { executionIds });
 
   queryClient.setQueriesData<EventExecution[]>(
@@ -158,13 +152,10 @@ export function invalidateEventLogs(eventId: EventId, query: LogsQuery) {
 export async function deleteEventLogs(eventId: EventId, logIds: LogId[]) {
   await invoke<void>("delete_event_logs", { logIds });
 
-  queryClient.setQueriesData<EventLog[]>(
-    { queryKey: createEventLogsKey(eventId) },
-    (data) => {
-      if (data === undefined) return undefined;
-      return data.filter((log) => !logIds.includes(log.id));
-    },
-  );
+  queryClient.setQueriesData<EventLog[]>({ queryKey: createEventLogsKey(eventId) }, (data) => {
+    if (data === undefined) return undefined;
+    return data.filter((log) => !logIds.includes(log.id));
+  });
 
   // Invalid the list of items
   queryClient.invalidateQueries({
@@ -174,9 +165,7 @@ export async function deleteEventLogs(eventId: EventId, logIds: LogId[]) {
 
 // -----------------------------------------------------
 
-export function eventExecutionsQuery(
-  params: () => { eventId: EventId; query: ExecutionsQuery },
-) {
+export function eventExecutionsQuery(params: () => { eventId: EventId; query: ExecutionsQuery }) {
   return createQuery(() => {
     const { eventId, query } = params();
 
@@ -205,9 +194,7 @@ export function createEventQuery(idParam: () => EventId) {
   });
 }
 
-export function eventLogsQuery(
-  params: () => { eventId: EventId; query: LogsQuery },
-) {
+export function eventLogsQuery(params: () => { eventId: EventId; query: LogsQuery }) {
   return createQuery(() => {
     const { eventId, query } = params();
 

@@ -1,8 +1,4 @@
-import {
-  type VEventData,
-  SubscriptionTier,
-  EventTriggerType,
-} from "#lib/api/types.ts";
+import { type VEventData, SubscriptionTier, EventTriggerType } from "#lib/api/types.ts";
 
 function randomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min)) + min;
@@ -16,11 +12,7 @@ function randomArrayItem<T>(values: T[]): T {
   return values[Math.floor(Math.random() * values.length)];
 }
 
-const BITS_MESSAGES = [
-  "Here have some bits!",
-  "Enjoy the test bits!",
-  "Some bits for you!",
-];
+const BITS_MESSAGES = ["Here have some bits!", "Enjoy the test bits!", "Some bits for you!"];
 
 const REWARD_NAMES = ["Example Reward", "Twitch Redeem"];
 const REWARD_MESSAGES = ["Example reward message!", "User input goes here"];

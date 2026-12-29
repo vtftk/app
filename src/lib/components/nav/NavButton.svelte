@@ -22,8 +22,7 @@
   class={[
     "button",
     {
-      "button--selected":
-        href === "/" ? page.route.id === href : page.route.id?.startsWith(href),
+      "button--selected": href === "/" ? page.route.id === href : page.route.id?.startsWith(href),
     },
   ]}
 >

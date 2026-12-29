@@ -10,12 +10,7 @@
   const { variant = "default", children, ...props }: Props = $props();
 </script>
 
-<button
-  type="button"
-  {...props}
-  class="btn {props.class}"
-  data-variant={variant}
->
+<button type="button" {...props} class="btn {props.class}" data-variant={variant}>
   {@render children?.()}
 </button>
 

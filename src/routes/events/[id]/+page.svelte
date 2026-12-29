@@ -25,11 +25,7 @@
     <LinkButton href={resolve("events")}>Back</LinkButton>
   {/snippet}
 
-  <PageLayoutList
-    title="Event Not Found"
-    description="Unknown event"
-    {actions}
-  />
+  <PageLayoutList title="Event Not Found" description="Unknown event" {actions} />
 {/if}
 
 <style>

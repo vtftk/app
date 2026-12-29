@@ -16,14 +16,7 @@
     onChangeSelected: (value: any) => void;
   };
 
-  const {
-    label,
-    name,
-    id = name,
-    description,
-    selected,
-    onChangeSelected,
-  }: Props = $props();
+  const { label, name, id = name, description, selected, onChangeSelected }: Props = $props();
 
   const redeemsList = createGetRedeemsList();
 
@@ -45,15 +38,7 @@
 {/snippet}
 
 <div class="container">
-  <FormSelect
-    {id}
-    {name}
-    {label}
-    {items}
-    item={twitchRedeemItem}
-    {selected}
-    {onChangeSelected}
-  />
+  <FormSelect {id} {name} {label} {items} item={twitchRedeemItem} {selected} {onChangeSelected} />
 
   <Button type="button" onclick={refreshRedeemsList}>
     <SolarRefreshBold />

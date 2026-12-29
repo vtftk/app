@@ -25,11 +25,7 @@
     <LinkButton href={resolve("throwables")}>Back</LinkButton>
   {/snippet}
 
-  <PageLayoutList
-    title="Throwable Not Found"
-    description="Unknown throwable"
-    {actions}
-  />
+  <PageLayoutList title="Throwable Not Found" description="Unknown throwable" {actions} />
 {/if}
 
 <style>

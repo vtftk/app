@@ -23,15 +23,8 @@
   import DetectVTubeStudio from "#lib/sections/settings/DetectVTubeStudio.svelte";
   import SolarPeopleNearbyBoldDuotone from "~icons/solar/people-nearby-bold-duotone";
   import SolarHeadphonesRoundBoldDuotone from "~icons/solar/headphones-round-bold-duotone";
-  import {
-    getAppContext,
-    createAppDateMutation,
-  } from "#lib/api/runtimeAppData.ts";
-  import {
-    type AppData,
-    EYES_MODE_VALUES,
-    THROW_DIRECTION_VALUES,
-  } from "#lib/api/types.ts";
+  import { getAppContext, createAppDateMutation } from "#lib/api/runtimeAppData.ts";
+  import { type AppData, EYES_MODE_VALUES, THROW_DIRECTION_VALUES } from "#lib/api/types.ts";
   import {
     getLogsEstimateSize,
     getExecutionsEstimateSize,
@@ -239,10 +232,9 @@
       />
 
       <Aside severity="info">
-        "Minimize to tray" allows you to close the app when you're not managing
-        to greatly reduce its resource usage. Instead of closing the app the
-        close button will minimize the app to your tray menu (The little arrow
-        on the bottom right of your screen)
+        "Minimize to tray" allows you to close the app when you're not managing to greatly reduce
+        its resource usage. Instead of closing the app the close button will minimize the app to
+        your tray menu (The little arrow on the bottom right of your screen)
         <br />
         <br />
         Turn off this setting if you want the app to close fully when close is pushed.
@@ -253,8 +245,8 @@
       description="VTFTK keeps track of logging messages when running scripts and commands, you can automatically clear them after time has passed in order to save space"
     >
       <p class="helper">
-        You can view and delete logs for individual scripts manually using the
-        "Logs" tab when editing the script/command
+        You can view and delete logs for individual scripts manually using the "Logs" tab when
+        editing the script/command
       </p>
 
       <FormBoundCheckbox
@@ -343,10 +335,7 @@
       </p>
     </FormSection>
 
-    <FormSection
-      title="Advanced"
-      description="Advanced options for experienced users"
-    >
+    <FormSection title="Advanced" description="Advanced options for experienced users">
       <div class="row row-ll">
         <FormNumberInput
           id="main.http_port"
@@ -366,9 +355,8 @@
       </div>
 
       <Aside title="IMPORTANT" severity="error">
-        You should only change the internal server port if you're having issues
-        due to the port being in use. You will need to copy your overlay URL
-        again if you change this port.
+        You should only change the internal server port if you're having issues due to the port
+        being in use. You will need to copy your overlay URL again if you change this port.
         <br />
         <br />
         You will need to restart for the port change to take effect
@@ -459,12 +447,8 @@
             step={1}
             value={$data.throwables.throw_angle.max}
             oninput={() => {
-              if (
-                $data.throwables.throw_angle.max <
-                $data.throwables.throw_angle.min
-              ) {
-                $data.throwables.throw_angle.min =
-                  $data.throwables.throw_angle.max;
+              if ($data.throwables.throw_angle.max < $data.throwables.throw_angle.min) {
+                $data.throwables.throw_angle.min = $data.throwables.throw_angle.max;
               }
             }}
           />
@@ -479,12 +463,8 @@
             step={1}
             value={$data.throwables.throw_angle.min}
             oninput={() => {
-              if (
-                $data.throwables.throw_angle.min >
-                $data.throwables.throw_angle.max
-              ) {
-                $data.throwables.throw_angle.max =
-                  $data.throwables.throw_angle.min;
+              if ($data.throwables.throw_angle.min > $data.throwables.throw_angle.max) {
+                $data.throwables.throw_angle.max = $data.throwables.throw_angle.min;
               }
             }}
           />
@@ -598,10 +578,7 @@
 
 {#snippet vtubeStudioTabContent()}
   <FormSections>
-    <FormSection
-      title="API Settings"
-      description="Details for the VTube Studio API"
-    >
+    <FormSection title="API Settings" description="Details for the VTube Studio API">
       <div class="row row-ll">
         <FormTextInput
           id="vtube_studio.host"
@@ -627,9 +604,7 @@
         description="Port that the VTube Studio API is running on"
       />
 
-      <DetectVTubeStudio
-        onChoosePort={(port) => setFields("vtube_studio.port", port)}
-      />
+      <DetectVTubeStudio onChoosePort={(port) => setFields("vtube_studio.port", port)} />
     </FormSection>
   </FormSections>
 {/snippet}
@@ -663,11 +638,7 @@
 {/snippet}
 
 <form {@attach fromAction(form)} class="container">
-  <PageLayoutList
-    title="Settings"
-    description="Configuration for the entire app"
-    {actions}
-  >
+  <PageLayoutList title="Settings" description="Configuration for the entire app" {actions}>
     <HTabs
       tabs={[
         {

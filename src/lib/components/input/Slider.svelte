@@ -5,12 +5,7 @@
     Omit<Slider.RootProps & { type: "single" }, "type">
   >;
 
-  let {
-    value = $bindable(),
-    ref = $bindable(null),
-    showTicks,
-    ...restProps
-  }: Props = $props();
+  let { value = $bindable(), ref = $bindable(null), showTicks, ...restProps }: Props = $props();
 </script>
 
 <div class="wrapper">

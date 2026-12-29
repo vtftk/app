@@ -24,11 +24,7 @@
     <a type="button" href={resolve("sounds")}>Back</a>
   {/snippet}
 
-  <PageLayoutList
-    title="Sound Not Found"
-    description="Unknown sound"
-    {actions}
-  />
+  <PageLayoutList title="Sound Not Found" description="Unknown sound" {actions} />
 {/if}
 
 <style>

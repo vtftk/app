@@ -57,9 +57,7 @@
     src={getBackendURL(serverContext, config.src)}
     volume={config.volume * appData.sounds_config.global_volume}
   />
-  <LinkButton href={resolve("/sounds/[id]", { id: config.id })}>
-    <SettingsIcon /> View
-  </LinkButton>
+  <LinkButton href={resolve("/sounds/[id]", { id: config.id })}><SettingsIcon /> View</LinkButton>
   <Button onclick={onDelete}><DeleteIcon /> Delete</Button>
 {/snippet}
 
@@ -73,10 +71,7 @@
   </div>
 
   <div class="action">
-    <PopoverButton
-      content={popoverContent}
-      contentProps={{ align: "start", side: "left" }}
-    >
+    <PopoverButton content={popoverContent} contentProps={{ align: "start", side: "left" }}>
       <SolarMenuDotsBold />
     </PopoverButton>
   </div>

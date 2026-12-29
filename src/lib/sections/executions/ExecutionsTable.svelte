@@ -17,11 +17,7 @@
     onBulkDelete: (executionIds: ExecutionId[]) => Promise<void>;
   };
 
-  const {
-    executions,
-    onRefresh,
-    onBulkDelete: _onBulkDelete,
-  }: Props = $props();
+  const { executions, onRefresh, onBulkDelete: _onBulkDelete }: Props = $props();
 
   let selected: ExecutionId[] = $state([]);
 
@@ -44,8 +40,7 @@
   async function onBulkDelete() {
     const confirm = await confirmDialog({
       title: "Confirm Delete",
-      description:
-        "Are you sure you want to delete the selected execution entries?",
+      description: "Are you sure you want to delete the selected execution entries?",
     });
 
     if (!confirm) {
@@ -75,14 +70,10 @@
 
     <div class="selection__actions">
       {#if selected.length > 0}
-        <Button type="button" onclick={onBulkDelete}>
-          <DeleteIcon /> Delete
-        </Button>
+        <Button type="button" onclick={onBulkDelete}><DeleteIcon /> Delete</Button>
       {/if}
 
-      <Button type="button" onclick={onRefresh}>
-        <SolarRefreshBoldDuotone /> Refresh
-      </Button>
+      <Button type="button" onclick={onRefresh}><SolarRefreshBoldDuotone /> Refresh</Button>
     </div>
   </div>
 
@@ -93,8 +84,7 @@
           <th class="column--select">
             <div class="select-actions">
               <ControlledCheckbox
-                checked={executions.length > 0 &&
-                  selected.length === executions.length}
+                checked={executions.length > 0 && selected.length === executions.length}
                 onCheckedChange={() => onToggleAllSelected()}
               />
             </div>

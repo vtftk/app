@@ -61,10 +61,7 @@ function invalidateCommandsList() {
   return queryClient.invalidateQueries({ queryKey: COMMANDS_KEY });
 }
 
-export async function createCommand(
-  create: CreateCommand,
-  invalidateList = true,
-) {
+export async function createCommand(create: CreateCommand, invalidateList = true) {
   const command = await invoke<CommandWithAliases>("create_command", {
     create,
   });
@@ -86,10 +83,7 @@ export async function updateCommand(update: UpdateCommand) {
   return command;
 }
 
-export async function deleteCommand(
-  commandId: CommandId,
-  invalidateList = true,
-) {
+export async function deleteCommand(commandId: CommandId, invalidateList = true) {
   await invoke<void>("delete_command", { commandId });
 
   const commandKey = createCommandKey(commandId);
@@ -102,9 +96,7 @@ export async function deleteCommand(
 }
 
 export async function bulkDeleteCommands(commandIds: CommandId[]) {
-  await Promise.all(
-    commandIds.map((commandId) => deleteCommand(commandId, false)),
-  );
+  await Promise.all(commandIds.map((commandId) => deleteCommand(commandId, false)));
 
   invalidateCommandsList();
 }
@@ -122,10 +114,7 @@ export function deleteCommandLogs(logIds: LogId[]) {
   return invoke<void>("delete_command_logs", { logIds });
 }
 
-export async function bulkDeleteCommandLogs(
-  commandId: CommandId,
-  logIds: LogId[],
-) {
+export async function bulkDeleteCommandLogs(commandId: CommandId, logIds: LogId[]) {
   await deleteCommandLogs(logIds);
 
   queryClient.setQueriesData<CommandLog[]>(
@@ -146,28 +135,19 @@ export async function updateCommandOrder(update: UpdateOrdering[]) {
   invalidateCommandsList();
 }
 
-export function getCommandExecutions(
-  commandId: CommandId,
-  query: ExecutionsQuery,
-) {
+export function getCommandExecutions(commandId: CommandId, query: ExecutionsQuery) {
   return invoke<CommandExecution[]>("get_command_executions", {
     commandId,
     query,
   });
 }
 
-export function invalidateCommandExecutions(
-  commandId: CommandId,
-  query: ExecutionsQuery,
-) {
+export function invalidateCommandExecutions(commandId: CommandId, query: ExecutionsQuery) {
   const queryKey = createCommandExecutionsKey(commandId, query);
   queryClient.invalidateQueries({ queryKey });
 }
 
-export async function deleteCommandExecutions(
-  commandId: CommandId,
-  executionIds: ExecutionId[],
-) {
+export async function deleteCommandExecutions(commandId: CommandId, executionIds: ExecutionId[]) {
   await invoke<void>("delete_command_executions", { executionIds });
 
   queryClient.setQueriesData<CommandExecution[]>(
@@ -202,9 +182,7 @@ export function createCommandQuery(idParam: () => CommandId) {
   });
 }
 
-export function commandLogsQuery(
-  params: () => { commandId: CommandId; query: LogsQuery },
-) {
+export function commandLogsQuery(params: () => { commandId: CommandId; query: LogsQuery }) {
   return createQuery(() => {
     const { commandId, query } = params();
 

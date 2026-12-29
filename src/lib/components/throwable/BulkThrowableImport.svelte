@@ -21,10 +21,7 @@
 
     const createItems = await Promise.all(
       images.map(async (imageFile) => {
-        const imageURL = await uploadFile(
-          StorageFolder.ThrowableImage,
-          imageFile,
-        );
+        const imageURL = await uploadFile(StorageFolder.ThrowableImage, imageFile);
         const image: ItemImageConfig = {
           src: imageURL,
           pixelate: false,
@@ -78,5 +75,4 @@
   accept="image/*"
 />
 
-<style>
-</style>
+<style></style>

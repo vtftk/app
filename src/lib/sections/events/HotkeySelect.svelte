@@ -18,14 +18,7 @@
     onChangeSelected: (value: any) => void;
   };
 
-  const {
-    label,
-    name,
-    id = name,
-    description,
-    selected,
-    onChangeSelected,
-  }: Props = $props();
+  const { label, name, id = name, description, selected, onChangeSelected }: Props = $props();
 
   const updateHotkeys = () => {
     invoke("update_hotkeys");
@@ -63,25 +56,13 @@
 
 <div>
   <div class="container">
-    <FormSelect
-      {id}
-      {name}
-      {label}
-      {items}
-      {item}
-      {selected}
-      {onChangeSelected}
-    />
+    <FormSelect {id} {name} {label} {items} {item} {selected} {onChangeSelected} />
 
-    <Button type="button" onclick={updateHotkeys}>
-      <SolarRefreshBold /> Refresh Hotkeys
-    </Button>
+    <Button type="button" onclick={updateHotkeys}><SolarRefreshBold /> Refresh Hotkeys</Button>
   </div>
 
   {#if !runtimeAppData.vtube_studio_connected}
-    <p class="error">
-      Not connected to VTube studio... Connect to see available Hotkeys
-    </p>
+    <p class="error">Not connected to VTube studio... Connect to see available Hotkeys</p>
   {/if}
 
   {#if description}

@@ -84,21 +84,15 @@
       </div>
 
       {#if !selection.isEmpty()}
-        <div class="selection__count">
-          {selection.total()} Selected
-        </div>
+        <div class="selection__count">{selection.total()} Selected</div>
       {/if}
 
       <div class="selection__gap"></div>
 
       <div class="selection__actions">
-        <Button onclick={onBulkExport} disabled={selection.isEmpty()}>
-          <ExportIcon /> Export
-        </Button>
+        <Button onclick={onBulkExport} disabled={selection.isEmpty()}><ExportIcon /> Export</Button>
 
-        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}>
-          <DeleteIcon /> Delete
-        </Button>
+        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}><DeleteIcon /> Delete</Button>
       </div>
     </div>
   {/snippet}

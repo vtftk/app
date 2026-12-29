@@ -14,10 +14,7 @@ export const IS_AUTHENTICATED_KEY = ["is-authenticated"];
 /**
  * Create a query to fetch the runtime app data
  */
-export function createGetRedeemsList(): CreateQueryResult<
-  CustomReward[],
-  Error
-> {
+export function createGetRedeemsList(): CreateQueryResult<CustomReward[], Error> {
   return createQuery(() => ({
     queryKey: GET_REDEEMS_LIST_KEY,
     queryFn: () => invoke<CustomReward[]>("get_redeems_list"),
@@ -34,10 +31,7 @@ export async function refreshRedeemsList() {
 /**
  * Create a query to fetch the runtime app data
  */
-export function createIsAuthenticatedQuery(): CreateQueryResult<
-  boolean,
-  Error
-> {
+export function createIsAuthenticatedQuery(): CreateQueryResult<boolean, Error> {
   return createQuery(() => ({
     queryKey: IS_AUTHENTICATED_KEY,
     queryFn: () => invoke<boolean>("is_authenticated"),

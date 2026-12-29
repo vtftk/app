@@ -3,19 +3,11 @@
 </script>
 
 <div class="block">
-  <img
-    class="avatar"
-    width="64"
-    height="64"
-    src="/avatar-64x64.png"
-    alt="Jacob Avatar"
-  />
+  <img class="avatar" width="64" height="64" src="/avatar-64x64.png" alt="Jacob Avatar" />
   <div class="creator-text">
     <p>
       Created by
-      <a class="creator" href="https://github.com/jacobtread" target="_blank">
-        Jacobtread
-      </a>
+      <a class="creator" href="https://github.com/jacobtread" target="_blank">Jacobtread</a>
     </p>
     <p class="version">
       Version:

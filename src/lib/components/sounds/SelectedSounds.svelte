@@ -10,9 +10,7 @@
   const soundsQuery = createSoundsQuery();
   const sounds = $derived(soundsQuery.data ?? []);
 
-  const selectedOptions = $derived(
-    sounds.filter((sound) => soundIds.includes(sound.id)),
-  );
+  const selectedOptions = $derived(sounds.filter((sound) => soundIds.includes(sound.id)));
 </script>
 
 <div class="grid">

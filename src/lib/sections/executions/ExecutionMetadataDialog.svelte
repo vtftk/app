@@ -12,10 +12,7 @@
   const metadataValue = $derived(JSON.stringify(metadata, undefined, 2));
 </script>
 
-<Dialog
-  buttonLabel={{ text: "View Metadata" }}
-  contentProps={{ class: "metadata-dialog-content" }}
->
+<Dialog buttonLabel={{ text: "View Metadata" }} contentProps={{ class: "metadata-dialog-content" }}>
   <!-- Title -->
   {#snippet title()}Metadata{/snippet}
 
@@ -26,12 +23,7 @@
 
   <!-- Content -->
   <section class="editor">
-    <MonacoEditor
-      language="json"
-      value={metadataValue}
-      readOnly
-      onChange={() => {}}
-    />
+    <MonacoEditor language="json" value={metadataValue} readOnly onChange={() => {}} />
   </section>
 </Dialog>
 

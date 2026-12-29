@@ -13,12 +13,7 @@
 <nav>
   <ul>
     <li>
-      <NavButton
-        icon={HomeBoldDuotone}
-        href={resolve("/")}
-        title="Home"
-        text="General details"
-      />
+      <NavButton icon={HomeBoldDuotone} href={resolve("/")} title="Home" text="General details" />
     </li>
     <li>
       <NavButton

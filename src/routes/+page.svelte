@@ -7,10 +7,7 @@
   import VTubeStudioCard from "#lib/sections/home/VTubeStudioCard.svelte";
 </script>
 
-<PageLayoutList
-  title="Home | VTFTK"
-  description="Details about your current setup"
->
+<PageLayoutList title="Home | VTFTK" description="Details about your current setup">
   {#snippet actions()}
     <LinkButton href="https://vtftk.pages.dev" target="_blank">Help</LinkButton>
   {/snippet}

@@ -54,17 +54,13 @@
     toast.promise(updatePromise, {
       loading: value ? "Enabling..." : "Disabling...",
       success: value ? "Enabled " + config.name : "Disabled " + config.name,
-      error: toastErrorMessage(
-        value ? "Failed to enable" : "Failed to disable",
-      ),
+      error: toastErrorMessage(value ? "Failed to enable" : "Failed to disable"),
     });
   }
 </script>
 
 {#snippet popoverContent()}
-  <LinkButton href={resolve("/commands/[id]", { id: config.id })}>
-    <SettingsIcon /> View
-  </LinkButton>
+  <LinkButton href={resolve("/commands/[id]", { id: config.id })}><SettingsIcon /> View</LinkButton>
   <Button onclick={onDelete}><DeleteIcon /> Delete</Button>
 {/snippet}
 
@@ -78,15 +74,9 @@
   </div>
 
   <div class="actions">
-    <EnabledSwitch
-      checked={config.enabled}
-      onCheckedChange={onChangeDisabled}
-    />
+    <EnabledSwitch checked={config.enabled} onCheckedChange={onChangeDisabled} />
 
-    <PopoverButton
-      content={popoverContent}
-      contentProps={{ align: "start", side: "left" }}
-    >
+    <PopoverButton content={popoverContent} contentProps={{ align: "start", side: "left" }}>
       <SolarMenuDotsBold />
     </PopoverButton>
   </div>

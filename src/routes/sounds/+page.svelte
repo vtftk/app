@@ -17,11 +17,7 @@
   import VirtualOrderableGrid from "#lib/components/VirtualOrderableGrid.svelte";
   import ControlledCheckbox from "#lib/components/input/ControlledCheckbox.svelte";
   import { confirmDialog } from "#lib/components/dialog/GlobalConfirmDialog.svelte";
-  import {
-    deleteSounds,
-    updateSoundOrder,
-    createSoundsQuery,
-  } from "#lib/api/soundModel.ts";
+  import { deleteSounds, updateSoundOrder, createSoundsQuery } from "#lib/api/soundModel.ts";
 
   const soundsQuery = createSoundsQuery();
 
@@ -68,27 +64,20 @@
 
   {#snippet beforeContent()}
     <div class="selection">
-      <ControlledCheckbox
-        checked={selection.isAll()}
-        onCheckedChange={selection.toggleAll}
-      />
+      <ControlledCheckbox checked={selection.isAll()} onCheckedChange={selection.toggleAll} />
 
       <div class="search-wrapper">
         <SearchInput bind:value={search} placeholder="Search..." />
       </div>
 
       {#if !selection.isEmpty()}
-        <div class="selection__count">
-          {selection.total()} Selected
-        </div>
+        <div class="selection__count">{selection.total()} Selected</div>
       {/if}
 
       <div class="selection__gap"></div>
 
       <div class="selection__actions">
-        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}>
-          <DeleteIcon /> Delete
-        </Button>
+        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}><DeleteIcon /> Delete</Button>
       </div>
     </div>
   {/snippet}

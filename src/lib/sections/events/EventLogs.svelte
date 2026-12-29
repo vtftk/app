@@ -29,10 +29,7 @@
 
 {#if logsPromise}
   {#await logsPromise}
-    <div
-      class="skeleton"
-      style="width: 90%; height: 1.5rem; padding: 1rem"
-    ></div>
+    <div class="skeleton" style="width: 90%; height: 1.5rem; padding: 1rem"></div>
   {:then logs}
     <LogsTable {onRefresh} {onBulkDelete} {logs} />
   {/await}

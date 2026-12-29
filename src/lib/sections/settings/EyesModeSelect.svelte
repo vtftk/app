@@ -12,8 +12,7 @@
     onChangeSelected: (value: EyesMode) => void;
   };
 
-  const { id, name, label, description, selected, onChangeSelected }: Props =
-    $props();
+  const { id, name, label, description, selected, onChangeSelected }: Props = $props();
 
   const options = [
     {

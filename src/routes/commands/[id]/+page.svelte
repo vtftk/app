@@ -24,11 +24,7 @@
     <a type="button" href={resolve("commands")}>Back</a>
   {/snippet}
 
-  <PageLayoutList
-    title="Command Not Found"
-    description="Unknown command"
-    {actions}
-  />
+  <PageLayoutList title="Command Not Found" description="Unknown command" {actions} />
 {/if}
 
 <style>

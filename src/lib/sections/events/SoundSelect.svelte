@@ -14,14 +14,7 @@
     onChangeSelected: (value: SoundId) => void;
   };
 
-  const {
-    name,
-    id = name,
-    label,
-    description,
-    selected,
-    onChangeSelected,
-  }: Props = $props();
+  const { name, id = name, label, description, selected, onChangeSelected }: Props = $props();
 
   const soundsQuery = createSoundsQuery();
 
@@ -45,13 +38,4 @@
   </div>
 {/snippet}
 
-<FormSelect
-  {id}
-  {name}
-  {label}
-  {description}
-  {items}
-  {item}
-  {selected}
-  {onChangeSelected}
-/>
+<FormSelect {id} {name} {label} {description} {items} {item} {selected} {onChangeSelected} />

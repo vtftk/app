@@ -30,14 +30,8 @@
     onTestBarrage: (itemIds: string[]) => void;
   };
 
-  const {
-    config,
-    selected,
-    onToggleSelected,
-    testingEnabled,
-    onTestThrow,
-    onTestBarrage,
-  }: Props = $props();
+  const { config, selected, onToggleSelected, testingEnabled, onTestThrow, onTestBarrage }: Props =
+    $props();
 
   const deleteItem = deleteItemMutation();
   const serverContext = getServerContext();
@@ -63,17 +57,11 @@
 </script>
 
 {#snippet popoverContent()}
-  <PopoverCloseButton
-    disabled={!testingEnabled}
-    onclick={() => onTestThrow([config.id])}
-  >
+  <PopoverCloseButton disabled={!testingEnabled} onclick={() => onTestThrow([config.id])}>
     <BallIcon /> Test One
   </PopoverCloseButton>
 
-  <PopoverCloseButton
-    disabled={!testingEnabled}
-    onclick={() => onTestBarrage([config.id])}
-  >
+  <PopoverCloseButton disabled={!testingEnabled} onclick={() => onTestBarrage([config.id])}>
     <BallsIcon /> Test Barrage
   </PopoverCloseButton>
 
@@ -81,25 +69,17 @@
     <SettingsIcon /> View
   </LinkButton>
 
-  <Button onclick={onDelete} disabled={deleteItem.isPending}>
-    <DeleteIcon /> Delete
-  </Button>
+  <Button onclick={onDelete} disabled={deleteItem.isPending}><DeleteIcon /> Delete</Button>
 {/snippet}
 
 <div class="item">
   {#if onToggleSelected}
-    <ControlledCheckbox
-      checked={selected ?? false}
-      onCheckedChange={onToggleSelected}
-    />
+    <ControlledCheckbox checked={selected ?? false} onCheckedChange={onToggleSelected} />
   {/if}
   <div class="item__content">
     <div class="item__image-wrapper">
       <img
-        class={[
-          "item__image",
-          { "item__image--pixelate": config.config.image.pixelate },
-        ]}
+        class={["item__image", { "item__image--pixelate": config.config.image.pixelate }]}
         src={getBackendURL(serverContext, config.config.image.src)}
         alt="Throwable"
         loading="lazy"
@@ -113,10 +93,7 @@
     </a>
   </div>
 
-  <PopoverButton
-    content={popoverContent}
-    contentProps={{ align: "start", side: "left" }}
-  >
+  <PopoverButton content={popoverContent} contentProps={{ align: "start", side: "left" }}>
     <SolarMenuDotsBold />
   </PopoverButton>
 </div>

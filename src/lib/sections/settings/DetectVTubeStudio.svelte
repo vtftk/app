@@ -62,16 +62,14 @@
         <p>Version: {r.apiVersion}</p>
         <p>Port: {r.data.port}</p>
       {:catch e}
-        <p class="error">
-          <b>Failed to detect VTube Studio</b>: {getErrorMessage(e)}
-        </p>
+        <p class="error"><b>Failed to detect VTube Studio</b>: {getErrorMessage(e)}</p>
 
         <p>Ensure that VTube Studio is running on this computer</p>
       {/await}
     {:else}
       <p>
-        VTFTK can automatically detect which port VTube Studio is running on.
-        Press "Start" to begin searching
+        VTFTK can automatically detect which port VTube Studio is running on. Press "Start" to begin
+        searching
       </p>
     {/if}
   </div>

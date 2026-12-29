@@ -1,7 +1,4 @@
-export function filterNameSearch<T extends { name: string }>(
-  options: T[],
-  search: string,
-) {
+export function filterNameSearch<T extends { name: string }>(options: T[], search: string) {
   search = search.trim().toLowerCase();
 
   if (search.length < 1) return options;

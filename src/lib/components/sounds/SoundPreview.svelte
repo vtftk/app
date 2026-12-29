@@ -51,9 +51,7 @@
     const target = event.target;
     if (!target || !(target instanceof HTMLElement)) return;
 
-    const newTime =
-      (event.offsetX / (event.target as HTMLElement).offsetWidth) *
-      audio.duration;
+    const newTime = (event.offsetX / (event.target as HTMLElement).offsetWidth) * audio.duration;
     audio.currentTime = newTime;
   }
 
@@ -91,13 +89,7 @@
     <div class="progress" style="width: {progress}%"></div>
   </button>
 
-  <audio
-    bind:this={audio}
-    ontimeupdate={updateProgress}
-    {src}
-    aria-label="Audio file"
-  >
-  </audio>
+  <audio bind:this={audio} ontimeupdate={updateProgress} {src} aria-label="Audio file"></audio>
 </div>
 
 <style>

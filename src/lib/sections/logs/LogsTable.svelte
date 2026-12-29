@@ -71,14 +71,10 @@
 
     <div class="selection__actions">
       {#if selected.length > 0}
-        <Button type="button" onclick={onBulkDelete}>
-          <DeleteIcon /> Delete
-        </Button>
+        <Button type="button" onclick={onBulkDelete}><DeleteIcon /> Delete</Button>
       {/if}
 
-      <Button type="button" onclick={onRefresh}>
-        <SolarRefreshBoldDuotone /> Refresh
-      </Button>
+      <Button type="button" onclick={onRefresh}><SolarRefreshBoldDuotone /> Refresh</Button>
     </div>
   </div>
 

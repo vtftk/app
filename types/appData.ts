@@ -90,11 +90,7 @@ export enum EyesMode {
   Closed = "Closed",
 }
 
-export const EYES_MODE_VALUES = [
-  EyesMode.Unchanged,
-  EyesMode.Opened,
-  EyesMode.Closed,
-] as const;
+export const EYES_MODE_VALUES = [EyesMode.Unchanged, EyesMode.Opened, EyesMode.Closed] as const;
 
 export type VTubeStudioConfig = {
   host: string;

@@ -64,43 +64,42 @@
     };
   }
 
-  const { form, data, isValid, setFields, setInitialValues, reset } =
-    createForm<z.infer<typeof schema>>({
-      // Derive initial values
-      initialValues: getDefaultSound(),
+  const { form, data, isValid, setFields, setInitialValues, reset } = createForm<
+    z.infer<typeof schema>
+  >({
+    // Derive initial values
+    initialValues: getDefaultSound(),
 
-      // Validation and error reporting
-      extend: [validator({ schema }), reporter()],
+    // Validation and error reporting
+    extend: [validator({ schema }), reporter()],
 
-      async onSubmit(values) {
-        const savePromise = save(values);
+    async onSubmit(values) {
+      const savePromise = save(values);
 
-        toast.promise(
-          savePromise,
-          existing
-            ? {
-                loading: "Saving sound...",
-                success: "Saved sound",
-                error: toastErrorMessage("Failed to save sound"),
-              }
-            : {
-                loading: "Creating sound...",
-                success: "Created sound",
-                error: toastErrorMessage("Failed to create sound"),
-              },
-        );
+      toast.promise(
+        savePromise,
+        existing
+          ? {
+              loading: "Saving sound...",
+              success: "Saved sound",
+              error: toastErrorMessage("Failed to save sound"),
+            }
+          : {
+              loading: "Creating sound...",
+              success: "Created sound",
+              error: toastErrorMessage("Failed to create sound"),
+            },
+      );
 
-        // Go back to the list when creating rather than editing
-        if (!existing) {
-          goto(resolve("sounds"));
-        }
-      },
-    });
+      // Go back to the list when creating rather than editing
+      if (!existing) {
+        goto(resolve("sounds"));
+      }
+    },
+  });
 
   $effect(() => {
-    setInitialValues(
-      existing ? createFromExisting(existing) : getDefaultSound(),
-    );
+    setInitialValues(existing ? createFromExisting(existing) : getDefaultSound());
     reset();
   });
 
@@ -139,9 +138,7 @@
 <form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Sound" : "Create Sound"}
-    description={existing
-      ? `Editing "${existing.name}"`
-      : "Create a sound that can be triggered"}
+    description={existing ? `Editing "${existing.name}"` : "Create a sound that can be triggered"}
   >
     <!-- Back button -->
     {#snippet beforeTitle()}

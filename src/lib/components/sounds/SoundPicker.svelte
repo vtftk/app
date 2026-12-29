@@ -75,9 +75,7 @@
       {#if buttonContent}
         {@render buttonContent()}
       {:else}
-        {initialSelected.length > 0
-          ? `${initialSelected.length} Sounds selected`
-          : "Select Sounds"}
+        {initialSelected.length > 0 ? `${initialSelected.length} Sounds selected` : "Select Sounds"}
       {/if}
     </Button>
   {/snippet}
@@ -94,10 +92,7 @@
     <BulkSoundImport label="Import Sounds" />
 
     <DialogCloseButton buttonLabel={{ text: "Close" }} />
-    <DialogCloseButton
-      buttonLabel={{ text: addButtonLabel }}
-      onclick={onSave}
-    />
+    <DialogCloseButton buttonLabel={{ text: addButtonLabel }} onclick={onSave} />
   {/snippet}
 
   <div class="selection">
@@ -132,7 +127,7 @@
               />
             </td>
 
-            <td class="sound-column sound-column--name"> {sound.name} </td>
+            <td class="sound-column sound-column--name">{sound.name}</td>
 
             <td class="sound-column sound-column--preview">
               <SoundPreview

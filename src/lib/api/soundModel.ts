@@ -1,10 +1,4 @@
-import type {
-  Sound,
-  SoundId,
-  CreateSound,
-  UpdateSound,
-  UpdateOrdering,
-} from "#lib/api/types.ts";
+import type { Sound, SoundId, CreateSound, UpdateSound, UpdateOrdering } from "#lib/api/types.ts";
 
 import { invoke } from "@tauri-apps/api/core";
 import { createQuery } from "@tanstack/svelte-query";

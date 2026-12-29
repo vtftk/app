@@ -72,5 +72,4 @@
   accept="application/json"
 />
 
-<style>
-</style>
+<style></style>

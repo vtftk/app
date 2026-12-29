@@ -44,8 +44,7 @@
 
   // Testing is only available when an overlay and vtube studio is connected
   const testingEnabled = $derived(
-    runtimeAppData.active_overlay_count > 0 &&
-      runtimeAppData.vtube_studio_connected,
+    runtimeAppData.active_overlay_count > 0 && runtimeAppData.vtube_studio_connected,
   );
 
   async function onBulkDelete() {
@@ -80,10 +79,7 @@
 
     const impactSoundIds = sounds.map((sound) => sound.id);
 
-    const addPromise = bulkAppendItemSounds(
-      selection.selection,
-      impactSoundIds,
-    );
+    const addPromise = bulkAppendItemSounds(selection.selection, impactSoundIds);
 
     toast.promise(addPromise, {
       loading: "Adding impact sounds...",
@@ -126,9 +122,7 @@
 
       <!-- Content for the "Test" button popover -->
       {#snippet content()}
-        <LinkButton href={resolve("throwables/create")}>
-          Create Throwable
-        </LinkButton>
+        <LinkButton href={resolve("throwables/create")}>Create Throwable</LinkButton>
         <BulkThrowableImport />
       {/snippet}
     </PopoverButton>
@@ -137,19 +131,14 @@
   <!-- Section before the content -->
   {#snippet beforeContent()}
     <div class="selection">
-      <ControlledCheckbox
-        checked={selection.isAll()}
-        onCheckedChange={selection.toggleAll}
-      />
+      <ControlledCheckbox checked={selection.isAll()} onCheckedChange={selection.toggleAll} />
 
       <div class="search-wrapper">
         <SearchInput bind:value={search} placeholder="Search..." />
       </div>
 
       {#if !selection.isEmpty()}
-        <div class="selection__count">
-          {selection.total()} Selected
-        </div>
+        <div class="selection__count">{selection.total()} Selected</div>
       {/if}
 
       <div class="selection__gap"></div>
@@ -159,15 +148,11 @@
           <BallIcon /> Test
 
           {#snippet content()}
-            <PopoverCloseButton
-              onclick={() => onTestThrow(selection.selection)}
-            >
+            <PopoverCloseButton onclick={() => onTestThrow(selection.selection)}>
               <BallIcon /> Test One
             </PopoverCloseButton>
 
-            <PopoverCloseButton
-              onclick={() => onTestBarrage(selection.selection)}
-            >
+            <PopoverCloseButton onclick={() => onTestBarrage(selection.selection)}>
               <BallsIcon /> Test Barrage
             </PopoverCloseButton>
           {/snippet}
@@ -184,9 +169,7 @@
           {/snippet}
         </SoundPicker>
 
-        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}>
-          <DeleteIcon /> Delete
-        </Button>
+        <Button onclick={onBulkDelete} disabled={selection.isEmpty()}><DeleteIcon /> Delete</Button>
       </div>
     </div>
   {/snippet}

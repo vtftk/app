@@ -71,10 +71,4 @@
   </Button>
 {/if}
 
-<audio
-  bind:this={audio}
-  ontimeupdate={updateProgress}
-  {src}
-  aria-label="Audio file"
->
-</audio>
+<audio bind:this={audio} ontimeupdate={updateProgress} {src} aria-label="Audio file"></audio>

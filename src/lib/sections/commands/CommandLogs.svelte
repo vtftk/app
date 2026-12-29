@@ -1,15 +1,7 @@
 <script lang="ts">
   import LogsTable from "#lib/sections/logs/LogsTable.svelte";
-  import {
-    getCommandLogs,
-    bulkDeleteCommandLogs,
-  } from "#lib/api/commandModel.ts";
-  import {
-    type LogId,
-    type CommandId,
-    type LogsQuery,
-    type CommandLog,
-  } from "#lib/api/types.ts";
+  import { getCommandLogs, bulkDeleteCommandLogs } from "#lib/api/commandModel.ts";
+  import { type LogId, type CommandId, type LogsQuery, type CommandLog } from "#lib/api/types.ts";
 
   type Props = {
     id: CommandId;
@@ -36,10 +28,7 @@
 
 {#if logsPromise}
   {#await logsPromise}
-    <div
-      class="skeleton"
-      style="width: 90%; height: 1.5rem; padding: 1rem"
-    ></div>
+    <div class="skeleton" style="width: 90%; height: 1.5rem; padding: 1rem"></div>
   {:then logs}
     <LogsTable {onRefresh} {onBulkDelete} {logs} />
   {/await}

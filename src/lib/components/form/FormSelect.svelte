@@ -1,7 +1,4 @@
-<script
-  lang="ts"
-  generics="V extends string, T extends { value: V, label: string }"
->
+<script lang="ts" generics="V extends string, T extends { value: V; label: string }">
   import type { Snippet } from "svelte";
 
   import { Select, type SelectRootProps } from "bits-ui";
@@ -23,10 +20,7 @@
     selected: V | undefined;
 
     onChangeSelected: (value: V) => void;
-  } & Omit<
-    SelectRootProps,
-    "type" | "onOpenChange" | "value" | "onValueChange"
-  >;
+  } & Omit<SelectRootProps, "type" | "onOpenChange" | "value" | "onValueChange">;
 
   const {
     id,

@@ -11,14 +11,7 @@
     children?: Snippet;
   };
 
-  const {
-    title,
-    description,
-    beforeTitle,
-    actions,
-    beforeContent,
-    children,
-  }: Props = $props();
+  const { title, description, beforeTitle, actions, beforeContent, children }: Props = $props();
 </script>
 
 <div class="container">

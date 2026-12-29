@@ -21,14 +21,8 @@
     contentProps?: Omit<PopoverContentProps, "asChild">;
   } & HTMLButtonAttributes;
 
-  const {
-    content,
-    children,
-    rootProps,
-    triggerProps,
-    contentProps,
-    ...buttonProps
-  }: Props = $props();
+  const { content, children, rootProps, triggerProps, contentProps, ...buttonProps }: Props =
+    $props();
 </script>
 
 <Popover.Root {...rootProps}>
@@ -44,11 +38,7 @@
       {#snippet child({ props, wrapperProps, open })}
         <div {...wrapperProps} class="wrapper">
           {#if open}
-            <div
-              {...props}
-              transition:scale={{ duration: 200 }}
-              class="content"
-            >
+            <div {...props} transition:scale={{ duration: 200 }} class="content">
               {@render content?.()}
             </div>
           {/if}
@@ -64,22 +54,8 @@
                   data-arrow=""
                 >
                   <polygon points="0,0 30,0 15,10" fill="currentColor" />
-                  <line
-                    x1="0"
-                    y1="0"
-                    x2="15"
-                    y2="10"
-                    stroke="#333"
-                    stroke-width={1}
-                  />
-                  <line
-                    x1="30"
-                    y1="0"
-                    x2="15"
-                    y2="10"
-                    stroke="#333"
-                    stroke-width={1}
-                  />
+                  <line x1="0" y1="0" x2="15" y2="10" stroke="#333" stroke-width={1} />
+                  <line x1="30" y1="0" x2="15" y2="10" stroke="#333" stroke-width={1} />
                 </svg>
               </span>
             {/snippet}

@@ -15,9 +15,7 @@
   const { children }: Props = $props();
 
   const runtimeAppData = createRuntimeAppDataQuery();
-  const runtimeAppDataStore: RuntimeAppData | undefined = $derived(
-    runtimeAppData.data,
-  );
+  const runtimeAppDataStore: RuntimeAppData | undefined = $derived(runtimeAppData.data);
 
   const appData = createAppDataQuery();
   const appDataStore: AppData | undefined = $derived(appData.data);

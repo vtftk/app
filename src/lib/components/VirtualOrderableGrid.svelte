@@ -81,15 +81,7 @@
     };
   });
 
-  function binarySearch({
-    low,
-    high,
-    offset,
-  }: {
-    low: number;
-    high: number;
-    offset: number;
-  }) {
+  function binarySearch({ low, high, offset }: { low: number; high: number; offset: number }) {
     while (low <= high) {
       const middle = low + Math.floor((high - low) / 2);
       const currentOffset = middle * itemHeight;
@@ -143,10 +135,7 @@
     const visibleRows = Math.ceil(visibleHeight / itemHeight);
 
     // Determine the last visible row
-    const stopRow = Math.min(
-      startRow + visibleRows + overscanCount,
-      rowCount - 1,
-    );
+    const stopRow = Math.min(startRow + visibleRows + overscanCount, rowCount - 1);
 
     const startIndex: number = startRow * COLUMNS;
     const stopIndex: number = stopRow * COLUMNS + COLUMNS - 1;
@@ -181,8 +170,7 @@
   function handleScroll(event: Event) {
     const scrollOffset = wrapper?.scrollTop ?? 0;
 
-    if (scrollOffset < 0 || offset === scrollOffset || event.target !== wrapper)
-      return;
+    if (scrollOffset < 0 || offset === scrollOffset || event.target !== wrapper) return;
 
     offset = scrollOffset;
   }

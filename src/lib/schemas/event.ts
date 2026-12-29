@@ -138,21 +138,14 @@ export const eventSchema = z.object({
 
 export type EventSchema = z.infer<typeof eventSchema>;
 
-export function getThrowableDataDefaults(): Record<
-  ThrowableDataType,
-  ThrowableDataSchema
-> {
+export function getThrowableDataDefaults(): Record<ThrowableDataType, ThrowableDataSchema> {
   return {
     [ThrowableDataType.Throw]: getThrowableDataDefault(ThrowableDataType.Throw),
-    [ThrowableDataType.Barrage]: getThrowableDataDefault(
-      ThrowableDataType.Barrage,
-    ),
+    [ThrowableDataType.Barrage]: getThrowableDataDefault(ThrowableDataType.Barrage),
   };
 }
 
-export function getThrowableDataDefault(
-  type: ThrowableDataType,
-): ThrowableDataSchema {
+export function getThrowableDataDefault(type: ThrowableDataType): ThrowableDataSchema {
   switch (type) {
     case ThrowableDataType.Throw:
       return {
@@ -179,36 +172,19 @@ export function getThrowableDataDefault(
   }
 }
 
-export function getEventOutcomeDefaults(): Record<
-  EventOutcomeType,
-  EventOutcomeSchema
-> {
+export function getEventOutcomeDefaults(): Record<EventOutcomeType, EventOutcomeSchema> {
   return {
-    [EventOutcomeType.ThrowBits]: getEventOutcomeDefault(
-      EventOutcomeType.ThrowBits,
-    ),
-    [EventOutcomeType.Throwable]: getEventOutcomeDefault(
-      EventOutcomeType.Throwable,
-    ),
-    [EventOutcomeType.TriggerHotkey]: getEventOutcomeDefault(
-      EventOutcomeType.TriggerHotkey,
-    ),
-    [EventOutcomeType.PlaySound]: getEventOutcomeDefault(
-      EventOutcomeType.PlaySound,
-    ),
-    [EventOutcomeType.SendChatMessage]: getEventOutcomeDefault(
-      EventOutcomeType.SendChatMessage,
-    ),
+    [EventOutcomeType.ThrowBits]: getEventOutcomeDefault(EventOutcomeType.ThrowBits),
+    [EventOutcomeType.Throwable]: getEventOutcomeDefault(EventOutcomeType.Throwable),
+    [EventOutcomeType.TriggerHotkey]: getEventOutcomeDefault(EventOutcomeType.TriggerHotkey),
+    [EventOutcomeType.PlaySound]: getEventOutcomeDefault(EventOutcomeType.PlaySound),
+    [EventOutcomeType.SendChatMessage]: getEventOutcomeDefault(EventOutcomeType.SendChatMessage),
     [EventOutcomeType.Script]: getEventOutcomeDefault(EventOutcomeType.Script),
-    [EventOutcomeType.ChannelEmotes]: getEventOutcomeDefault(
-      EventOutcomeType.ChannelEmotes,
-    ),
+    [EventOutcomeType.ChannelEmotes]: getEventOutcomeDefault(EventOutcomeType.ChannelEmotes),
   };
 }
 
-export function getEventOutcomeDefault(
-  type: EventOutcomeType,
-): EventOutcomeSchema {
+export function getEventOutcomeDefault(type: EventOutcomeType): EventOutcomeSchema {
   switch (type) {
     case EventOutcomeType.ThrowBits:
       return {
@@ -284,37 +260,24 @@ export function getEventOutcomeDefault(
   }
 }
 
-export function getEventTriggerDefaults(): Record<
-  EventTriggerType,
-  EventTriggerSchema
-> {
+export function getEventTriggerDefaults(): Record<EventTriggerType, EventTriggerSchema> {
   return {
     [EventTriggerType.Redeem]: getEventTriggerDefault(EventTriggerType.Redeem),
-    [EventTriggerType.Command]: getEventTriggerDefault(
-      EventTriggerType.Command,
-    ),
+    [EventTriggerType.Command]: getEventTriggerDefault(EventTriggerType.Command),
     [EventTriggerType.Follow]: getEventTriggerDefault(EventTriggerType.Follow),
-    [EventTriggerType.Subscription]: getEventTriggerDefault(
-      EventTriggerType.Subscription,
-    ),
+    [EventTriggerType.Subscription]: getEventTriggerDefault(EventTriggerType.Subscription),
     [EventTriggerType.GiftedSubscription]: getEventTriggerDefault(
       EventTriggerType.GiftedSubscription,
     ),
     [EventTriggerType.Bits]: getEventTriggerDefault(EventTriggerType.Bits),
     [EventTriggerType.Raid]: getEventTriggerDefault(EventTriggerType.Raid),
     [EventTriggerType.Timer]: getEventTriggerDefault(EventTriggerType.Timer),
-    [EventTriggerType.AdBreakBegin]: getEventTriggerDefault(
-      EventTriggerType.AdBreakBegin,
-    ),
-    [EventTriggerType.ShoutoutReceive]: getEventTriggerDefault(
-      EventTriggerType.ShoutoutReceive,
-    ),
+    [EventTriggerType.AdBreakBegin]: getEventTriggerDefault(EventTriggerType.AdBreakBegin),
+    [EventTriggerType.ShoutoutReceive]: getEventTriggerDefault(EventTriggerType.ShoutoutReceive),
   };
 }
 
-export function getEventTriggerDefault(
-  type: EventTriggerType,
-): EventTriggerSchema {
+export function getEventTriggerDefault(type: EventTriggerType): EventTriggerSchema {
   switch (type) {
     case EventTriggerType.Redeem:
       return { type: EventTriggerType.Redeem, reward_id: "" };
@@ -365,13 +328,8 @@ const EVENT_TRIGGERS_WITH_INPUT = [
   EventTriggerType.Raid,
 ] as const;
 
-export type EventTriggerTypeWithInput =
-  (typeof EVENT_TRIGGERS_WITH_INPUT)[number];
+export type EventTriggerTypeWithInput = (typeof EVENT_TRIGGERS_WITH_INPUT)[number];
 
-export function isEventTriggerWithInput(
-  type: EventTriggerType,
-): type is EventTriggerTypeWithInput {
-  return (EVENT_TRIGGERS_WITH_INPUT as readonly EventTriggerType[]).includes(
-    type,
-  );
+export function isEventTriggerWithInput(type: EventTriggerType): type is EventTriggerTypeWithInput {
+  return (EVENT_TRIGGERS_WITH_INPUT as readonly EventTriggerType[]).includes(type);
 }

@@ -62,9 +62,7 @@ return message;
   const outcomeSchema = z.discriminatedUnion("type", [
     z.object({
       type: z.literal(CommandOutcomeType.Template),
-      message: z
-        .string()
-        .default("Hey $(user), this is the test command response"),
+      message: z.string().default("Hey $(user), this is the test command response"),
     }),
     z.object({
       type: z.literal(CommandOutcomeType.Script),
@@ -90,13 +88,8 @@ return message;
 
   type Schema = z.infer<typeof schema>;
 
-  const outcomeState: Record<
-    CommandOutcomeType,
-    z.infer<typeof outcomeSchema>
-  > = {
-    [CommandOutcomeType.Template]: getOutcomeDefaults(
-      CommandOutcomeType.Template,
-    ),
+  const outcomeState: Record<CommandOutcomeType, z.infer<typeof outcomeSchema>> = {
+    [CommandOutcomeType.Template]: getOutcomeDefaults(CommandOutcomeType.Template),
     [CommandOutcomeType.Script]: getOutcomeDefaults(CommandOutcomeType.Script),
   };
 
@@ -124,34 +117,25 @@ return message;
     };
   }
 
-  const {
-    form,
-    data,
-    setFields,
-    isDirty,
-    setIsDirty,
-    setInitialValues,
-    reset,
-  } = createForm<Schema>({
-    // Derive initial values
-    initialValues: getDefaultCommand(),
+  const { form, data, setFields, isDirty, setIsDirty, setInitialValues, reset } =
+    createForm<Schema>({
+      // Derive initial values
+      initialValues: getDefaultCommand(),
 
-    // Validation and error reporting
-    extend: [validator({ schema }), reporter()],
+      // Validation and error reporting
+      extend: [validator({ schema }), reporter()],
 
-    onSubmit(values) {
-      saveWithToast(values);
+      onSubmit(values) {
+        saveWithToast(values);
 
-      if (!existing) {
-        goto(resolve("commands"));
-      }
-    },
-  });
+        if (!existing) {
+          goto(resolve("commands"));
+        }
+      },
+    });
 
   $effect(() => {
-    setInitialValues(
-      existing ? createFromExisting(existing) : getDefaultCommand(),
-    );
+    setInitialValues(existing ? createFromExisting(existing) : getDefaultCommand());
     reset();
   });
 
@@ -214,9 +198,7 @@ return message;
     setIsDirty(false);
   }
 
-  function getOutcomeDefaults(
-    type: CommandOutcomeType,
-  ): z.infer<typeof outcomeSchema> {
+  function getOutcomeDefaults(type: CommandOutcomeType): z.infer<typeof outcomeSchema> {
     switch (type) {
       case CommandOutcomeType.Template:
         return {
@@ -264,9 +246,7 @@ return message;
     setFields("aliases", (value) => [...value, ""]);
   }
   function handleRemoveAlias(index: number) {
-    setFields("aliases", (value) =>
-      value.filter((_, itemIndex) => itemIndex !== index),
-    );
+    setFields("aliases", (value) => value.filter((_, itemIndex) => itemIndex !== index));
   }
 </script>
 
@@ -327,9 +307,7 @@ return message;
         label={option.label}
         description={option.description}
         selected={$data.outcome.type === option.value}
-        onclick={() =>
-          $data.outcome.type !== option.value &&
-          onChangeOutcomeType(option.value)}
+        onclick={() => $data.outcome.type !== option.value && onChangeOutcomeType(option.value)}
         contentVisible={$data.outcome.type === option.value}
       />
     {/each}
@@ -387,8 +365,7 @@ return message;
         name="require_role"
         label="Minimum Required Role"
         selected={$data.require_role}
-        onChangeSelected={(selected) =>
-          setFields("require_role", selected, true)}
+        onChangeSelected={(selected) => setFields("require_role", selected, true)}
         description="Minimum required role the user triggering the event must have in order for the event to trigger"
       />
     </FormSection>
@@ -401,8 +378,7 @@ return message;
       {#snippet action()}
         <EnabledSwitch
           checked={$data.cooldown.enabled}
-          onCheckedChange={(value) =>
-            setFields("cooldown.enabled", value, true)}
+          onCheckedChange={(value) => setFields("cooldown.enabled", value, true)}
         />
       {/snippet}
 
@@ -440,9 +416,9 @@ return message;
 <form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Command" : "Create Command"}
-    description={existing
-      ? `Editing "${existing.name}"`
-      : "Create an event that will trigger some outcome"}
+    description={
+      existing ? `Editing "${existing.name}"` : "Create an event that will trigger some outcome"
+    }
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
@@ -480,10 +456,7 @@ return message;
         {
           value: "code",
           icon: SolarCodeSquareBoldDuotone,
-          label:
-            $data.outcome.type === CommandOutcomeType.Template
-              ? "Template"
-              : "Code",
+          label: $data.outcome.type === CommandOutcomeType.Template ? "Template" : "Code",
           content: codeTabContent,
           disablePadding: true,
         },

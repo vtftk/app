@@ -47,11 +47,7 @@
   import SolarUsersGroupRoundedBoldDuotone from "~icons/solar/users-group-rounded-bold-duotone";
   import SolarHeadphonesRoundSoundBoldDuotone from "~icons/solar/headphones-round-sound-bold-duotone";
   import SolarChecklistMinimalisticBoldDuotone from "~icons/solar/checklist-minimalistic-bold-duotone";
-  import {
-    EventOutcomeType,
-    EventTriggerType,
-    ThrowableDataType,
-  } from "#lib/api/types.ts";
+  import { EventOutcomeType, EventTriggerType, ThrowableDataType } from "#lib/api/types.ts";
   import {
     eventSchema,
     getDefaultEvent,
@@ -81,29 +77,22 @@
   const eventOutcomeState = getEventOutcomeDefaults();
   const throwableDataState = getThrowableDataDefaults();
 
-  const {
-    form,
-    data,
-    setFields,
-    isDirty,
-    setIsDirty,
-    setInitialValues,
-    reset,
-  } = createForm<EventSchema>({
-    // Derive initial values
-    initialValues: getDefaultEvent(),
+  const { form, data, setFields, isDirty, setIsDirty, setInitialValues, reset } =
+    createForm<EventSchema>({
+      // Derive initial values
+      initialValues: getDefaultEvent(),
 
-    // Validation and error reporting
-    extend: [validator({ schema: eventSchema }), reporter()],
+      // Validation and error reporting
+      extend: [validator({ schema: eventSchema }), reporter()],
 
-    async onSubmit(values) {
-      await save(values);
+      async onSubmit(values) {
+        await save(values);
 
-      if (!existing) {
-        goto(resolve("events"));
-      }
-    },
-  });
+        if (!existing) {
+          goto(resolve("events"));
+        }
+      },
+    });
 
   $effect(() => {
     setInitialValues(existing ? existing : getDefaultEvent());
@@ -147,23 +136,18 @@
     description: string;
   };
 
-  const EVENT_TRIGGER_INPUT_LABEL: Record<
-    EventTriggerTypeWithInput,
-    LabelWithDescription
-  > = {
+  const EVENT_TRIGGER_INPUT_LABEL: Record<EventTriggerTypeWithInput, LabelWithDescription> = {
     [EventTriggerType.Bits]: {
       label: "Use bits amount",
       description: "Use the amount of bits for the amount of thrown items",
     },
     [EventTriggerType.GiftedSubscription]: {
       label: "Use total gifted subs",
-      description:
-        "Use the amount of gifted subscriptions for the amount of thrown items",
+      description: "Use the amount of gifted subscriptions for the amount of thrown items",
     },
     [EventTriggerType.Subscription]: {
       label: "Use total gifted subs",
-      description:
-        "Use the amount of months subscribed for the amount of thrown items",
+      description: "Use the amount of months subscribed for the amount of thrown items",
     },
     [EventTriggerType.Raid]: {
       label: "Use raiders count",
@@ -205,8 +189,7 @@
       const tData = $data.config.outcome.amount;
 
       if (
-        (tData.type === ThrowableDataType.Throw ||
-          tData.type === ThrowableDataType.Barrage) &&
+        (tData.type === ThrowableDataType.Throw || tData.type === ThrowableDataType.Barrage) &&
         tData.use_input_amount
       ) {
         setFields("config.outcome.amount.use_input_amount", false, true);
@@ -233,8 +216,7 @@
       $data.config.outcome.type === EventOutcomeType.ChannelEmotes
     ) {
       // Store current trigger data
-      throwableDataState[$data.config.outcome.amount.type] =
-        $data.config.outcome.amount;
+      throwableDataState[$data.config.outcome.amount.type] = $data.config.outcome.amount;
 
       // Swap with new state
       const defaults = throwableDataState[type];
@@ -263,8 +245,7 @@
       name="config.trigger.reward_id"
       label="Reward"
       selected={$data.config.trigger.reward_id}
-      onChangeSelected={(selected) =>
-        setFields("config.trigger.reward_id", selected, true)}
+      onChangeSelected={(selected) => setFields("config.trigger.reward_id", selected, true)}
       description="Choose the twitch redeem that will trigger this event"
     />
   {/if}
@@ -329,20 +310,23 @@
 {/snippet}
 
 {#snippet outcomeThrowableAmount()}
-  {#if $data.config.outcome.type === EventOutcomeType.Throwable || $data.config.outcome.type === EventOutcomeType.ThrowBits || $data.config.outcome.type === EventOutcomeType.ChannelEmotes}
+  {#if
+    $data.config.outcome.type === EventOutcomeType.Throwable ||
+    $data.config.outcome.type === EventOutcomeType.ThrowBits ||
+    $data.config.outcome.type === EventOutcomeType.ChannelEmotes
+  }
     {#if isEventTriggerWithInput($data.config.trigger.type)}
       {const { label, description } = $derived(
         EVENT_TRIGGER_INPUT_LABEL[$data.config.trigger.type]!,
       )}
       <!-- Option to use input amount -->
-      <FormBoundCheckbox
-        name="config.outcome.amount.use_input_amount"
-        {label}
-        {description}
-      />
+      <FormBoundCheckbox name="config.outcome.amount.use_input_amount" {label} {description} />
     {/if}
 
-    {#if isEventTriggerWithInput($data.config.trigger.type) && $data.config.outcome.amount.use_input_amount}
+    {#if
+      isEventTriggerWithInput($data.config.trigger.type) &&
+      $data.config.outcome.amount.use_input_amount
+    }
       <!-- Config for picking from input -->
       <div class="throwable-config-grid">
         <FormNumberInput
@@ -397,10 +381,10 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount} random item{$data.config.outcome
-          .amount.amount > 1
+        {$data.config.outcome.amount.amount} random item{$data.config.outcome.amount.amount > 1
           ? "s"
-          : ""} will be chosen from your selection below and thrown
+          : ""}
+        will be chosen from your selection below and thrown
       </p>
     {:else if $data.config.outcome.amount.type === ThrowableDataType.Barrage}
       <div class="throwable-config-grid">
@@ -424,18 +408,16 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount_per_throw} bit{$data.config.outcome
-          .amount.amount > 1
+        {$data.config.outcome.amount.amount_per_throw} bit{$data.config.outcome.amount.amount > 1
           ? "s"
-          : ""} will be chosen and thrown every {$data.config.outcome.amount
-          .frequency}ms {$data.config.outcome.amount.use_input_amount
+          : ""}
+        will be chosen and thrown every {$data.config.outcome.amount.frequency}ms
+        {$data.config.outcome.amount.use_input_amount
           ? "until a maximum of " +
             $data.config.outcome.amount.input_amount_config.range.max +
             " have been thrown based on the input "
-          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)} item{$data
-          .config.outcome.amount.amount > 1
-          ? "s"
-          : ""} have been thrown
+          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)}
+        item{$data.config.outcome.amount.amount > 1 ? "s" : ""} have been thrown
       </p>
     {/if}
   {/if}
@@ -456,10 +438,10 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount} random item{$data.config.outcome
-          .amount.amount > 1
+        {$data.config.outcome.amount.amount} random item{$data.config.outcome.amount.amount > 1
           ? "s"
-          : ""} will be chosen from your selection below and thrown
+          : ""}
+        will be chosen from your selection below and thrown
       </p>
     {:else if $data.config.outcome.amount.type === ThrowableDataType.Barrage}
       <div class="throwable-config-grid">
@@ -483,18 +465,16 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount_per_throw} emote{$data.config
-          .outcome.amount.amount > 1
+        {$data.config.outcome.amount.amount_per_throw} emote{$data.config.outcome.amount.amount > 1
           ? "s"
-          : ""} will be chosen and thrown every {$data.config.outcome.amount
-          .frequency}ms {$data.config.outcome.amount.use_input_amount
+          : ""}
+        will be chosen and thrown every {$data.config.outcome.amount.frequency}ms
+        {$data.config.outcome.amount.use_input_amount
           ? "until a maximum of " +
             $data.config.outcome.amount.input_amount_config.range.max +
             " have been thrown based on the input "
-          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)} item{$data
-          .config.outcome.amount.amount > 1
-          ? "s"
-          : ""} have been thrown
+          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)}
+        item{$data.config.outcome.amount.amount > 1 ? "s" : ""} have been thrown
       </p>
     {/if}
   {/if}
@@ -515,10 +495,10 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount} random item{$data.config.outcome
-          .amount.amount > 1
+        {$data.config.outcome.amount.amount} random item{$data.config.outcome.amount.amount > 1
           ? "s"
-          : ""} will be chosen from your selection below and thrown
+          : ""}
+        will be chosen from your selection below and thrown
       </p>
     {:else if $data.config.outcome.amount.type === ThrowableDataType.Barrage}
       <div class="throwable-config-grid">
@@ -542,19 +522,18 @@
       {@render outcomeThrowableAmount()}
 
       <p>
-        {$data.config.outcome.amount.amount_per_throw} random item{$data.config
-          .outcome.amount.amount > 1
+        {$data.config.outcome.amount.amount_per_throw} random item{$data.config.outcome.amount
+          .amount > 1
           ? "s"
-          : ""} will be chosen from your selection below and thrown every {$data
-          .config.outcome.amount.frequency}ms {$data.config.outcome.amount
-          .use_input_amount
+          : ""}
+        will be chosen from your selection below and thrown every
+        {$data.config.outcome.amount.frequency}ms
+        {$data.config.outcome.amount.use_input_amount
           ? "until a maximum of " +
             $data.config.outcome.amount.input_amount_config.range.max +
             " have been thrown based on the input "
-          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)} item{$data
-          .config.outcome.amount.amount > 1
-          ? "s"
-          : ""} have been thrown
+          : "until a total of " + ($data.config.outcome.amount.amount ?? 1)}
+        item{$data.config.outcome.amount.amount > 1 ? "s" : ""} have been thrown
       </p>
     {/if}
 
@@ -573,8 +552,7 @@
       name="config.outcome.hotkey_id"
       label="Hotkey"
       selected={$data.config.outcome.hotkey_id}
-      onChangeSelected={(selected) =>
-        setFields("config.outcome.hotkey_id", selected, true)}
+      onChangeSelected={(selected) => setFields("config.outcome.hotkey_id", selected, true)}
       description="Choose which VTube Studio hotkey to trigger"
     />
   {/if}
@@ -586,8 +564,7 @@
       name="config.outcome.sound_id"
       label="Sound"
       selected={$data.config.outcome.sound_id}
-      onChangeSelected={(selected) =>
-        setFields("config.outcome.sound_id", selected, true)}
+      onChangeSelected={(selected) => setFields("config.outcome.sound_id", selected, true)}
     />
   {/if}
 {/snippet}
@@ -649,8 +626,7 @@
       color="blue"
       label="Gifted Subscription"
       description="Event will be triggered when a user gifts any number of subscriptions"
-      selected={$data.config.trigger.type ===
-        EventTriggerType.GiftedSubscription}
+      selected={$data.config.trigger.type === EventTriggerType.GiftedSubscription}
       onclick={() => onChangeTriggerType(EventTriggerType.GiftedSubscription)}
     />
 
@@ -792,8 +768,7 @@
         name="config.require_role"
         label="Minimum Required Role"
         selected={$data.config.require_role}
-        onChangeSelected={(selected) =>
-          setFields("config.require_role", selected, true)}
+        onChangeSelected={(selected) => setFields("config.require_role", selected, true)}
         description="Minimum required role the user triggering the event must have in order for the event to trigger"
       />
     </FormSection>
@@ -806,8 +781,7 @@
       {#snippet action()}
         <EnabledSwitch
           checked={$data.config.cooldown.enabled}
-          onCheckedChange={(value) =>
-            setFields("config.cooldown.enabled", value, true)}
+          onCheckedChange={(value) => setFields("config.cooldown.enabled", value, true)}
         />
       {/snippet}
 
@@ -827,10 +801,7 @@
     </FormSection>
 
     <!-- Delay -->
-    <FormSection
-      title="Delay"
-      description="Delay before the outcome will occur"
-    >
+    <FormSection title="Delay" description="Delay before the outcome will occur">
       <FormNumberInput
         name="config.outcome_delay"
         label="Outcome Delay"
@@ -876,8 +847,7 @@
           ? [
               {
                 key: "userInput",
-                description:
-                  "Replaced with the redeem message for redeems that allow user input",
+                description: "Replaced with the redeem message for redeems that allow user input",
               },
               {
                 key: "rewardName",
@@ -885,8 +855,7 @@
               },
               {
                 key: "rewardCost",
-                description:
-                  "Replaced with the channel points cost of the redeem",
+                description: "Replaced with the channel points cost of the redeem",
               },
             ]
           : []),
@@ -906,8 +875,7 @@
           ? [
               {
                 key: "duration",
-                description:
-                  "Will be replaced with the ad break duration in seconds",
+                description: "Will be replaced with the ad break duration in seconds",
               },
             ]
           : []),
@@ -931,9 +899,9 @@
 <form {@attach fromAction(form)}>
   <PageLayoutList
     title={existing ? "Edit Event" : "Create Event"}
-    description={existing
-      ? `Editing "${existing.name}"`
-      : "Create an event that will trigger some outcome"}
+    description={
+      existing ? `Editing "${existing.name}"` : "Create an event that will trigger some outcome"
+    }
   >
     <!-- Back button -->
     {#snippet beforeTitle()}
@@ -948,9 +916,7 @@
       {/if}
 
       {#if existing}
-        <Button type="button" onclick={onTest}>
-          <BallIcon /> Test
-        </Button>
+        <Button type="button" onclick={onTest}><BallIcon /> Test</Button>
       {/if}
 
       <Button type="submit">{existing ? "Save" : "Create"}</Button>
@@ -1011,8 +977,7 @@
             ]
           : []),
 
-        ...(existing !== undefined &&
-        existing.config.outcome.type === EventOutcomeType.Script
+        ...(existing !== undefined && existing.config.outcome.type === EventOutcomeType.Script
           ? [
               {
                 value: "logs",

@@ -32,15 +32,9 @@ export function createModelDataQuery() {
 
 // Handle calibration data change
 listen<ModelData>("model_data_updated", ({ payload: modelData }) => {
-  queryClient.setQueryData<ModelData[]>(
-    CALIBRATION_DATA_KEY,
-    (existingModelData) => {
-      if (existingModelData === undefined) return undefined;
+  queryClient.setQueryData<ModelData[]>(CALIBRATION_DATA_KEY, (existingModelData) => {
+    if (existingModelData === undefined) return undefined;
 
-      return [
-        ...existingModelData.filter((data) => data.id !== modelData.id),
-        modelData,
-      ];
-    },
-  );
+    return [...existingModelData.filter((data) => data.id !== modelData.id), modelData];
+  });
 });

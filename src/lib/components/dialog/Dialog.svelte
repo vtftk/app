@@ -51,11 +51,7 @@
     <Dialog.Portal>
       <Dialog.Overlay>
         {#snippet child({ props })}
-          <div
-            {...props}
-            class="overlay"
-            transition:fade={{ duration: 150 }}
-          ></div>
+          <div {...props} class="overlay" transition:fade={{ duration: 150 }}></div>
         {/snippet}
       </Dialog.Overlay>
       <Dialog.Content {...contentProps}>

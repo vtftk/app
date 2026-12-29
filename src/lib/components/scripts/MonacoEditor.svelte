@@ -81,12 +81,7 @@
     // Load the editor module
     monaco = await loadMonaco();
 
-    editor = createMonacoEditor(
-      monaco,
-      language,
-      readOnly ?? false,
-      editorContainer!,
-    );
+    editor = createMonacoEditor(monaco, language, readOnly ?? false, editorContainer!);
 
     // Setup save command handling
     setupSaveCommand(monaco, editor);

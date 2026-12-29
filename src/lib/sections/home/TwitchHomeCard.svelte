@@ -9,9 +9,7 @@
   import LinkButton from "#lib/components/input/LinkButton.svelte";
   import CardSkeleton from "#lib/components/card/CardSkeleton.svelte";
   import { logout, createIsAuthenticatedQuery } from "#lib/api/twitch.ts";
-  import StatusIndicator, {
-    type StatusColor,
-  } from "#lib/components/StatusIndicator.svelte";
+  import StatusIndicator, { type StatusColor } from "#lib/components/StatusIndicator.svelte";
 
   const isAuthenticated = createIsAuthenticatedQuery();
 
@@ -49,11 +47,7 @@
 {:else}
   <Card>
     <div class="status-item">
-      <svg
-        class="status-item-logo"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-      >
+      <svg class="status-item-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
         <path
           fill="#9d9c9c"
           d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
@@ -79,18 +73,15 @@
         {:else}
           <!-- Not authenticated -->
           <p>
-            You are not currently connected to <b>Twitch</b>, please visit the
-            link below to allow access. Click "Open in browser" to open the link
-            in your default browser.
+            You are not currently connected to <b>Twitch</b>, please visit the link below to allow
+            access. Click "Open in browser" to open the link in your default browser.
           </p>
 
           <div class="actions">
             {#await getTwitchOAuthURI()}
               <div class="skeleton" style="width: 20%; height: 1rem"></div>
             {:then url}
-              <LinkButton href={url} target="_blank">
-                Open in browser
-              </LinkButton>
+              <LinkButton href={url} target="_blank">Open in browser</LinkButton>
               <input class="url" type="text" readonly value={url} />
             {/await}
           </div>
