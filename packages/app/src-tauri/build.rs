@@ -1,4 +1,7 @@
-use std::{env, path::PathBuf};
+use std::{
+    env,
+    path::{Path, PathBuf},
+};
 
 use deno_core::extension;
 
@@ -15,6 +18,14 @@ fn main() {
 /// Instead a snapshot of the runtime gets compiled here and
 /// loaded by the runtime on startup
 fn create_runtime_snapshot() {
+    let runtime_path = Path::new("../../scripting/dist/runtime.js");
+    if !runtime_path.exists() {
+        panic!(
+            "packages/scripting/dist/runtime.js is missing, ensure \
+            that the scripting core has been built before running the app"
+        )
+    }
+
     extension!(
         // extension name
         api_extension,
