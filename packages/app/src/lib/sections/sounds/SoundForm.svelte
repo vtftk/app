@@ -7,7 +7,7 @@
   import { uploadFile } from "#lib/api/data.ts";
   import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
-  import { reporter } from "@felte/reporter-svelte";
+  import { reporter } from "@jacobtread/felte-reporter-svelte";
   import { toastErrorMessage } from "#lib/utils/error.ts";
   import Button from "#lib/components/input/Button.svelte";
   import { getAppContext } from "#lib/api/runtimeAppData.ts";

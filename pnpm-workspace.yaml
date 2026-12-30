@@ -2,6 +2,9 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - '@jacobtread/felte-reporter-svelte@0.1.0 || 0.2.0 || 0.3.0'
+
 overrides:
   # bits-ui@2.24.3 depends on svelte-toolbelt@0.10.7 which depends on runed@0.35.1 but doesn't strictly
   # require that version just uses the stable apis from it, this is a forced bump to make it use a compatible newer version

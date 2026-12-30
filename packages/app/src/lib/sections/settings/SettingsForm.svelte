@@ -7,7 +7,7 @@
   import HTabs from "#lib/components/HTabs.svelte";
   import Aside from "#lib/components/Aside.svelte";
   import { minMax } from "#lib/utils/validation.ts";
-  import { reporter } from "@felte/reporter-svelte";
+  import { reporter } from "@jacobtread/felte-reporter-svelte";
   import { formatBytes } from "#lib/utils/format.ts";
   import { toastErrorMessage } from "#lib/utils/error.ts";
   import Button from "#lib/components/input/Button.svelte";

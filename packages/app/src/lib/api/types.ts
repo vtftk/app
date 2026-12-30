@@ -612,8 +612,12 @@ export type EventOutcome =
 
 export type EventOutcomeVariant<T extends EventOutcomeType> = Extract<EventOutcome, { type: T }>;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type CustomReward = any;
+export interface CustomReward {
+  id: string;
+  title: string;
+  prompt: string;
+  [key: string]: unknown;
+}
 
 export enum CommandOutcomeType {
   Template = "Template",

@@ -69,7 +69,7 @@
       open = value;
     }}
     value={selectedValues}
-    onValueChange={(selection: any) => onChangeSelected(selection)}
+    onValueChange={(selection) => onChangeSelected(selection as V)}
   >
     <Select.Trigger>
       {#snippet child({ props })}

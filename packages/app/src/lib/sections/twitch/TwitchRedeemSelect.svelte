@@ -10,10 +10,8 @@
     label: string;
     description?: string;
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    selected: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onChangeSelected: (value: any) => void;
+    selected: string;
+    onChangeSelected: (value: string) => void;
   };
 
   const { label, name, id = name, description, selected, onChangeSelected }: Props = $props();
@@ -29,8 +27,7 @@
   );
 </script>
 
-<!-- eslint-disable-next-line @typescript-eslint/no-explicit-any -->
-{#snippet twitchRedeemItem(item: any)}
+{#snippet twitchRedeemItem(item: (typeof items)[number])}
   <div class="text-stack item">
     <p class="text-stack--top">{item.label}</p>
     <p class="text-stack--bottom">{item.description}</p>

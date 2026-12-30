@@ -7,7 +7,7 @@
   import { fromAction } from "svelte/attachments";
   import { validator } from "@felte/validator-zod";
   import HTabs from "#lib/components/HTabs.svelte";
-  import { reporter } from "@felte/reporter-svelte";
+  import { reporter } from "@jacobtread/felte-reporter-svelte";
   import { toastErrorMessage } from "#lib/utils/error.ts";
   import BallsIcon from "~icons/solar/balls-bold-duotone";
   import Button from "#lib/components/input/Button.svelte";

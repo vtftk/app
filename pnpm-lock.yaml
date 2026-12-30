@@ -23,6 +23,9 @@ importers:
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
+      '@jacobtread/felte-reporter-svelte':
+        specifier: ^0.3.0
+        version: 0.3.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@tanstack/svelte-query':
         specifier: 6.4.12
         version: 6.4.12(svelte@5.63.0(@typescript-eslint/types@8.77.0))
@@ -63,9 +66,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(supports-color@8.1.1))
-      '@felte/reporter-svelte':
-        specifier: ^1.2.0
-        version: 1.2.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@iconify-json/solar':
         specifier: 1.2.18
         version: 1.2.18
@@ -408,12 +408,6 @@ packages:
     resolution: {integrity: sha512-qXEofmfc0tKvd1MOP9T1ixoI4+u0ZcUtC7JpBfb2A/lr/mhc8HrkvVWGatrGBnNovTc4lgIKWOySVVFswa4BYg==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  '@felte/reporter-svelte@1.2.0':
-    resolution: {integrity: sha512-FCWfezLdc7XXjtU8uAWk/r3VQktRvUFk4GYQji3DjjdOR/UQP4P1Y1xha/HAEj/Fnst5S/DipYVDzfa0DU6GZQ==}
-    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
-    peerDependencies:
-      svelte: ^3.31.0 || ^4.0.0 || ^5.0.0
-
   '@felte/validator-zod@1.0.18':
     resolution: {integrity: sha512-nLhy3qhCrL14iMxIHXtIH0MckZr/dmpqRd/KcqQ6HJoT2tjvv8gPpgOGJdOR15Wfzd25n/UUr3tyX7ydgXA5xQ==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
@@ -466,6 +460,11 @@ packages:
 
   '@isaacs/nonrecursive-glob-match@1.1.13':
     resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
+
+  '@jacobtread/felte-reporter-svelte@0.3.0':
+    resolution: {integrity: sha512-+EU81fUBRMA2VvalneOeljsHcepbicCk2w1db6YdSld1adQlOSLMwRX7m/zdDqE3DjOGEAZYTRMM9mwmO/ZoFA==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2603,11 +2602,6 @@ snapshots:
     dependencies:
       '@felte/common': 1.1.9
 
-  '@felte/reporter-svelte@1.2.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))':
-    dependencies:
-      '@felte/common': 1.1.9
-      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
-
   '@felte/validator-zod@1.0.18(zod@4.6.7)':
     dependencies:
       '@felte/common': 1.1.9
@@ -2659,6 +2653,11 @@ snapshots:
       '@swc/helpers': 0.5.23
 
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
+
+  '@jacobtread/felte-reporter-svelte@0.3.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))':
+    dependencies:
+      '@felte/common': 1.1.9
+      svelte: 5.63.0(@typescript-eslint/types@8.77.0)
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

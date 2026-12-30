@@ -23,6 +23,7 @@
   "dependencies": {
     "@felte/validator-zod": "^1.0.18",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "@jacobtread/felte-reporter-svelte": "^0.3.0",
     "@tanstack/svelte-query": "6.4.12",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-opener": "2.7.3",
@@ -38,7 +39,6 @@
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
-    "@felte/reporter-svelte": "^1.2.0",
     "@iconify-json/solar": "1.2.18",
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
