@@ -1,6 +1,6 @@
 <table>
 <tr>
-<td><img src="./app-icon.png" width="128px" height="auto" > 
+<td><img src="./docs/readme-logo.png" width="128px" height="auto" > 
 </td>
 <td>
 <h1>VTuber Fun ToolKit (VTFTK)</h1>
@@ -29,7 +29,7 @@ Checkout the [Website](https://vtftk.pages.dev/) for guides and setup instructio
 
 ## 🎯 Project Overview
 
-This tool allows you to create interactive items that can be thrown at your VTube Studio model, play sounds, trigger VTube Studio hotkeys, and much more with custom scripting. 
+This tool allows you to create interactive items that can be thrown at your VTube Studio model, play sounds, trigger VTube Studio hotkeys, and much more with custom scripting.
 
 Inspired by [KBonk](https://github.com/typeou/karasubonk), this project aims to provide a more tailored and enhanced experience, better suited to my specific needs, preferences, and implementing features that I make use of.
 
@@ -39,7 +39,8 @@ Inspired by [KBonk](https://github.com/typeou/karasubonk), this project aims to 
 
 **VTFTK** has a powerful event system that lets you react to "triggers" and produce an "outcome" for various things.
 
-**Triggers:** You can react to these things:  
+**Triggers:** You can react to these things:
+
 - 🎉 **Channel Point Redeems** - Run when a channel point redeem is used
 - 💬 **Chat Commands** - Run when specific chat commands are used
 - ➕ **New Follows** - Run when followers are gained
@@ -47,15 +48,16 @@ Inspired by [KBonk](https://github.com/typeou/karasubonk), this project aims to 
 - 💎 **Bits Donations** - Run when bits are donated
 - 🚀 **Raids** - Run when another Twitch channel raids you
 - ⏲️ **Timers** - Run automatically at some fixed time in seconds
-- 📢 **Ads Starting** - Run whenever an ad break starts 
+- 📢 **Ads Starting** - Run whenever an ad break starts
 - 👋 **Shoutout Received** - Run whenever a shoutout is received
 
-**Outcomes:** You can trigger these:  
-- 🪶 Throw items at your avatar  
-- 🎛️ Activate VTube Studio hotkeys  
-- 🔊 Play custom sounds  
-- 💬 Send messages in Twitch chat  
-- 🖥️ Run custom scripts 
+**Outcomes:** You can trigger these:
+
+- 🪶 Throw items at your avatar
+- 🎛️ Activate VTube Studio hotkeys
+- 🔊 Play custom sounds
+- 💬 Send messages in Twitch chat
+- 🖥️ Run custom scripts
 
 <table>
 <tr>
@@ -68,7 +70,7 @@ Triggers
 </td>
 <td>
 
-![Outcomes](./docs/content/event-outcomes.png)    
+![Outcomes](./docs/content/event-outcomes.png)
 
 Outcomes
 
@@ -76,17 +78,16 @@ Outcomes
 </tr>
 </table>
 
-
 ## 🛠️ Custom Commands
 
-Create custom commands, using either simple templates or advanced 
+Create custom commands, using either simple templates or advanced
 custom code to create your own custom experience.
 
 <table>
 <tr>
 <td>
 
-![Custom code](./docs/content/command-code.png)  
+![Custom code](./docs/content/command-code.png)
 
 Custom code
 
@@ -101,13 +102,11 @@ Simple template
 </tr>
 </table>
 
-
-
 <table>
 <tr>
 <td>
 
-![Avatar Nerd](./docs/avatar/avatarNerd-64x64.png) 
+![Avatar Nerd](./docs/avatar/avatarNerd-64x64.png)
 
 </td>
 <td>
@@ -143,16 +142,18 @@ Play custom sounds for different events, perfect for creating sound alerts! You 
 This tool is integrated with TTS Monster to let you use AI-generated text-to-speech voices. Currently, it’s available through the scripting API.
 
 ### Example:
-With a custom script, users can redeem a "TTS" reward and input a message for the AI to speak aloud!    
+
+With a custom script, users can redeem a "TTS" reward and input a message for the AI to speak aloud!
 
 ![TTS Monster Script](./docs/content/tts-monster.png)
 
 ## 🧠 Low Resource Usage
+
 The app is built with Rust for efficient performance, and user data is stored in a lightweight SQLite database, ensuring low memory usage.
 
 While the web technologies used for the UI may take up some resources, you can reduce this by closing the VTFTK window. The app will continue running in the background as just the server, removing any unnecessary resource usage from the UI.
 
-You can easily reopen the webview or fully quit VTFTK by clicking the tray menu icon: 
+You can easily reopen the webview or fully quit VTFTK by clicking the tray menu icon:
 
 ![Tray Icon](./docs/tray-icon.png)
 
