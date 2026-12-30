@@ -1,13 +1,7 @@
 {
   "name": "vtftk",
-  "version": "0.2.4",
-  "description": "",
   "license": "MIT",
   "type": "module",
-  "imports": {
-    "#lib": "./src/lib/index.js",
-    "#lib/*": "./src/lib/*"
-  },
   "scripts": {
     "dev": "pnpm --filter app tauri dev"
   },
